@@ -1,0 +1,7 @@
+== reviews poll log (qa-iter5; read-only observations; no review content copied except conclusion status lines)
+== 2026-12-29T04:30:55+08:00 compliance review landed: lines=137 bytes=21078 sha256=7e99ab36b46676aaa17481d1dbb054b8d103f73eaee7822227b5249f076218f9
+== 2026-12-29T04:37:58+08:00 domain review landed (INITIAL / 初审): lines=178 bytes=31967 sha256=75be1ad24dae87502d6f35848c758b52eb7726bf3560b2900377f0057450c99b
+== C9-criteria machine summary at 2026-12-29T04:38:39+08:00:
+domain: lines=178 bytes=31967 has_final_section=True tail_has_pass=True tail_has_fail=True tail_reject0=False doc_final_fail=True doc_nonzero_reject=['驳回：1']
+compliance: lines=137 bytes=21078 has_final_section=True tail_has_pass=True tail_has_fail=False tail_reject0=True doc_final_fail=False doc_nonzero_reject=[]
+== QA action: domain review initial conclusion is 不通过 (驳回：1; blocking B-1); compliance review is 通过 (驳回：0). Waiting for builder fix + domain re-review before final full-block rerun. No final rerun executed at this intermediate state.

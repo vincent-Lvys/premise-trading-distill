@@ -1,0 +1,186 @@
+== extras date: 2026-12-29T04:29:19+08:00
+== role: qa-iter5 (independent QA; not a builder)
+
+===== EXTRA-E1: env -u XINSHEN_CORPUS_DIR python3 -m pytest -q =====
+== command: env -u XINSHEN_CORPUS_DIR python3 -m pytest -q
+........................................................................ [ 25%]
+........................................................................ [ 51%]
+........................................................................ [ 76%]
+..................................................................       [100%]
+=============================== warnings summary ===============================
+../../../../home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+282 passed, 1 warning in 11.56s
+exit_code=0
+
+===== EXTRA-E2: hostile corpus env, new tests =====
+== command: XINSHEN_CORPUS_DIR=/nonexistent/corpus-placeholder env python3 -m pytest -q tests/test_ledger_parse.py tests/test_ledger_xlsx.py tests/test_entry_review.py
+........................................................................ [ 57%]
+.....................................................                    [100%]
+=============================== warnings summary ===============================
+../../../../home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+125 passed, 1 warning in 2.88s
+exit_code=0
+
+===== EXTRA-E3: C6 segment without XINSHEN_CORPUS_DIR (corpus=unset path) =====
+== extracted C6 segment: lines=74 sha256=ee034ca45280a43c3a7fde905d251c7f814eb7ee440795e4e4515d09352ae9df
+bash -n C6-only: OK
+== command: env -u XINSHEN_CORPUS_DIR bash /tmp/iter5_c6_only.sh
+AC6 PASS citations=152 unique=70 corpus=unset unset
+exit_code=0
+
+===== EXTRA-E4: review CLI twice -> JSON/MD byte comparison =====
+== command: PYTHONPATH=src python3 -m premise_distill.review.entry_review --ledger evals/seed/synthetic_ledger.csv --out-json /tmp/qa5_cli1.json --out-md /tmp/qa5_cli1.md
+info_level=L0 grade=无法判定 findings=38 pass=0 fail=0 unknown=32 na=6
+exit_code=0
+== command: PYTHONPATH=src python3 -m premise_distill.review.entry_review --ledger evals/seed/synthetic_ledger.csv --out-json /tmp/qa5_cli2.json --out-md /tmp/qa5_cli2.md
+info_level=L0 grade=无法判定 findings=38 pass=0 fail=0 unknown=32 na=6
+exit_code=0
+== command: cmp /tmp/qa5_cli1.json /tmp/qa5_cli2.json
+exit_code=0
+== command: cmp /tmp/qa5_cli1.md /tmp/qa5_cli2.md
+exit_code=0
+== sha256sum:
+3eaecbdb5b6c60d37cf99b4070706b4dcfdc31874f1a6bfc76260e2c5a304415  /tmp/qa5_cli1.json
+3eaecbdb5b6c60d37cf99b4070706b4dcfdc31874f1a6bfc76260e2c5a304415  /tmp/qa5_cli2.json
+b78d57bd9d2f34168b9e0dd5d81e70929f0c90c2e05cd149d80c93485184d0f8  /tmp/qa5_cli1.md
+b78d57bd9d2f34168b9e0dd5d81e70929f0c90c2e05cd149d80c93485184d0f8  /tmp/qa5_cli2.md
+
+===== EXTRA-E5: render_markdown(review_entry(seed)) vs examples/reports/entry-review-sample.md =====
+== command: PYTHONPATH=src python3 - <<'PY' (write /tmp/qa5_render.md)
+rendered_bytes=17976 lines=160
+exit_code=0
+== command: cmp /tmp/qa5_render.md examples/reports/entry-review-sample.md
+exit_code=0
+== sha256sum:
+b78d57bd9d2f34168b9e0dd5d81e70929f0c90c2e05cd149d80c93485184d0f8  /tmp/qa5_render.md
+b78d57bd9d2f34168b9e0dd5d81e70929f0c90c2e05cd149d80c93485184d0f8  examples/reports/entry-review-sample.md
+
+===== EXTRA-E6: git status / data / real-ledger / corpus-untouched spot check + repo hygiene test =====
+== command: git status --porcelain
+?? docs/iterations/ITER-20261229-05-ledger-entry-review.md
+?? docs/requirements/REQ-20261229-05-ledger-entry-review.md
+?? docs/testing/ITER-20261229-05-ledger-entry-review-raw/
+?? docs/testing/ITER-20261229-05-ledger-entry-review-test-plan.md
+?? docs/usage/
+?? examples/
+?? src/premise_distill/ledger/
+?? src/premise_distill/review/
+?? templates/
+?? tests/fixtures/synthetic/ledger_aliases.csv
+?? tests/fixtures/synthetic/ledger_bad_missing_column.csv
+?? tests/fixtures/synthetic/ledger_fill_level.csv
+?? tests/fixtures/synthetic/ledger_fill_level.xlsx
+?? tests/test_entry_review.py
+?? tests/test_ledger_parse.py
+?? tests/test_ledger_xlsx.py
+exit_code=0
+== git status entries matching data/ or sqlite/db (expect none):
+none
+== command: git diff --stat (tracked modifications; expect empty)
+exit_code=0
+== command: git diff --cached --stat (staged modifications; expect empty)
+exit_code=0
+== command: python3 -m pytest -q tests/test_repo_hygiene.py
+....                                                                     [100%]
+=============================== warnings summary ===============================
+../../../../home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+4 passed, 1 warning in 0.12s
+exit_code=0
+
+===== EXTRA-E7: deliverable fingerprints + QA doc self-check =====
+== deliverable line counts (wc -l) and sha256:
+      22  08627dc9fc95a74e83c116f94e656f8311168ef2394331805d26e4ce8c3eb8b5  src/premise_distill/ledger/__init__.py
+      69  ddfe1a5527d006c8f530b918f537670c9ea1be57ffe35fefa5bc44610b8ed708  src/premise_distill/ledger/__main__.py
+     215  00c7b4e09a286df17f100ac61fab6e08b6973f5337a3cf0f6e4a92369b081cb4  src/premise_distill/ledger/aliases.py
+      74  9c695b7e109394eaa7935a5debe50b9aad7726f5178be157577e170bfda2908d  src/premise_distill/ledger/constants.py
+      29  56ab9fedb644462d5b1fd7cf57424f45b1142516401426cab9760f1f8c978fc3  src/premise_distill/ledger/errors.py
+     351  caa86f86bd2d39bf52aef8c3ddb88c1ce1951aa145a6acb53146d0cadef9e8c5  src/premise_distill/ledger/match.py
+     682  8d614b926ba8af17d9ccbbc88b94f3f525b269b0ea47d27cdd712c571b49eb06  src/premise_distill/ledger/parse.py
+      24  496a5ff981adbbf7b07e84a6b50b0f6399403ffe9fd3c70216f31337c61942ad  src/premise_distill/ledger/util.py
+     378  ee14dc2ad1e8378e647ad1fc83a5e1bc532b37ec60b58453e9cac591e9871341  src/premise_distill/ledger/xlsx.py
+      22  474fd201a69ebeb563ba1afc61a009f10a5951c458a0a0e8939fbc4d7d6f5f75  src/premise_distill/review/__init__.py
+    1146  00a3c3708d6e4106bc8c2f02ad2daa705f22ebe04a13a6ddf491783124cf86db  src/premise_distill/review/entry_review.py
+      42  bcbab8fab0f04377c092ff233b0bbafbaadcc602832295d71e2c7173b6855105  templates/entry-review.md
+      15  2e48300f6d2928b3ed29f78febac1e0de8ad0f659ca3084454ae4ecc28d64898  tests/fixtures/synthetic/ledger_fill_level.csv
+       7  0e406ac4c5f0c114e9d54a483b35c6a1af267a902f86478cc5754707a3c0d0be  tests/fixtures/synthetic/ledger_fill_level.xlsx
+       5  242adad3e35caafd4d0086385e1b7dd66776e996eb989bf144751ac5f2e7ab9d  tests/fixtures/synthetic/ledger_aliases.csv
+       2  ab29502fc11dc063f264ada7eb4d375ddff83eef22c6f22252e3c5a733a62f6c  tests/fixtures/synthetic/ledger_bad_missing_column.csv
+    1427  50ca4b395655e8a07ed5b0841b958c066ae7159e99eeb53debcbb69dc3eec7ee  tests/test_ledger_parse.py
+     653  91e4dd8a55d6baa69180f6be18c39f6924abca1072b8868cc2bd35a67064c909  tests/test_ledger_xlsx.py
+     771  d7fe8e02912e77e82af056130f1dd789ae9237e21b6d0d39a3753060d453e3f8  tests/test_entry_review.py
+     162  6954df42657e7d3d854fbdfe8ac0ccdfccc5f16b92fe72d1bcdfabd7e850599c  docs/usage/entry-review.md
+     160  b78d57bd9d2f34168b9e0dd5d81e70929f0c90c2e05cd149d80c93485184d0f8  examples/reports/entry-review-sample.md
+       7  752efe2d655d5770cd04f411b55ccd8963cbd97ad0e17cdabbdf96cbbd750a23  evals/seed/synthetic_ledger.csv
+    1326  02cdf9eca05d01d4462362b89296cac323a0f48447a7509991b61c7f3604b4e9  knowledge/rules/a-plus-rubric.json
+== QA doc self-check (docs/testing/ITER-20261229-05-*):
+docs/testing/ITER-20261229-05-ledger-entry-review-test-plan.md: lines=186 bytes=30457 issues=0
+exit_code=0
+
+===== EXTRA-E8: per-file new-test counts (no corpus env) =====
+== date: 2026-12-29T04:30:03+08:00
+== command: env -u XINSHEN_CORPUS_DIR python3 -m pytest -q tests/test_ledger_parse.py
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+67 passed, 1 warning in 1.23s
+exit_code=0
+== command: env -u XINSHEN_CORPUS_DIR python3 -m pytest -q tests/test_ledger_xlsx.py
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+13 passed, 1 warning in 0.16s
+exit_code=0
+== command: env -u XINSHEN_CORPUS_DIR python3 -m pytest -q tests/test_entry_review.py
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+45 passed, 1 warning in 1.82s
+exit_code=0
+
+===== EXTRA-E9: read-only fixture/seed parse summary (QA independent probe) =====
+== date: 2026-12-29T04:30:16+08:00
+evals/seed/synthetic_ledger.csv: format=csv mode=trade rows_total=6 rows_kept=6 duplicates_removed=0 trades=6 open_positions=0
+  SYN-0001 NQZ30 LONG q=1 entry=21500.25 exit=21520.25 stop=21490.25 fees=0.0 pnl=400.0 r=2.0 fills=2 flags=[]
+  SYN-0002 NQZ30 SHORT q=1 entry=21540.0 exit=21550.0 stop=21550.0 fees=0.0 pnl=-200.0 r=-1.0 fills=2 flags=[]
+  SYN-0003 ESZ30 LONG q=2 entry=5420.5 exit=5432.5 stop=5416.5 fees=0.0 pnl=1200.0 r=3.0 fills=2 flags=[]
+  SYN-0004 ESZ30 SHORT q=1 entry=5432.0 exit=5432.0 stop=5437.0 fees=0.0 pnl=0.0 r=0.0 fills=2 flags=[]
+  SYN-0005 NQZ30 LONG q=1 entry=21800.0 exit=21815.0 stop=None fees=0.0 pnl=300.0 r=None fills=2 flags=[]
+  SYN-0006 MNQZ30 LONG q=1 entry=22000.0 exit=22025.0 stop=21990.0 fees=0.0 pnl=50.0 r=2.5 fills=2 flags=[]
+tests/fixtures/synthetic/ledger_fill_level.csv: format=csv mode=fill rows_total=14 rows_kept=13 duplicates_removed=1 trades=5 open_positions=0
+  AUTO-000001 NQZ30 LONG q=2 entry=21000.0 exit=21015.0 stop=20995.0 fees=4.0 pnl=596.0 r=3.0 fills=3 flags=[]
+  AUTO-000002 ESZ30 LONG q=2 entry=5005.0 exit=5025.0 stop=4995.0 fees=2.0 pnl=1998.0 r=2.0 fills=4 flags=[]
+  AUTO-000003 NQZ30 LONG q=1 entry=21100.0 exit=21120.0 stop=21090.0 fees=2.0 pnl=398.0 r=2.0 fills=2 flags=[]
+  AUTO-000004 NQZ30 SHORT q=1 entry=21120.0 exit=21100.0 stop=21130.0 fees=2.0 pnl=398.0 r=2.0 fills=2 flags=[]
+  AUTO-000005 MNQZ30 LONG q=2 entry=22000.0 exit=22010.0 stop=None fees=0.0 pnl=40.0 r=None fills=2 flags=[]
+tests/fixtures/synthetic/ledger_aliases.csv: format=csv mode=trade rows_total=4 rows_kept=4 duplicates_removed=0 trades=4 open_positions=0
+  A-1 ESZ30 LONG q=1 entry=5420.5 exit=5428.5 stop=5416.5 fees=2.1 pnl=397.9 r=2.0 fills=2 flags=[]
+  A-2 NQZ30 SHORT q=1 entry=21100.0 exit=21090.0 stop=21110.0 fees=0.0 pnl=200.0 r=1.0 fills=2 flags=[]
+  A-3 MNQZ30 LONG q=2 entry=22000.0 exit=22020.0 stop=21990.0 fees=1.0 pnl=79.0 r=2.0 fills=2 flags=[]
+  A-4 ESZ30 SHORT q=1 entry=5450.0 exit=5440.0 stop=5460.0 fees=4.2 pnl=495.8 r=1.0 fills=2 flags=[]
+tests/fixtures/synthetic/synthetic-ledger.csv: format=csv mode=trade rows_total=4 rows_kept=4 duplicates_removed=0 trades=4 open_positions=0
+  SYN-0001 NQZ30 LONG q=1 entry=21500.25 exit=21512.5 stop=None fees=2.1 pnl=242.9 r=None fills=2 flags=[]
+  SYN-0002 NQZ30 SHORT q=1 entry=21540.0 exit=21528.75 stop=None fees=2.1 pnl=222.9 r=None fills=2 flags=[]
+  SYN-0003 ESZ30 LONG q=2 entry=5420.5 exit=5418.25 stop=None fees=4.2 pnl=-229.2 r=None fills=2 flags=[]
+  SYN-0004 ESZ30 SHORT q=1 entry=5432.0 exit=5441.0 stop=None fees=2.1 pnl=-452.1 r=None fills=2 flags=[]
+review L0 summary: {'trades': 6, 'findings': 38, 'pass': 0, 'fail': 0, 'unknown': 32, 'na': 6, 'r_defined': 5, 'r_undefined': 1, 'fees_usd': 0.0, 'net_pnl_usd': 1750.0}
+by_evidence_level: {'recorded': 0, 'computed': 0, 'user_reported': 0, 'unverifiable': 27, 'not_applicable': 6, 'needs_human_judgment': 5}
+unverifiable: 9
+exit_code=0

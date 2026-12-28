@@ -1,0 +1,2 @@
+trade_id,symbol,side,entry_time,entry_price,exit_time,quantity,stop_price,notes
+BAD-1,NQZ30,LONG,2030-06-01T14:00:00Z,21000.00,2030-06-01T14:30:00Z,1,20990.00,synthetic fixture missing exit_price column
