@@ -1,0 +1,75 @@
+==============================================================
+== ITER-20261229-02-cleaning-v0 QA retest log (合成 fixture 修复后复测)
+== date: 2026-12-29T02:24:26+08:00
+== role: qa-iter2 (independent QA, not a builder)
+== requirement: docs/requirements/REQ-20261229-02-cleaning-v0.md v1.0, section 5.1 (C1-C8)
+== repo: premise-trading-distill (branch iter/ITER-20261229-02-cleaning-v0); HEAD=9e5e5efa2d72f76328475dd877ead0584fec6894
+== env: XINSHEN_CORPUS_DIR=$XINSHEN_CORPUS_DIR (read-only); Python 3.12.3; pytest 9.2.0; PyYAML 6.0.1
+== fixture snapshot: files=13 bytes=12998
+== note: REQ section 5.1 bash block extracted verbatim (/tmp/iter2_qa_req.sh, 381 lines, sha256 c2ddc53bbffb6c7c1685f630e59a9c02826b2647c3f2979d48fc423ddcb10951)
+
+== section: FULL-BLOCK (REQ §5.1 bash 代码块原样执行；含清洗入口)
+== command: bash /tmp/iter2_qa_req.sh (cwd: repo root)
+== start: 2026-12-29T02:24:26+08:00
+cleaned: input_units=23530 indexed=17115 excluded=2570 duplicate=204 merged=3641 chunks=18364 out=data/cleaned
+AC1 PASS tree_sha256=61f3d76b0e8a7428d6a19a9626b046ad2085d82860e9aa5a2570cf16d2f4cec2 files=4
+AC2 PASS segments=23530 chunks=18364 valid_quotes=5/5
+AC3 PASS {'excluded': 2570, 'merged': 3641, 'indexed': 17115, 'duplicate': 204} chunks=18364 excluded_rows=2570
+AC4 PASS scanned=48 violations=0
+AC5 PASS raw_hits=19/20 cleaned_hits=20/20
+AC6 PASS tokenizer_passed=5
+AC7 PASS
+AC8 PASS pytest_passed=85 orig_passed=43 cleaning_test_files=2 scanned=48 violations=0
+== end: 2026-12-29T02:25:05+08:00
+exit_code=0
+
+==============================================================
+== date: 2026-12-29T02:25:08+08:00
+== role: qa-iter2 (independent QA)
+== section: EXTRA-pytest-q
+== command: python3 -m pytest -q
+== start: 2026-12-29T02:25:08+08:00
+........................................................................ [ 84%]
+.............                                                            [100%]
+=============================== warnings summary ===============================
+../../../../home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+85 passed, 1 warning in 4.23s
+== end: 2026-12-29T02:25:15+08:00
+exit_code=0
+
+==============================================================
+== date: 2026-12-29T02:25:15+08:00
+== role: qa-iter2 (independent QA)
+== section: EXTRA-verify-all
+== command: python3 scripts/verify_cleaning.py --all
+== start: 2026-12-29T02:25:15+08:00
+verify determinism: PASS (files=4 tree_sha256=61f3d76b0e8a7428d6a19a9626b046ad2085d82860e9aa5a2570cf16d2f4cec2 corpus_diff=0)
+verify provenance: PASS (segments=23530 chunks=18364 valid_quotes=5/5)
+verify accounting: PASS (input_units=23530 indexed=17115 excluded=2570 duplicate=204 merged=3641 chunks=18364 excluded_rows=2570)
+verify hygiene: PASS (chunks=18364 marker_hits=0 pii_hits=0 corpus_markers_ok=True compliance_scanned=48 fixture_files=13)
+verify gaps: PASS (gaps_len=1229)
+== end: 2026-12-29T02:25:20+08:00
+exit_code=0
+
+==============================================================
+== date: 2026-12-29T02:25:20+08:00
+== role: qa-iter2 (independent QA)
+== section: SNAPSHOT (复测终态；不含绝对路径)
+fixture_files=13
+fixture_bytes=12998
+data/cleaned/segments.jsonl 13241921 fb4a04044741f143
+data/cleaned/chunks.jsonl 13056379 aec011074e533b9b
+data/cleaned/excluded.jsonl 302997 d2932f461f57c8b7
+data/cleaned/manifest.json 124 efbaafecd127000c
+evals/results/cleaning-v0.json 8452 64446064aada10f6
+tracked_files= 70
+porcelain_entries= 21
+exit_code=0
+== end: 2026-12-29T02:25:20+08:00

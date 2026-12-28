@@ -1,0 +1,389 @@
+{
+  "retrieval": {
+    "queries": 20,
+    "raw_recall_at_5": 0.95,
+    "cleaned_recall_at_5": 1.0,
+    "results": [
+      {
+        "id": "RQ-01",
+        "raw_top_source_ids": [
+          "XS-NOTION-14",
+          "XS-BOOK-02",
+          "XS-BOOK-12",
+          "XS-NOTION-15",
+          "XS-BOOK-13"
+        ],
+        "cleaned_top_source_ids": [
+          "XS-BOOK-02",
+          "XS-NOTION-14",
+          "XS-BOOK-12",
+          "XS-NOTION-15",
+          "XS-BOOK-13"
+        ],
+        "raw_hit": true,
+        "cleaned_hit": true
+      },
+      {
+        "id": "RQ-02",
+        "raw_top_source_ids": [
+          "XS-V19",
+          "XS-NOTION-07",
+          "XS-Discord",
+          "XS-BOOK-05",
+          "XS-BOOK-12"
+        ],
+        "cleaned_top_source_ids": [
+          "XS-NOTION-07",
+          "XS-V19",
+          "XS-Discord",
+          "XS-BOOK-05",
+          "XS-BOOK-12"
+        ],
+        "raw_hit": true,
+        "cleaned_hit": true
+      },
+      {
+        "id": "RQ-03",
+        "raw_top_source_ids": [
+          "XS-BOOK-05",
+          "XS-BOOK-09",
+          "XS-BOOK-10",
+          "XS-NOTION-13",
+          "XS-NOTION-06"
+        ],
+        "cleaned_top_source_ids": [
+          "XS-NOTION-13",
+          "XS-BOOK-05",
+          "XS-BOOK-09",
+          "XS-BOOK-10",
+          "XS-NOTION-06"
+        ],
+        "raw_hit": true,
+        "cleaned_hit": true
+      },
+      {
+        "id": "RQ-04",
+        "raw_top_source_ids": [
+          "XS-BOOK-12",
+          "XS-NOTION-15",
+          "XS-NOTION-14",
+          "XS-BOOK-05",
+          "XS-V32"
+        ],
+        "cleaned_top_source_ids": [
+          "XS-BOOK-12",
+          "XS-NOTION-15",
+          "XS-NOTION-14",
+          "XS-BOOK-05",
+          "XS-V32"
+        ],
+        "raw_hit": true,
+        "cleaned_hit": true
+      },
+      {
+        "id": "RQ-05",
+        "raw_top_source_ids": [
+          "XS-BOOK-11",
+          "XS-NOTION-14",
+          "XS-NOTION-15",
+          "XS-V43",
+          "XS-BOOK-13"
+        ],
+        "cleaned_top_source_ids": [
+          "XS-BOOK-11",
+          "XS-NOTION-14",
+          "XS-V43",
+          "XS-NOTION-15",
+          "XS-L08"
+        ],
+        "raw_hit": true,
+        "cleaned_hit": true
+      },
+      {
+        "id": "RQ-06",
+        "raw_top_source_ids": [
+          "XS-BOOK-12",
+          "XS-BOOK-13",
+          "XS-BOOK-11",
+          "XS-BOOK-02",
+          "XS-V39"
+        ],
+        "cleaned_top_source_ids": [
+          "XS-BOOK-12",
+          "XS-BOOK-13",
+          "XS-BOOK-11",
+          "XS-V39",
+          "XS-BOOK-02"
+        ],
+        "raw_hit": true,
+        "cleaned_hit": true
+      },
+      {
+        "id": "RQ-07",
+        "raw_top_source_ids": [
+          "XS-Discord",
+          "XS-BOOK-12",
+          "XS-BOOK-11",
+          "XS-BILIBILI",
+          "XS-BOOK-13"
+        ],
+        "cleaned_top_source_ids": [
+          "XS-V36",
+          "XS-Discord",
+          "XS-BOOK-12",
+          "XS-BOOK-11",
+          "XS-L02"
+        ],
+        "raw_hit": true,
+        "cleaned_hit": true
+      },
+      {
+        "id": "RQ-08",
+        "raw_top_source_ids": [
+          "XS-NOTION-14",
+          "XS-NOTION-15",
+          "XS-BOOK-11",
+          "XS-Discord",
+          "XS-BILIBILI"
+        ],
+        "cleaned_top_source_ids": [
+          "XS-NOTION-15",
+          "XS-NOTION-14",
+          "XS-V42",
+          "XS-BOOK-11",
+          "XS-Discord"
+        ],
+        "raw_hit": true,
+        "cleaned_hit": true
+      },
+      {
+        "id": "RQ-09",
+        "raw_top_source_ids": [
+          "XS-BOOK-11",
+          "XS-BILIBILI",
+          "XS-Discord",
+          "XS-L06",
+          "XS-V43"
+        ],
+        "cleaned_top_source_ids": [
+          "XS-V43",
+          "XS-BOOK-11",
+          "XS-Discord",
+          "XS-L06",
+          "XS-V42"
+        ],
+        "raw_hit": true,
+        "cleaned_hit": true
+      },
+      {
+        "id": "RQ-10",
+        "raw_top_source_ids": [
+          "XS-V27",
+          "XS-NOTION-11",
+          "XS-NOTION-08",
+          "XS-Discord",
+          "XS-V03"
+        ],
+        "cleaned_top_source_ids": [
+          "XS-V27",
+          "XS-V03",
+          "XS-NOTION-11",
+          "XS-NOTION-08",
+          "XS-Discord"
+        ],
+        "raw_hit": true,
+        "cleaned_hit": true
+      },
+      {
+        "id": "RQ-11",
+        "raw_top_source_ids": [
+          "XS-V32",
+          "XS-Discord",
+          "XS-BOOK-01",
+          "XS-NOTION-14",
+          "XS-BILIBILI"
+        ],
+        "cleaned_top_source_ids": [
+          "XS-V32",
+          "XS-Discord",
+          "XS-BOOK-01",
+          "XS-NOTION-14",
+          "XS-V34"
+        ],
+        "raw_hit": true,
+        "cleaned_hit": true
+      },
+      {
+        "id": "RQ-12",
+        "raw_top_source_ids": [
+          "XS-Discord",
+          "XS-BOOK-12",
+          "XS-NOTION-02",
+          "XS-BOOK-09",
+          "XS-BOOK-13"
+        ],
+        "cleaned_top_source_ids": [
+          "XS-V31",
+          "XS-BOOK-09",
+          "XS-Discord",
+          "XS-BOOK-12",
+          "XS-BOOK-13"
+        ],
+        "raw_hit": false,
+        "cleaned_hit": true
+      },
+      {
+        "id": "RQ-13",
+        "raw_top_source_ids": [
+          "XS-Discord",
+          "XS-BOOK-06",
+          "XS-BOOK-10",
+          "XS-BOOK-09",
+          "XS-BOOK-12"
+        ],
+        "cleaned_top_source_ids": [
+          "XS-Discord",
+          "XS-BOOK-06",
+          "XS-L06",
+          "XS-BOOK-10",
+          "XS-BOOK-09"
+        ],
+        "raw_hit": true,
+        "cleaned_hit": true
+      },
+      {
+        "id": "RQ-14",
+        "raw_top_source_ids": [
+          "XS-BOOK-06",
+          "XS-BOOK-07",
+          "XS-BOOK-12",
+          "XS-V38",
+          "XS-V03"
+        ],
+        "cleaned_top_source_ids": [
+          "XS-BOOK-06",
+          "XS-BOOK-07",
+          "XS-BOOK-12",
+          "XS-V38",
+          "XS-V02"
+        ],
+        "raw_hit": true,
+        "cleaned_hit": true
+      },
+      {
+        "id": "RQ-15",
+        "raw_top_source_ids": [
+          "XS-BOOK-07",
+          "XS-NOTION-02",
+          "XS-BOOK-11",
+          "XS-Discord",
+          "XS-BOOK-02"
+        ],
+        "cleaned_top_source_ids": [
+          "XS-BOOK-07",
+          "XS-NOTION-02",
+          "XS-Discord",
+          "XS-L18",
+          "XS-L09"
+        ],
+        "raw_hit": true,
+        "cleaned_hit": true
+      },
+      {
+        "id": "RQ-16",
+        "raw_top_source_ids": [
+          "XS-NOTION-16",
+          "XS-V42",
+          "XS-V39",
+          "XS-L07",
+          "XS-NOTION-01"
+        ],
+        "cleaned_top_source_ids": [
+          "XS-NOTION-16",
+          "XS-V42",
+          "XS-V39",
+          "XS-L07",
+          "XS-L06"
+        ],
+        "raw_hit": true,
+        "cleaned_hit": true
+      },
+      {
+        "id": "RQ-17",
+        "raw_top_source_ids": [
+          "XS-BOOK-10",
+          "XS-BOOK-12",
+          "XS-BOOK-13",
+          "XS-NOTION-08",
+          "XS-BOOK-04"
+        ],
+        "cleaned_top_source_ids": [
+          "XS-BOOK-10",
+          "XS-BOOK-12",
+          "XS-BOOK-13",
+          "XS-NOTION-08",
+          "XS-NOTION-10"
+        ],
+        "raw_hit": true,
+        "cleaned_hit": true
+      },
+      {
+        "id": "RQ-18",
+        "raw_top_source_ids": [
+          "XS-BOOK-02",
+          "XS-V07",
+          "XS-NOTION-11",
+          "XS-NOTION-12",
+          "XS-V09"
+        ],
+        "cleaned_top_source_ids": [
+          "XS-BOOK-02",
+          "XS-V07",
+          "XS-L20",
+          "XS-NOTION-11",
+          "XS-L03"
+        ],
+        "raw_hit": true,
+        "cleaned_hit": true
+      },
+      {
+        "id": "RQ-19",
+        "raw_top_source_ids": [
+          "XS-BOOK-12",
+          "XS-Discord",
+          "XS-BOOK-04",
+          "XS-BOOK-02",
+          "XS-NOTION-12"
+        ],
+        "cleaned_top_source_ids": [
+          "XS-BOOK-12",
+          "XS-Discord",
+          "XS-BOOK-04",
+          "XS-BOOK-02",
+          "XS-NOTION-05"
+        ],
+        "raw_hit": true,
+        "cleaned_hit": true
+      },
+      {
+        "id": "RQ-20",
+        "raw_top_source_ids": [
+          "XS-Discord",
+          "XS-NOTION-12",
+          "XS-X",
+          "XS-NOTION-08",
+          "XS-WEBSITE"
+        ],
+        "cleaned_top_source_ids": [
+          "XS-NOTION-08",
+          "XS-NOTION-12",
+          "XS-X",
+          "XS-L20",
+          "XS-Discord"
+        ],
+        "raw_hit": true,
+        "cleaned_hit": true
+      }
+    ]
+  }
+}

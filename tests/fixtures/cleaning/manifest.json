@@ -1,0 +1,15 @@
+{
+  "manifest_version": "fixture-v1",
+  "note": "合成 fixture 清单（仅测试用）；路径为 fixture 语料根相对路径。",
+  "sources": [
+    {"source_id": "FIX-T01", "type": "video_transcript", "title": "合成文字稿 T01：虚构样例甲", "path": "T01.md"},
+    {"source_id": "FIX-T02", "type": "video_transcript", "title": "合成文字稿 T02：虚构删减版", "path": "T02.md"},
+    {"source_id": "FIX-BOOK-1", "type": "textbook", "title": "合成书稿 甲部", "path": "book.md"},
+    {"source_id": "FIX-NOTION-1", "type": "notion_page", "title": "合成测试页", "path": "notion.md"},
+    {"source_id": "FIX-WEBSITE", "type": "official_website", "title": "合成测试官网页", "path": "website.md"},
+    {"source_id": "FIX-DISCORD", "type": "discord_dedup", "title": "合成 Discord 发言", "path": "discord.jsonl"},
+    {"source_id": "FIX-X", "type": "x_tweets", "title": "合成 X 推文", "path": "x.jsonl"},
+    {"source_id": "FIX-BILIBILI", "type": "bilibili_dynamics", "title": "合成 B站动态", "path": "bilibili.json"},
+    {"source_id": "FIX-XHS", "type": "xiaohongshu_notes", "title": "合成小红书笔记", "path": "xhs.jsonl"}
+  ]
+}

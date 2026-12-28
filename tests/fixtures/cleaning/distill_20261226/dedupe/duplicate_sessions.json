@@ -1,0 +1,12 @@
+[
+  {
+    "a": "T01",
+    "b": "T02",
+    "a_in_b": 0.6,
+    "b_in_a": 0.95,
+    "full": "T01",
+    "cut": "T02",
+    "cut_coverage_by_full": 0.95,
+    "recommendation": "测试：T02 为 T01 的删减重复版，以 T01 为正本"
+  }
+]
