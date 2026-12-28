@@ -62,3 +62,22 @@ AC8 PASS total_passed=282 orig_passed=157 ledger=80 review=45
 AC9 PASS scanned=78 violations=0
 == --- stdout/stderr end ---
 exit_code=0
+
+== FINAL-RERUN-3 (post-commit de6ba77, clean working tree): 2026-12-29T04:47:26+08:00
+== repo: premise-trading-distill  branch: iter/ITER-20261229-05-ledger-entry-review  head: de6ba77ef3025d9142cb5b7b394360a587e688c9  porcelain_lines=1
+== script: /tmp/iter5_req_qa.sh  lines=1172  sha256=cbe7ffbeaf247f3e0fc4ada9cb958f7a7499411ddfdd9c96fea3781d72b034dd
+== reviews: domain sha256=e36acb0d6b9cad9b6241c631f0088d5608757dc07937d3542a995abba9111d19 lines=198; compliance sha256=a895c24ea59b1701bbe759f0c77dfd381103b5ca6a19e19da5aa5e5d1bcc8fde lines=153
+== env: XINSHEN_CORPUS_DIR=<set; read-only corpus root; value omitted from log>
+== command: XINSHEN_CORPUS_DIR=<corpus-root> bash /tmp/iter5_req_qa.sh
+== --- stdout/stderr begin ---
+AC1 PASS files=11 pending=180
+AC2 PASS seed_trades=6 errs=0
+AC3 PASS xlsx_csv_equal=yes errs=0
+AC4 PASS errs=0
+AC5 PASS errs=0
+AC6 PASS citations=152 unique=70 corpus=on checked=70/70 rules=148/148
+AC7 PASS md_lines=160 errs=0
+AC8 PASS total_passed=282 orig_passed=157 ledger=80 review=45
+AC9 PASS scanned=78 violations=0
+== --- stdout/stderr end ---
+exit_code=0
