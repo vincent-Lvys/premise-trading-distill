@@ -1,0 +1,391 @@
+# QA raw log — Iteration 0 FINAL RETEST (C1–C11 faithful execution of REQ-20261228-00-iteration0 §5.1)
+# role: qa-iter0 (independent QA; not a build role)
+# executed_at_utc: 2026-12-28T14:36:16Z .. 2026-12-28T14:36:27Z
+# target HEAD: 22b974b586e325af79d4a386e0b80911be7a7d2f (branch main); previous HEAD f61a2e3 was initial-test baseline
+# REQ version: REQ-20261228-00-iteration0 v1.1 (AC frozen)
+# note: all commands below were executed BEFORE writing final-retest.log / updating the test report;
+#       pre-write worktree state is recorded in C1-c, C7 and POST-CHECK sections (CLEAN).
+# note: no personal email literal appears in this log (only git@github.com in remote URL).
+# ----------------------------------------------------------------------
+QA_RUN_START=2026-12-28T14:36:16Z
+PWD=/mnt/e/XinShenTrades/premise-trading-distill
+GIT_HEAD=22b974b586e325af79d4a386e0b80911be7a7d2f
+PYTHON=Python 3.12.3
+PYTEST=pytest 9.2.0
+GH=gh version 2.45.0 (2025-07-18 Ubuntu 2.45.0-1ubuntu0.3)
+
+################################################################
+## C1 (AC1)
+################################################################
+
+=== C1-a branch / remote / repo visibility / gh user ===
+$ git rev-parse --is-inside-work-tree
+true
+[exit=0]
+$ git rev-parse --abbrev-ref HEAD
+main
+[exit=0]
+$ git remote get-url origin
+git@github.com:vincent-Lvys/premise-trading-distill.git
+[exit=0]
+$ gh repo view vincent-Lvys/premise-trading-distill --json visibility,defaultBranchRef --jq '.visibility + " " + .defaultBranchRef.name'
+PUBLIC main
+[exit=0]
+$ gh api user --jq '.login + " " + (.id|tostring)'
+vincent-Lvys 42958499
+[exit=0]
+
+=== C1-b commit convention + noreply identity ===
+$ python3 - <<PY  (Conventional Commits + ITER tag + noreply identity scan)
+COMMITS 2
+ERRORS []
+[exit=0]
+
+=== C1-c clean worktree + pushed (run BEFORE any QA file writes) ===
+$ test -z "$(git status --porcelain)" && echo CLEAN || { echo DIRTY; git status --porcelain; }
+CLEAN
+[exit=0]
+$ LOCAL=$(git rev-parse HEAD); REMOTE=$(gh api repos/vincent-Lvys/premise-trading-distill/commits/main --jq .sha); compare
+LOCAL=22b974b586e325af79d4a386e0b80911be7a7d2f
+REMOTE=22b974b586e325af79d4a386e0b80911be7a7d2f
+PUSHED 22b974b586e325af79d4a386e0b80911be7a7d2f
+[exit=0]
+$ git log --format='%an | %cn' | sort -u
+vincent-Lvys | vincent-Lvys
+[exit=0]
+
+################################################################
+## C2 (AC2)
+################################################################
+
+=== C2-a CI workflow file and step keywords ===
+$ test -f .github/workflows/ci.yml && echo CI_FILE_OK
+CI_FILE_OK
+[exit=0]
+$ grep -qF -- 'push:' .github/workflows/ci.yml
+OK  push:
+$ grep -qF -- 'pytest' .github/workflows/ci.yml
+OK  pytest
+$ grep -qF -- 'evals/run_all.py' .github/workflows/ci.yml
+OK  evals/run_all.py
+$ grep -qF -- '--suite schema' .github/workflows/ci.yml
+OK  --suite schema
+$ grep -qF -- 'ls-files' .github/workflows/ci.yml
+OK  ls-files
+$ grep -qE 'pip3? install|uv sync|uv pip install' .github/workflows/ci.yml && echo OK_INSTALL || echo MISSING_INSTALL
+OK_INSTALL
+[exit=0]
+
+=== C2-b Actions run for HEAD ===
+$ python3 - <<PY  (gh run list --workflow ci.yml matching headSha)
+HEAD 22b974b586e325af79d4a386e0b80911be7a7d2f
+RUNS_FOR_HEAD [{'conclusion': 'success', 'databaseId': 52316659449, 'headBranch': 'main', 'headSha': '22b974b586e325af79d4a386e0b80911be7a7d2f', 'status': 'completed', 'url': 'https://github.com/vincent-Lvys/premise-trading-distill/actions/runs/52316659449'}]
+CI_GREEN True
+[exit=0]
+
+################################################################
+## C3 (AC3)
+################################################################
+
+=== C3-a .gitignore behaviour ===
+$ test -f .gitignore && echo GITIGNORE_OK
+GITIGNORE_OK
+[exit=0]
+$ # 11 paths expected IGNORED
+$ git check-ignore -q data/x
+IGNORED  data/x
+$ git check-ignore -q data/cleaned/x.jsonl
+IGNORED  data/cleaned/x.jsonl
+$ git check-ignore -q data/trades.csv
+IGNORED  data/trades.csv
+$ git check-ignore -q data/index.sqlite
+IGNORED  data/index.sqlite
+$ git check-ignore -q data/raw.mp4
+IGNORED  data/raw.mp4
+$ git check-ignore -q .env
+IGNORED  .env
+$ git check-ignore -q x.key
+IGNORED  x.key
+$ git check-ignore -q x.pem
+IGNORED  x.pem
+$ git check-ignore -q __pycache__/x.pyc
+IGNORED  __pycache__/x.pyc
+$ git check-ignore -q .pytest_cache/x
+IGNORED  .pytest_cache/x
+$ git check-ignore -q x.tmp
+IGNORED  x.tmp
+$ # 3 paths expected OK_NOT_IGNORED
+$ git check-ignore -q tests/fixtures/synthetic/x.csv
+OK_NOT_IGNORED  tests/fixtures/synthetic/x.csv
+$ git check-ignore -q docs/testing/ITER-20261228-00-iteration0-test-plan.md
+OK_NOT_IGNORED  docs/testing/ITER-20261228-00-iteration0-test-plan.md
+$ git check-ignore -q docs/testing/ITER-20261228-00-iteration0-raw/command.log
+OK_NOT_IGNORED  docs/testing/ITER-20261228-00-iteration0-raw/command.log
+
+=== C3-b LICENSE / README / CHANGELOG ===
+$ grep -qF -- 'MIT License' LICENSE
+OK LICENSE MIT License
+$ grep -qF -- 'Permission is hereby granted' LICENSE
+OK LICENSE Permission is hereby granted
+$ grep -lF 'CC BY 4.0' LICENSE* README.md 2>/dev/null | head -1 | grep -q . && echo OK_CC_BY || echo MISSING_CC_BY
+OK_CC_BY
+[exit=0]
+$ grep -qF -- 'premise-trading-distill' README.md
+OK README premise-trading-distill
+$ grep -qF -- 'v0' README.md
+OK README v0
+$ grep -qF -- '状态' README.md
+OK README 状态
+$ grep -qF -- '不构成投资建议' README.md
+OK README 不构成投资建议
+$ grep -qF -- 'pytest' README.md
+OK README pytest
+$ grep -qF -- 'evals/run_all.py' README.md
+OK README evals/run_all.py
+$ grep -qF -- '--suite schema' README.md
+OK README --suite schema
+$ grep -qF -- 'CI' README.md
+OK README CI
+$ grep -qF -- '语料' README.md
+OK README 语料
+$ grep -qE '(不入库|不提交|不包含|不收录|不进入).*语料|语料.*(不入库|不提交|不包含|不收录|不进入)' README.md && echo OK_CORPUS_DISCLAIMER || echo MISSING_CORPUS_DISCLAIMER
+OK_CORPUS_DISCLAIMER
+[exit=0]
+$ grep -qF -- 'Keep a Changelog' CHANGELOG.md
+OK CHANGELOG Keep a Changelog
+$ grep -qF -- 'ITER-20261228-00-iteration0' CHANGELOG.md
+OK CHANGELOG ITER-20261228-00-iteration0
+$ grep -qE '^## \[?Unreleased\]?|^### (Added|新增)' CHANGELOG.md && echo OK_CHANGELOG_STYLE || echo MISSING_CHANGELOG_STYLE
+OK_CHANGELOG_STYLE
+[exit=0]
+
+=== C3-c pyproject.toml parse ===
+$ python3 - <<PY  (tomllib parse checks)
+NAME premise-trading-distill
+REQUIRES_PYTHON >=3.10
+PYTEST_DEPS ['pytest>=8']
+ERRORS []
+[exit=0]
+
+################################################################
+## C4 (AC4)
+################################################################
+
+=== C4-a agent files and 10 roles coverage ===
+$ python3 - <<PY  (agent md files / H1 / 职责 典型产出 硬边界 / 10 roles)
+ROLE Leader -> ['leader.md']
+ROLE 需求/产品 -> ['requirements-product.md']
+ROLE 知识工程师 -> ['knowledge-engineer.md']
+ROLE 检索/评测工程师 -> ['retrieval-eval-engineer.md']
+ROLE 应用/后端工程师 -> ['app-backend-engineer.md']
+ROLE 前端/报告工程师 -> ['frontend-report-engineer.md']
+ROLE 测试/QA -> ['qa-engineer.md']
+ROLE 领域审校 -> ['domain-reviewer.md']
+ROLE 引用/合规审校 -> ['compliance-reviewer.md']
+ROLE 发布/运维 -> ['release-ops.md']
+AGENT_FILES 10
+ROLES_OK 10 /10
+ERRORS []
+[exit=0]
+
+=== C4-b minimum team config template ===
+$ python3 - <<PY  (README 最小团队配置 heading / table data rows / keywords)
+TEMPLATE_ROWS 6
+ERRORS []
+[exit=0]
+
+################################################################
+## C5 (AC5)
+################################################################
+
+=== C5 requirements/testing README existence, line counts, keywords ===
+$ test -f docs/requirements/README.md / wc -l
+EXISTS docs/requirements/README.md 43 lines
+$ test -f docs/testing/README.md / wc -l
+EXISTS docs/testing/README.md 61 lines
+$ grep -qF -- 'REQ' docs/requirements/README.md
+OK req REQ
+$ grep -qF -- 'AC' docs/requirements/README.md
+OK req AC
+$ grep -qF -- '验收标准' docs/requirements/README.md
+OK req 验收标准
+$ grep -qF -- '阈值' docs/requirements/README.md
+OK req 阈值
+$ grep -qF -- '证据路径' docs/requirements/README.md
+OK req 证据路径
+$ grep -qF -- '变更记录' docs/requirements/README.md
+OK req 变更记录
+$ grep -qF -- '模板' docs/requirements/README.md
+OK req 模板
+$ grep -qF -- '范围' docs/requirements/README.md
+OK req 范围
+$ grep -qF -- '测试计划' docs/testing/README.md
+OK test 测试计划
+$ grep -qF -- '测试报告' docs/testing/README.md
+OK test 测试报告
+$ grep -qF -- '原始日志' docs/testing/README.md
+OK test 原始日志
+$ grep -qF -- '退出码' docs/testing/README.md
+OK test 退出码
+$ grep -qF -- '阈值' docs/testing/README.md
+OK test 阈值
+$ grep -qF -- '模板' docs/testing/README.md
+OK test 模板
+$ grep -qF -- '独立' docs/testing/README.md
+OK test 独立
+$ grep -qF -- 'AC' docs/testing/README.md
+OK test AC
+$ grep -qF -- 'docs/testing/' docs/testing/README.md
+OK test docs/testing/
+
+################################################################
+## C6 (AC6)
+################################################################
+
+=== C6 eval scaffold ===
+$ test -f evals/run_all.py && echo RUN_ALL_OK
+RUN_ALL_OK
+[exit=0]
+$ python3 - <<PY  (evals/schema JSON parse + $schema + case/suite name)
+SCHEMA_FILES ['eval_case.schema.json', 'eval_suite.schema.json']
+ERRORS []
+[exit=0]
+$ grep -nF -- '--suite' evals/run_all.py | head -3
+124:        "--suite",
+$ grep -rnF 'XinShenTrades' evals/run_all.py evals/schema || echo 'OK no corpus ref'
+OK no corpus ref
+$ grep -nE '\b(requests|urllib|httpx|socket)\b' evals/run_all.py || echo 'OK no network import'
+OK no network import
+$ python3 evals/run_all.py --suite schema; echo "EVAL_SCHEMA_EXIT=$?"
+suite: schema
+schema_dir: evals/schema
+schema_files: ['eval_case.schema.json', 'eval_suite.schema.json']
+schema self-check OK (2 files)
+EVAL_SCHEMA_EXIT=0
+
+################################################################
+## C7 (AC7)
+################################################################
+
+=== C7 synthetic fixtures ===
+$ python3 - <<PY  (tests/fixtures/synthetic files + corpus path scan)
+SYNTHETIC_FILES ['synthetic-ledger.csv']
+ERRORS []
+[exit=0]
+$ python3 -m pytest -q; echo "PYTEST_EXIT=$?"
+...........                                                              [100%]
+=============================== warnings summary ===============================
+../../../../home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+11 passed, 1 warning in 0.43s
+PYTEST_EXIT=0
+TESTS_WITH_schema=2
+TESTS_WITH_ls-files=4
+TESTS_WITH_email=2
+TESTS_WITH_邮箱=2
+$ test -z "$(git status --porcelain)" && echo CLEAN_AFTER_PYTEST || { echo DIRTY_AFTER_PYTEST; git status --porcelain; }
+CLEAN_AFTER_PYTEST
+[exit=0]
+
+################################################################
+## C8 (AC8)
+################################################################
+
+=== C8-a document corrections and residual scan ===
+$ python3 - <<PY  (CLAUDE.md + docs/development-plan.md keyword/residual/§7 scan)
+DOC_ERRORS []
+[exit=0]
+
+=== C8-b actual GitHub account ===
+$ gh api user --jq '.login + " " + (.id|tostring)'
+vincent-Lvys 42958499
+[exit=0]
+
+=== C8-c CLAUDE.md §7 checkboxes (manual review) ===
+$ awk '/^## 7\. /{f=1} f' CLAUDE.md | grep -nE '^- \[[ x]\]'
+3:- [x] 2026-12-27：创建根目录与 `CLAUDE.md`（本文件）。
+4:- [x] 2026-12-27：开发计划 v0.2 重做；v0.3 新增 S1 语料清洗与 Iteration 2（见 `docs/iterations/ITER-20261227-02-corpus-cleaning-plan.md`）；v0.4 补齐需求/产品、开发/构建、独立测试/QA 角色与 GitHub 账号确认条款（见 `docs/iterations/ITER-20261227-03-team-roles-github.md`）。
+5:- [x] 2026-12-28：用户回复「开始吧」，确认开发计划 `docs/development-plan.md` v0.4（已确认）。
+6:- [x] 2026-12-28：Iteration 0：初始化 Git 仓库、项目骨架、`.claude/agents/` 角色定义（10 角色 + 最小团队配置模板）、需求/测试目录与评测骨架（用户 2026-12-28 确认计划并开始）。
+7:- [ ] Iteration 1：来源登记、语料审计、评测种子集。
+8:- [ ] Iteration 2：语料清洗管线 v0（复用 v6 修复版 + 去重，确定性清洗，双轨引用/检索层）。
+9:- [ ] 仍需用户提供：样例交割单（真实脱敏格式优先）、可用历史行情数据源、首批测试区间；A+ 检查表 v0 与工程假设在 Iteration 3 后请用户确认；GitHub 推送由用户本人登录授权（账号 `vincent-Lvys`、仓库 `vincent-Lvys/premise-trading-distill`（public，默认分支 `main`）、许可证已确认；旧候选 `DucklingDev` 已作废并更正）。
+[exit=0]
+
+################################################################
+## C9 (AC9)
+################################################################
+
+=== C9-1 archive sha256 ===
+docs/archive/development-plan-v0.1.md: OK
+docs/archive/development-plan-v0.2.md: OK
+docs/archive/development-plan-v0.3.md: OK
+[exit=0]
+
+=== C9-2 historical 5 files hash / correction ===
+$ python3 - <<PY  (sha256 baseline compare; UNCHANGED or CORRECTION_APPENDED)
+UNCHANGED docs/iterations/ITER-20261227-00-planning.md
+UNCHANGED docs/iterations/ITER-20261227-01-plan-v0.2.md
+UNCHANGED docs/iterations/ITER-20261227-02-corpus-cleaning-plan.md
+UNCHANGED docs/iterations/ITER-20261227-03-team-roles-github.md
+UNCHANGED docs/requirements/REQ-20261227-03-team-roles-github.md
+ERRORS []
+[exit=0]
+
+=== C9-3 external corpus modified since 2026-12-28 00:00 (expected 0 lines) ===
+$ find /mnt/e/XinShenTrades -type f -newermt '2026-12-28 00:00' -not -path '/mnt/e/XinShenTrades/premise-trading-distill/*' -print
+--- corpus-above (expected 0 lines) ---
+
+=== C9-4 git ls-files corpus scan ===
+$ git ls-files | grep -Ei '(^|/)(data|transcripts|transcripts_fixed|transcripts_zh|discord|notion|cleaned)/|\.(mp4|srt|wav|m4a|mp3)$|\.raw\.txt$|XinShenTrades_课本' || echo 'OK no corpus tracked'
+OK no corpus tracked
+
+################################################################
+## C10 (AC10)
+################################################################
+
+=== C10-1 tracked filenames scan ===
+$ git ls-files | grep -Ei '(forbidden names pattern)' || echo 'OK tracked names'
+OK tracked names
+
+=== C10-2 tracked text content scan (email / credentials) ===
+$ python3 - <<PY  (scan all git ls-files text for email + cred shapes)
+SCANNED_FILES 46
+HITS 0
+
+[exit=0]
+
+################################################################
+## C11 (AC11)
+################################################################
+
+=== C11-a ITER 9 fields / roles / placeholder / AC coverage ===
+$ python3 - <<PY  (ITER field/role/placeholder/AC scan)
+SUB_AGENTS ['build-core-iter0', 'build-eval-iter0', 'build-roles-iter0', 'compliance-review-iter0', 'domain-review-iter0', 'qa-iter0', 'req-author-iter0']
+BUILDS ['build-core-iter0', 'build-eval-iter0', 'build-roles-iter0']
+ITER_ERRORS []
+[exit=0]
+
+=== C11-b QA artifacts + independent review reports ===
+$ python3 - <<PY  (test plan/report/raw logs + docs/reviews scan)
+RAW_LOG_FILES ['docs/testing/ITER-20261228-00-iteration0-raw/C1-C11-raw.log', 'docs/testing/ITER-20261228-00-iteration0-raw/final-snapshot.log', 'docs/testing/ITER-20261228-00-iteration0-raw/post-qa-artifacts-check.log']
+REVIEW_FILES ['ITER-20261228-00-compliance-review.md', 'ITER-20261228-00-domain-review.md']
+EVIDENCE_ERRORS []
+[exit=0]
+
+=== C11-c no tag/Release ===
+$ git tag -l
+[exit=0]
+TAG_LINES=0
+
+=== POST-CHECK (before QA writes) git status ===
+$ git status --porcelain
+[exit=0]
+POST_CHECK_CLEAN
+QA_RUN_END=2026-12-28T14:36:27Z

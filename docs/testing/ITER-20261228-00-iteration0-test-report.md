@@ -1,14 +1,14 @@
-# ITER-20261228-00-iteration0 测试报告（Iteration 0 初测）
+# ITER-20261228-00-iteration0 测试报告（Iteration 0 初测 + 最终复测）
 
 - 迭代 ID：`ITER-20261228-00-iteration0`
 - 需求 ID：`REQ-20261228-00-iteration0`（冻结 AC v1.1，检查命令 C1–C11）
 - 独立测试/QA：`qa-iter0`（非构建角色，未参与实现；只读检查，只写 `docs/testing/` 本迭代产物）
-- 执行时间（UTC）：2026-12-28T14:27:33Z — 2026-12-28T14:27:44Z（初始全量 C1–C11）
-- 被测仓库/分支：`/mnt/e/XinShenTrades/premise-trading-distill`，`main`，`HEAD = f61a2e39d7eb948b4deb08acd8d672dc22b58623`
+- 执行时间（UTC）：初测 2026-12-28T14:27:33Z — 14:27:44Z；最终复测 2026-12-28T14:36:16Z — 14:36:27Z
+- 被测仓库/分支：`/mnt/e/XinShenTrades/premise-trading-distill`，`main`；初测 `HEAD = f61a2e39d7eb948b4deb08acd8d672dc22b58623`；最终复测 `HEAD = 22b974b586e325af79d4a386e0b80911be7a7d2f`
 - 环境：Python 3.12.3；pytest 9.2.0；gh 2.45.0（已登录 `vincent-Lvys`）
 - 测试计划：`docs/testing/ITER-20261228-00-iteration0-test-plan.md`
-- 原始日志：`docs/testing/ITER-20261228-00-iteration0-raw/C1-C11-raw.log`（初始全量 C1–C11，15,927 字节）；`docs/testing/ITER-20261228-00-iteration0-raw/post-qa-artifacts-check.log`（QA 写出产物后的复检）；`docs/testing/ITER-20261228-00-iteration0-raw/final-snapshot.log`（全部 QA 产物就位后的终态快照）
-- 结论：**初测未通过（8/11 通过，3/11 不通过/待复核）**。不通过项为 AC1、AC7（仅 clean 子项：QA 未提交产物使工作区暂脏）与 AC11（ITER 占位未填 + 缺 2 份独立审校报告）；无实现缺陷证据，详见第 4 节。
+- 原始日志：`docs/testing/ITER-20261228-00-iteration0-raw/C1-C11-raw.log`（初测全量 C1–C11，15,927 字节）；`docs/testing/ITER-20261228-00-iteration0-raw/post-qa-artifacts-check.log`（初测 QA 写出产物后的复检）；`docs/testing/ITER-20261228-00-iteration0-raw/final-snapshot.log`（初测 QA 产物就位后的终态快照）；`docs/testing/ITER-20261228-00-iteration0-raw/final-retest.log`（最终复测全量 C1–C11，15,908 字节）
+- 结论：**初测未通过（8/11 通过，3/11 不通过/待复核）**；**最终复测（HEAD 22b974b）通过 11/11**（详见第 8 节）。初测不通过项为 AC1、AC7（仅 clean 子项：QA 未提交产物使工作区暂脏）与 AC11（ITER 占位未填 + 缺 2 份独立审校报告）；无实现缺陷证据，详见第 4 节。
 
 ## 1. 执行摘要
 
@@ -154,4 +154,42 @@
 - 原始日志 1（初始全量 C1–C11）：`docs/testing/ITER-20261228-00-iteration0-raw/C1-C11-raw.log`
 - 原始日志 2（QA 产物写入后复检）：`docs/testing/ITER-20261228-00-iteration0-raw/post-qa-artifacts-check.log`
 - 原始日志 3（全部 QA 产物就位后的终态快照）：`docs/testing/ITER-20261228-00-iteration0-raw/final-snapshot.log`
-- 被测产物：`.gitignore`、`LICENSE`、`README.md`、`CHANGELOG.md`、`pyproject.toml`、`.github/workflows/ci.yml`、`.claude/agents/`、`docs/requirements/README.md`、`docs/testing/README.md`、`evals/`、`tests/`、`tests/fixtures/synthetic/`、`CLAUDE.md`、`docs/development-plan.md`、`docs/archive/`、`docs/iterations/ITER-20261228-00-iteration0.md`
+- 原始日志 4（最终复测全量 C1–C11，HEAD `22b974b`）：`docs/testing/ITER-20261228-00-iteration0-raw/final-retest.log`
+- 被测产物：`.gitignore`、`LICENSE`、`README.md`、`CHANGELOG.md`、`pyproject.toml`、`.github/workflows/ci.yml`、`.claude/agents/`、`docs/requirements/README.md`、`docs/testing/README.md`、`evals/`、`tests/`、`tests/fixtures/synthetic/`、`CLAUDE.md`、`docs/development-plan.md`、`docs/archive/`、`docs/iterations/ITER-20261228-00-iteration0.md`、`docs/reviews/`、`docs/testing/ITER-20261228-00-iteration0-raw/`
+
+## 8. 最终复测（HEAD 22b974b）
+
+> 说明：第 1–7 节为 2026-12-28 初测（HEAD `f61a2e3`）的原始记录，按要求原样保留；本章为 Leader 完成最终文档提交并推送后的独立全量复测记录。
+
+### 8.1 触发与执行信息
+
+- 触发：Leader 通知最终文档提交已推送至 `main`，`HEAD = 22b974b586e325af79d4a386e0b80911be7a7d2f`（提交信息 `docs(iteration0): add QA evidence, independent reviews and acceptance record [ITER-20261228-00-iteration0]`），包含 QA 产物、`docs/reviews/` 两份独立审校报告（domain/compliance 均结论通过）与已实填并清除占位的 ITER 记录；GitHub Actions `ci.yml` run `52316659449` 已 completed + success。
+- 执行时间（UTC）：2026-12-28T14:36:16Z — 2026-12-28T14:36:27Z；在写入本轮 QA 日志/更新本报告之前完整执行 C1–C11。
+- 被测 HEAD：`22b974b586e325af79d4a386e0b80911be7a7d2f`，分支 `main`；本地 `HEAD` 与远程 `main` 一致；提交数 2（`f61a2e3`、`22b974b`），全部非 merge 提交符合提交规范。
+- 执行前工作区：`CLEAN`（`git status --porcelain` 为空）；执行前 `git ls-files` 46 个追踪文件（含 QA 产物、2 份审校报告与实填后的 ITER 记录）。
+- 环境：Python 3.12.3；pytest 9.2.0；gh 2.45.0（已登录 `vincent-Lvys`）。
+- 原始日志：`docs/testing/ITER-20261228-00-iteration0-raw/final-retest.log`（15,908 字节，完整命令、原始输出与退出码；以下行号均指该文件）。
+
+### 8.2 最终复测逐条结论（AC1–AC11）
+
+| AC | 最终结论 | 关键计数 / 退出码（实际执行） | 证据（`final-retest.log` 行号） |
+|---|---|---|---|
+| AC1 | **通过** | C1-a exit 0：`true`、`main`、origin `git@github.com:vincent-Lvys/premise-trading-distill.git`、`PUBLIC main`、`vincent-Lvys 42958499`；C1-b exit 0：`COMMITS 2`、`ERRORS []`；C1-c exit 0：`CLEAN`、`LOCAL=REMOTE=22b974b586e325af79d4a386e0b80911be7a7d2f` → `PUSHED`、author/committer name 均为 `vincent-Lvys`（登录名，非真实姓名，人工核对通过） | L18–L56 |
+| AC2 | **通过** | C2-a exit 0：`CI_FILE_OK`、5/5 关键词 `OK`、`OK_INSTALL`；C2-b exit 0：`HEAD 22b974b586e325af79d4a386e0b80911be7a7d2f`、`RUNS_FOR_HEAD [{'conclusion': 'success', 'databaseId': 52316659449, 'headBranch': 'main', 'headSha': '22b974b586e325af79d4a386e0b80911be7a7d2f', 'status': 'completed', 'url': 'https://github.com/vincent-Lvys/premise-trading-distill/actions/runs/52316659449'}]`、`CI_GREEN True` | L58–L84 |
+| AC3 | **通过** | C3-a `GITIGNORE_OK`、11 个 `IGNORED`、3 个 `OK_NOT_IGNORED`；C3-b LICENSE 2/2 + `OK_CC_BY`、README 9/9 + `OK_CORPUS_DISCLAIMER`、CHANGELOG 2/2 + `OK_CHANGELOG_STYLE`；C3-c `ERRORS []` exit 0 | L87–L168 |
+| AC4 | **通过** | C4-a `AGENT_FILES 10`、`ROLES_OK 10 /10`、`ERRORS []` exit 0；C4-b `TEMPLATE_ROWS 6`、`ERRORS []` exit 0 | L171–L195 |
+| AC5 | **通过** | `docs/requirements/README.md` 43 行、`docs/testing/README.md` 61 行；req 8/8 OK；test 9/9 OK | L198–L239 |
+| AC6 | **通过** | `RUN_ALL_OK`；`SCHEMA_FILES ['eval_case.schema.json', 'eval_suite.schema.json']`、`ERRORS []`；`--suite` 命中；`OK no corpus ref`、`OK no network import`；`EVAL_SCHEMA_EXIT=0` 且输出含 `schema` | L242–L264 |
+| AC7 | **通过** | `SYNTHETIC_FILES ['synthetic-ledger.csv']`、`ERRORS []`；`PYTEST_EXIT=0`、`11 passed, 1 warning in 0.43s`；`TESTS_WITH_schema=2`、`ls-files=4`、`email=2`、`邮箱=2`；`CLEAN_AFTER_PYTEST` exit 0 | L267–L293 |
+| AC8 | **通过** | C8-a `DOC_ERRORS []` exit 0；C8-b `vincent-Lvys 42958499` exit 0；C8-c §7 勾选人工核对通过（v0.4 已确认 `[x]`、Iteration 0 `[x]`） | L297–L320 |
+| AC9 | **通过** | archive `sha256sum -c` 3/3 `OK` exit 0；历史 5/5 `UNCHANGED`、`ERRORS []` exit 0；`find` 输出 0 行；`OK no corpus tracked` | L322–L347 |
+| AC10 | **通过** | `OK tracked names`；`SCANNED_FILES 46`（覆盖 QA 产物、2 份审校报告、实填后的 ITER 记录）、`HITS 0` exit 0 | L350–L360 |
+| AC11 | **通过** | C11-a exit 0：`ITER_ERRORS []`（9 字段实填、无占位；`SUB_AGENTS` 7 个、`BUILDS` 3 个、QA 非 build、含不代签/独立、AC1–AC11 全覆盖）；C11-b exit 0：`RAW_LOG_FILES [C1-C11-raw.log, final-snapshot.log, post-qa-artifacts-check.log]`、`REVIEW_FILES ['ITER-20261228-00-compliance-review.md', 'ITER-20261228-00-domain-review.md']`、`EVIDENCE_ERRORS []`；C11-c exit 0：`TAG_LINES=0`（`git tag -l` 0 行） | L365–L385 |
+
+### 8.3 最终结论与收尾说明
+
+- **最终复测通过 11/11**（AC1–AC11 全部通过；被测 HEAD `22b974b586e325af79d4a386e0b80911be7a7d2f`，工作区干净、已推送、CI run `52316659449` completed+success）。
+- 初测失败/待复核项 F1–F5 在最终复测中全部关闭：C1-c `CLEAN`+`PUSHED`（F1）、C7 `CLEAN_AFTER_PYTEST`（F2）、C11-a `ITER_ERRORS []`（F3）、C11-b 两份独立审校报告齐备且 `EVIDENCE_ERRORS []`（F4）、QA 产物已进入仓库追踪范围（F5）。
+- **时点说明（如实记录）**：本章 11/11 判定对应被测 HEAD `22b974b`（QA 本轮写入之前）。QA 为留存复测证据新增 `docs/testing/ITER-20261228-00-iteration0-raw/final-retest.log` 并更新本报告后，工作区再次出现未提交改动（`?? ...final-retest.log` 与 ` M ...test-report.md`，仅 `docs/testing/` 下 QA 产物；QA 不执行 Git 写操作）。Leader 提交并推送本轮 QA 更新后，若 `HEAD` 变化，建议按 REQ §5.1/§6.4 对最新 `HEAD` 复跑 C1-c（`CLEAN` + `PUSHED`）与 C2-b（新 `HEAD` 的 ci.yml run `completed` + `success`）作最终确认。
+- 独立性与不代签：本章仍由 `qa-iter0` 独立出具，未修改实现、AC、ITER、`docs/reviews/` 或其他文档；不代签 Leader 终验或独立审校结论。
+- 签署：`qa-iter0`（独立测试/QA），2026-12-28。
