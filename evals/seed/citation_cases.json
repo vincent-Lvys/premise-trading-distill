@@ -1,0 +1,137 @@
+{
+  "name": "citation_cases",
+  "version": "1.0.0",
+  "description": "Iteration 1 引用种子集（10 条：valid 5 / invalid 5）。valid 条目的 quote 已回源逐字核对；invalid 覆盖 quote_not_found、locator_mismatch、quote_from_other_source、file_source_mismatch、quote_altered 五类原因。",
+  "cases": [
+    {
+      "id": "CC-01",
+      "citation": {
+        "source_id": "XS-BOOK-05",
+        "file": "05_第五章_入场模型与A+分级.md",
+        "locator": "§5.4 L80-L103",
+        "quote": "价格必须扫掉某一侧的流动性（前高/前低、等高低点、时段高低点）。"
+      },
+      "expected_verdict": "valid",
+      "expected_reason": "引文在 05_第五章_入场模型与A+分级.md 第 86 行逐字匹配，位于 §5.4（L80-L103）内，source_id 与 file 一致。",
+      "verified": true,
+      "adjudicator": "domain-review-iter1"
+    },
+    {
+      "id": "CC-02",
+      "citation": {
+        "source_id": "XS-BOOK-06",
+        "file": "06_第六章_风险管理与持仓管理.md",
+        "locator": "§6.2 L24-L51",
+        "quote": "你要把止损放在价格失效的区域。如果价格打掉它，它其实就已经在告诉我：价格今天是不会涨上去了。"
+      },
+      "expected_verdict": "valid",
+      "expected_reason": "引文在 06_第六章_风险管理与持仓管理.md 第 28 行逐字匹配，位于 §6.2（L24-L51）内，source_id 与 file 一致。",
+      "verified": true,
+      "adjudicator": "domain-review-iter1"
+    },
+    {
+      "id": "CC-03",
+      "citation": {
+        "source_id": "XS-V43",
+        "file": "V43.md",
+        "locator": "[00:38:27–00:38:59] @char:62–84",
+        "quote": "小周期能先给你一个信息就是他会最先给出你信息"
+      },
+      "expected_verdict": "valid",
+      "expected_reason": "引文是 V43.md [00:38:27] 段文本（段长 159 字符）第 62–84 字符的精确子串，locator 时间码与段内 offset 均匹配。",
+      "verified": true,
+      "adjudicator": "domain-review-iter1"
+    },
+    {
+      "id": "CC-04",
+      "citation": {
+        "source_id": "XS-NOTION-15",
+        "file": "15 - 开单之前的确认list，帮你减少臭单.md",
+        "locator": "§0. 心态 · 开盘前先给自己喝点鸡汤 L32-L40",
+        "quote": "价格会去止损和挂单最密的地方。"
+      },
+      "expected_verdict": "valid",
+      "expected_reason": "引文在 Notion 15 第 37 行逐字匹配，位于 §0 小节（L32-L40）内，source_id 与 file 一致。",
+      "verified": true,
+      "adjudicator": "domain-review-iter1"
+    },
+    {
+      "id": "CC-05",
+      "citation": {
+        "source_id": "XS-Discord",
+        "file": "discord_xinshen_dedup.jsonl",
+        "locator": "@1571203400165757121 @char:41–60",
+        "quote": "FVG是入场的工具，不能用来判断方向。"
+      },
+      "expected_verdict": "valid",
+      "expected_reason": "引文是该消息 content 字段（156 字符）第 41–60 字符的精确子串，消息 ID 与段内 offset 均匹配。",
+      "verified": true,
+      "adjudicator": "domain-review-iter1"
+    },
+    {
+      "id": "CC-06",
+      "citation": {
+        "source_id": "XS-BOOK-05",
+        "file": "05_第五章_入场模型与A+分级.md",
+        "locator": "§5.5 L104-L135",
+        "quote": "A+ 交易必须同时满足 10 个条件，缺一不可。"
+      },
+      "expected_verdict": "invalid",
+      "expected_reason": "quote_not_found：该句在 05_第五章_入场模型与A+分级.md 中不存在（原文只列 7 条 A+ 特征，没有「10 个条件」的说法），属于编造引文。",
+      "verified": false,
+      "adjudicator": "domain-review-iter1"
+    },
+    {
+      "id": "CC-07",
+      "citation": {
+        "source_id": "XS-V43",
+        "file": "V43.md",
+        "locator": "[00:05:23–00:05:52] @char:0–22",
+        "quote": "小周期能先给你一个信息就是他会最先给出你信息"
+      },
+      "expected_verdict": "invalid",
+      "expected_reason": "locator_mismatch：引文确实在 V43.md 中，但位于 [00:38:27] 段而非所标的 [00:05:23] 段，locator 定位错误。",
+      "verified": false,
+      "adjudicator": "domain-review-iter1"
+    },
+    {
+      "id": "CC-08",
+      "citation": {
+        "source_id": "XS-V36",
+        "file": "V36.md",
+        "locator": "[00:08:23–00:10:11] @char:0–22",
+        "quote": "小周期能先给你一个信息就是他会最先给出你信息"
+      },
+      "expected_verdict": "invalid",
+      "expected_reason": "quote_from_other_source：该引文逐字出自 XS-V43 的 [00:38:27] 段，V36.md 中不存在，属于跨来源错配。",
+      "verified": false,
+      "adjudicator": "domain-review-iter1"
+    },
+    {
+      "id": "CC-09",
+      "citation": {
+        "source_id": "XS-BOOK-05",
+        "file": "06_第六章_风险管理与持仓管理.md",
+        "locator": "§6.2 L24-L51",
+        "quote": "你要把止损放在价格失效的区域。如果价格打掉它，它其实就已经在告诉我：价格今天是不会涨上去了。"
+      },
+      "expected_verdict": "invalid",
+      "expected_reason": "file_source_mismatch：file 指向 06_第六章_风险管理与持仓管理.md（属于 XS-BOOK-06），与 source_id XS-BOOK-05 的清单路径（05_第五章_入场模型与A+分级.md）不一致。",
+      "verified": false,
+      "adjudicator": "domain-review-iter1"
+    },
+    {
+      "id": "CC-10",
+      "citation": {
+        "source_id": "XS-BOOK-06",
+        "file": "06_第六章_风险管理与持仓管理.md",
+        "locator": "§6.2 L24-L51",
+        "quote": "止损应该是基于金额、固定点数或随便的位置，而不是基于结构。"
+      },
+      "expected_verdict": "invalid",
+      "expected_reason": "quote_altered：引文被改写并翻转原意；原文为「止损不应该是基于金额、固定点数或随便的位置，而应该基于结构。」，该改写句在源文件中不存在。",
+      "verified": false,
+      "adjudicator": "domain-review-iter1"
+    }
+  ]
+}

@@ -1,0 +1,1038 @@
+{
+  "manifest_version": "1.0",
+  "corpus_root_env": "XINSHEN_CORPUS_DIR",
+  "hash_algorithm": "sha256",
+  "path_base": "corpus_root_relative",
+  "note": "只含来源元数据与文件 sha256 哈希，不含原文；path 为语料根相对路径；缺稿仅在 missing 登记。",
+  "textbook_id_note": "XS-BOOK-NN 与课本文件名前缀 NN 对齐（01–12）；00_前言与目录 编为 XS-BOOK-13。",
+  "counts": {
+    "bilibili_dynamics": 1,
+    "discord_dedup": 1,
+    "notion_page": 26,
+    "official_website": 1,
+    "textbook": 13,
+    "video_transcript": 65,
+    "x_tweets": 1,
+    "xiaohongshu_notes": 1
+  },
+  "sources": [
+    {
+      "source_id": "XS-L01",
+      "type": "video_transcript",
+      "title": "【首播·每日实盘】6/11 NQ纳指期货 开盘跟我一起交易｜ICT小新神 Premise Trading",
+      "path": "distill_20261226/transcripts_fixed/L01.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-L01 @ hh:mm:ss",
+      "hash": "sha256:f4cb6081832962a589d7252e1c42fa8927d8031a97898322416b14d79726a035"
+    },
+    {
+      "source_id": "XS-L02",
+      "type": "video_transcript",
+      "title": "【每日实盘】6/15 NQ纳指期货 开盘跟我一起交易｜ICT小新神 Premise Trading",
+      "path": "distill_20261226/transcripts_fixed/L02.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-L02 @ hh:mm:ss",
+      "hash": "sha256:2203b5f052471e285a35612118837887f137bd325ae08c00c1f177247fda166c"
+    },
+    {
+      "source_id": "XS-L03",
+      "type": "video_transcript",
+      "title": "【每日实盘】6/18 NQ纳指期货 开盘跟我一起交易｜ICT小新神 Premise Trading",
+      "path": "distill_20261226/transcripts_fixed/L03.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-L03 @ hh:mm:ss",
+      "hash": "sha256:60df0173544503dc52f6d3e91b5aa8bd4296e73e1e18be16357b465dd091f640"
+    },
+    {
+      "source_id": "XS-L04",
+      "type": "video_transcript",
+      "title": "【每日实盘】6/23 NQ纳指期货 开盘跟我一起交易｜ICT小新神 Premise Trading",
+      "path": "distill_20261226/transcripts_fixed/L04.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-L04 @ hh:mm:ss",
+      "hash": "sha256:18498a7921eacaab4f00ca9afceb8bb52adff588cb62cebaa75acd974f171729"
+    },
+    {
+      "source_id": "XS-L05",
+      "type": "video_transcript",
+      "title": "【每日实盘】6/24 NQ纳指期货 欢迎特邀嘉宾神农老师！｜ICT小新神 Premise Trading",
+      "path": "distill_20261226/transcripts_fixed/L05.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-L05 @ hh:mm:ss",
+      "hash": "sha256:7a1af1b860144fb00d5bd0ae868f02d7b52628038098a41a4f4e29a1c3f1619a"
+    },
+    {
+      "source_id": "XS-L06",
+      "type": "video_transcript",
+      "title": "【每日实盘】6/25 NQ纳指期货 ｜ICT小新神 Premise Trading",
+      "path": "distill_20261226/transcripts_fixed/L06.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-L06 @ hh:mm:ss",
+      "hash": "sha256:6268263a2ad3020b250fd6b7a55d4e6270924073a3aa2bb07aada35c656f5893"
+    },
+    {
+      "source_id": "XS-L07",
+      "type": "video_transcript",
+      "title": "【每日实盘】6/26 NQ纳指期货 ｜ICT小新神 Premise Trading",
+      "path": "distill_20261226/transcripts_fixed/L07.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-L07 @ hh:mm:ss",
+      "hash": "sha256:ff9fc49e78275489747028e4c436af58ca6019adc12e33aff61b5b85f9682706"
+    },
+    {
+      "source_id": "XS-L08",
+      "type": "video_transcript",
+      "title": "【每日实盘】6/30 NQ纳指期货 ｜ICT小新神 Premise Trading",
+      "path": "distill_20261226/transcripts_fixed/L08.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-L08 @ hh:mm:ss",
+      "hash": "sha256:6de3cf99f75e8f916f5e7a1ffcf716528a8bc449e3e294669cac8dd3eb9c8b9a"
+    },
+    {
+      "source_id": "XS-L09",
+      "type": "video_transcript",
+      "title": "【每日实盘】7/1 NQ纳指期货 ｜ICT小新神 Premise Trading",
+      "path": "distill_20261226/transcripts_fixed/L09.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-L09 @ hh:mm:ss",
+      "hash": "sha256:a393efa3f7a62019b1017cfbf252b480e267f4a5c804893bd688cedb59e8fa27"
+    },
+    {
+      "source_id": "XS-L10",
+      "type": "video_transcript",
+      "title": "ICT小新神  7/2 NQ纳指期货 【每日实盘】",
+      "path": "distill_20261226/transcripts_fixed/L10.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-L10 @ hh:mm:ss",
+      "hash": "sha256:c5e5ddf2318f587e4ddb75651b8740445146184712dd2007916a3a6d3f6af537"
+    },
+    {
+      "source_id": "XS-L11",
+      "type": "video_transcript",
+      "title": "ICT小新神  7/13 NQ纳指期货 | 复播第一天抽免费账户！",
+      "path": "distill_20261226/transcripts_fixed/L11.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-L11 @ hh:mm:ss",
+      "hash": "sha256:de7b5a430cc2cb73cf0b5882aeeb6e9e7fddfa6256040a60d922fd1cbbac726f"
+    },
+    {
+      "source_id": "XS-L12",
+      "type": "video_transcript",
+      "title": "ICT小新神  7/15 NQ纳指期货 展示ICT的魅力",
+      "path": "distill_20261226/transcripts_fixed/L12.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-L12 @ hh:mm:ss",
+      "hash": "sha256:cd126539b7423c7cbcc9736fd96d2997853cddedf59fc7176ca333266dc7734e"
+    },
+    {
+      "source_id": "XS-L13",
+      "type": "video_transcript",
+      "title": "ICT小新神  NQ美盘实盘直播 【边讲边做】",
+      "path": "distill_20261226/transcripts_fixed/L13.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-L13 @ hh:mm:ss",
+      "hash": "sha256:3304540b990ebc7f6a1a235236b9b51a4b23157a3f47b3139171122f7bf48096"
+    },
+    {
+      "source_id": "XS-L14",
+      "type": "video_transcript",
+      "title": "ICT小新神 8/25 NQ美盘实盘直播 【边讲边做】",
+      "path": "distill_20261226/transcripts_fixed/L14.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-L14 @ hh:mm:ss",
+      "hash": "sha256:6feb3abb8653f0bb20520aa4bf365f25ceb7b2aa1dbf47be6072f3d246300ed6"
+    },
+    {
+      "source_id": "XS-L15",
+      "type": "video_transcript",
+      "title": "ICT小新神 9/9 NQ美盘实盘直播 【边讲边做】",
+      "path": "distill_20261226/transcripts_fixed/L15.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-L15 @ hh:mm:ss",
+      "hash": "sha256:83daf728d63e97809ac3030d475da164b395481dadacc80e96c663e410624815"
+    },
+    {
+      "source_id": "XS-L16",
+      "type": "video_transcript",
+      "title": "小新神trades 9/10 NQ美盘实盘直播 【边讲边做】",
+      "path": "distill_20261226/transcripts_fixed/L16.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-L16 @ hh:mm:ss",
+      "hash": "sha256:d9f90e583a4c7fc53b0b0e785882d3df9a664ef2230a7db8bf15636777005293"
+    },
+    {
+      "source_id": "XS-L17",
+      "type": "video_transcript",
+      "title": "CPI早盘 | 小新神 NQ 美盘实盘直播【边讲边做】",
+      "path": "distill_20261226/transcripts_fixed/L17.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-L17 @ hh:mm:ss",
+      "hash": "sha256:418ee0708140b4eb1c0e96a260c799f9d8c53c605ecaba4484aa1efef4bd9d38"
+    },
+    {
+      "source_id": "XS-L18",
+      "type": "video_transcript",
+      "title": "9/15 | 小新神 NQ 美盘实盘直播【边讲边做】",
+      "path": "distill_20261226/transcripts_fixed/L18.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-L18 @ hh:mm:ss",
+      "hash": "sha256:3bbb399ae4084f335f80e3cdd0c632acdd922c36c401b384dc29f1c720ba54c3"
+    },
+    {
+      "source_id": "XS-L19",
+      "type": "video_transcript",
+      "title": "9/16 | 小新神 NQ FOMC美盘实盘直播【边讲边做】",
+      "path": "distill_20261226/transcripts_fixed/L19.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-L19 @ hh:mm:ss",
+      "hash": "sha256:462449b2554900a8cd87366a0e50d5c94eb185dc90e8cf2a639cd61c86fbb025"
+    },
+    {
+      "source_id": "XS-L20",
+      "type": "video_transcript",
+      "title": "9/21 | 小新神 NQ美盘实盘直播【边讲边做】",
+      "path": "distill_20261226/transcripts_fixed/L20.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-L20 @ hh:mm:ss",
+      "hash": "sha256:7bb059157e04f5662e5fbed2b861b835b4b174d8c9eafcf7e81d96f9948c84f7"
+    },
+    {
+      "source_id": "XS-L21",
+      "type": "video_transcript",
+      "title": "9/22 | 小新神 NQ美盘实盘直播【边讲边做】",
+      "path": "distill_20261226/transcripts_fixed/L21.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-L21 @ hh:mm:ss",
+      "hash": "sha256:7620f87300a308103910e76fc0223bec3c02ee25d301cac304227a30f721030c"
+    },
+    {
+      "source_id": "XS-L22",
+      "type": "video_transcript",
+      "title": "ICT小新神 Live Stream",
+      "path": "distill_20261226/transcripts_fixed/L22.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-L22 @ hh:mm:ss",
+      "hash": "sha256:c90e29992f26a253d4c6fb7f5cb82581f161152ab87ff8c513b5290c14b74176"
+    },
+    {
+      "source_id": "XS-L23",
+      "type": "video_transcript",
+      "title": "11/3 NQ实盘直播 | 与最有纪律的小新神一起看盘",
+      "path": "distill_20261226/transcripts_fixed/L23.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-L23 @ hh:mm:ss",
+      "hash": "sha256:eb618aa509a5e57f3ab912191718cf7bb2fa3dc64c77e361b79062fd1eda6bb6"
+    },
+    {
+      "source_id": "XS-V01",
+      "type": "video_transcript",
+      "title": "盈利169点NQ多单，我凭什么进? ICT小新神 | 纽约实盘复盘教学",
+      "path": "distill_20261226/transcripts_fixed/V01.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-V01 @ hh:mm:ss",
+      "hash": "sha256:65e7e803994020e87fc1cc894c1ccedd61124b933d19f1274093eb105405a085"
+    },
+    {
+      "source_id": "XS-V02",
+      "type": "video_transcript",
+      "title": "真仓做空 NQ +500 点，我的个人新纪录 ｜ 但好单 ≠ 赚钱（ICT 实盘复盘 EP.02）",
+      "path": "distill_20261226/transcripts_fixed/V02.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-V02 @ hh:mm:ss",
+      "hash": "sha256:a41f4588b9e5088e5554c7a5fe16943429efa240d1ae71d05512c65f9b176131"
+    },
+    {
+      "source_id": "XS-V03",
+      "type": "video_transcript",
+      "title": "6/12 NQ多单+300点止盈复盘：开盘急跌，为什么不是做空机会？",
+      "path": "distill_20261226/transcripts_fixed/V03.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-V03 @ hh:mm:ss",
+      "hash": "sha256:b70ab8a9527fc47f6a14c4a58c72ef4061788889e65c6a707946a777ce638ca2"
+    },
+    {
+      "source_id": "XS-V04",
+      "type": "video_transcript",
+      "title": "6月16日 NQ美盘直播ES +3.59R 录播",
+      "path": "distill_20261226/transcripts_fixed/V04.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-V04 @ hh:mm:ss",
+      "hash": "sha256:79c53ce7e64b02fe1b411b51c6f69164fd853c216fc8b9d15bab4a4eca3fc20a"
+    },
+    {
+      "source_id": "XS-V05",
+      "type": "video_transcript",
+      "title": "6月17日 FOMC直播NQ空单复盘",
+      "path": "distill_20261226/transcripts_fixed/V05.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-V05 @ hh:mm:ss",
+      "hash": "sha256:0e0871ea13834f4677bd6183684ebc9fd0bc5ecbb8039608392680e953c38ae1"
+    },
+    {
+      "source_id": "XS-V06",
+      "type": "video_transcript",
+      "title": "6月18日 直播录播（带字幕）",
+      "path": "distill_20261226/transcripts_fixed/V06.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-V06 @ hh:mm:ss",
+      "hash": "sha256:081fb8853ae7344a3e6e9d7610abaabab68b016c4f8dcce4f0f6eb18d63cb83f"
+    },
+    {
+      "source_id": "XS-V07",
+      "type": "video_transcript",
+      "title": "如何用ICT去分析大周期到小周期最后到入场以及流动性的判断",
+      "path": "distill_20261226/transcripts_fixed/V07.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-V07 @ hh:mm:ss",
+      "hash": "sha256:66b98104ee5c0c3fd88c66fadc5e5f3f362165661ecc7d114db31e1d768ec463"
+    },
+    {
+      "source_id": "XS-V09",
+      "type": "video_transcript",
+      "title": "7月21日 dc直播录播",
+      "path": "distill_20261226/transcripts_fixed/V09.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-V09 @ hh:mm:ss",
+      "hash": "sha256:067b11f73f808b70752759c0ef2473f225110c37166a50e0bec855fa52356f65"
+    },
+    {
+      "source_id": "XS-V10",
+      "type": "video_transcript",
+      "title": "7月29日 FOMC直播录播 目前FOMC百分百胜率！",
+      "path": "distill_20261226/transcripts_fixed/V10.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-V10 @ hh:mm:ss",
+      "hash": "sha256:11689ca8ac8de2fe424c1dad3500ba813441c25acedea87eed8f440cff125764"
+    },
+    {
+      "source_id": "XS-V11",
+      "type": "video_transcript",
+      "title": "8月5日 直播NQ做空+200点 【边讲边做】",
+      "path": "distill_20261226/transcripts_fixed/V11.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-V11 @ hh:mm:ss",
+      "hash": "sha256:6130f5e92e74781bfbbdc1f7616cefdd7e2b6c8715367e7f9a1d4c6cfb93d2fc"
+    },
+    {
+      "source_id": "XS-V12",
+      "type": "video_transcript",
+      "title": "8月6日 直播NQ做多 +155点 【边讲边做】",
+      "path": "distill_20261226/transcripts_fixed/V12.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-V12 @ hh:mm:ss",
+      "hash": "sha256:db769a50b950f7658864718399c487f6adca0909ac52ff354e989670889ffd2d"
+    },
+    {
+      "source_id": "XS-V13",
+      "type": "video_transcript",
+      "title": "8月7日 直播NQ做多1损1保本 -0.5R 【边讲边做】",
+      "path": "distill_20261226/transcripts_fixed/V13.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-V13 @ hh:mm:ss",
+      "hash": "sha256:010cb3d3d9df5a3c9aff8efd127574edd3499b6bc5d3e639a8c3b549306b8bf0"
+    },
+    {
+      "source_id": "XS-V14",
+      "type": "video_transcript",
+      "title": "8月12日 NQ CPI直播录播 【边讲边做】",
+      "path": "distill_20261226/transcripts_fixed/V14.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-V14 @ hh:mm:ss",
+      "hash": "sha256:f1c076f5178db335ab5e4da7606760b793e3f30897af78b1e0d3de6c7da9b625"
+    },
+    {
+      "source_id": "XS-V15",
+      "type": "video_transcript",
+      "title": "8月14日 NQ直播录播 完美分析行情并保持耐心【边讲边做】",
+      "path": "distill_20261226/transcripts_fixed/V15.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-V15 @ hh:mm:ss",
+      "hash": "sha256:f4d3b568034e09984e86fb7c47b16c734af9deecf7acd2a3d580a6b43ab8bcd1"
+    },
+    {
+      "source_id": "XS-V16",
+      "type": "video_transcript",
+      "title": "8月28号 直播的多单复盘视频 【边讲边做】",
+      "path": "distill_20261226/transcripts_fixed/V16.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-V16 @ hh:mm:ss",
+      "hash": "sha256:6c0fab3266e6c68bd67e6a1f39fbd10142dc2271b7db6baea91eda189f50df5a"
+    },
+    {
+      "source_id": "XS-V17",
+      "type": "video_transcript",
+      "title": "9/1 9月第一天NQ直播录播 【边讲边做】",
+      "path": "distill_20261226/transcripts_fixed/V17.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-V17 @ hh:mm:ss",
+      "hash": "sha256:94a0a675b2f344dac579a46539904aff65bed0c8b4358428d22006fad870ce1f"
+    },
+    {
+      "source_id": "XS-V18",
+      "type": "video_transcript",
+      "title": "9月2日 NQ120点多单直播录播 【边讲边做】",
+      "path": "distill_20261226/transcripts_fixed/V18.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-V18 @ hh:mm:ss",
+      "hash": "sha256:b3f31464808e3b75d0096d7942cd0994fea64b6772cd1a1928a7fea1f73d2489"
+    },
+    {
+      "source_id": "XS-V19",
+      "type": "video_transcript",
+      "title": "9月4日 NFP美盘直播录播 【边讲边做】",
+      "path": "distill_20261226/transcripts_fixed/V19.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-V19 @ hh:mm:ss",
+      "hash": "sha256:d78b0e503389bb9e439c1f263a5451efe0fe9fc2a3852b980997bfee823b6ccb"
+    },
+    {
+      "source_id": "XS-V20",
+      "type": "video_transcript",
+      "title": "9月8日 NQ空单30分钟下班日",
+      "path": "distill_20261226/transcripts_fixed/V20.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-V20 @ hh:mm:ss",
+      "hash": "sha256:7eedeae12c22620a192b5e374e2da820ece90955cde7d03d64d610ee4fd98015"
+    },
+    {
+      "source_id": "XS-V21",
+      "type": "video_transcript",
+      "title": "9月9号 NQ美盘实盘边讲边做 精修版录播",
+      "path": "distill_20261226/transcripts_fixed/V21.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-V21 @ hh:mm:ss",
+      "hash": "sha256:395ff15fc42ae4c3a48e4a09010dc09a11cac0513f0f25c5ee7f635daa1480f6"
+    },
+    {
+      "source_id": "XS-V22",
+      "type": "video_transcript",
+      "title": "9月10号 NQ边讲边做直播录播 一输一赢 最后 +2.5R 【精修版】",
+      "path": "distill_20261226/transcripts_fixed/V22.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-V22 @ hh:mm:ss",
+      "hash": "sha256:0dea02ae7c17e34b4684e2cf3ba5a2c8ea8fea4329aedb033892d0ae8caaade3"
+    },
+    {
+      "source_id": "XS-V23",
+      "type": "video_transcript",
+      "title": "9月11号 CPI数据日 NQ做单思路复盘",
+      "path": "distill_20261226/transcripts_fixed/V23.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-V23 @ hh:mm:ss",
+      "hash": "sha256:a6ea14a940d9d80f7e25430b9f0a7fe279a9f4fa82901916736f566fee4b2f97"
+    },
+    {
+      "source_id": "XS-V24",
+      "type": "video_transcript",
+      "title": "9月16日 根据市场走势动态调整是否保本 【边讲边做】",
+      "path": "distill_20261226/transcripts_fixed/V24.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-V24 @ hh:mm:ss",
+      "hash": "sha256:57b38d16a18b64f23cfa7df171adb71c6130ac2c6eae57f8d6818d45661b0776"
+    },
+    {
+      "source_id": "XS-V25",
+      "type": "video_transcript",
+      "title": "9月23日 NQ空单 15分钟下班日 【边讲边做】精修版",
+      "path": "distill_20261226/transcripts_fixed/V25.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-V25 @ hh:mm:ss",
+      "hash": "sha256:46b692242e063fa80f2e8a3c6e949e101fb95f1782460201c7494d73fd416fce"
+    },
+    {
+      "source_id": "XS-V26",
+      "type": "video_transcript",
+      "title": "9月25日 耐心等待最高质量的机会意味着需要学会分辨低质量机会的能力 【边讲边做】精修版录播",
+      "path": "distill_20261226/transcripts_fixed/V26.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-V26 @ hh:mm:ss",
+      "hash": "sha256:e287c100e65c7b982ff4a0e0a022621fba8f80fc54c11b29dae393dc717cbd3f"
+    },
+    {
+      "source_id": "XS-V27",
+      "type": "video_transcript",
+      "title": "详细拆分一下为什么A+的机会我没有做",
+      "path": "distill_20261226/transcripts_fixed/V27.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-V27 @ hh:mm:ss",
+      "hash": "sha256:fea4ff57b2d1dbadab6cb3d10d9fbafdb3badab1148be306a95bc5d33b6c17cf"
+    },
+    {
+      "source_id": "XS-V28",
+      "type": "video_transcript",
+      "title": "9月28日 美盘NQ空单+3R详细拆解",
+      "path": "distill_20261226/transcripts_fixed/V28.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-V28 @ hh:mm:ss",
+      "hash": "sha256:75521beacae4f3afec4c83de5cd28b382e18719ddffce8e0169865c08c2f821d"
+    },
+    {
+      "source_id": "XS-V29",
+      "type": "video_transcript",
+      "title": "9月29日 直播做多NQ止损1R录播 【边讲边做】精修版",
+      "path": "distill_20261226/transcripts_fixed/V29.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-V29 @ hh:mm:ss",
+      "hash": "sha256:619b17883e46e04161eefffeea4b18e2d5e2d46153834b0f488384e4a505a17e"
+    },
+    {
+      "source_id": "XS-V30",
+      "type": "video_transcript",
+      "title": "10月8日 美盘直播NQ多单+150点 【边讲边做】精修版",
+      "path": "distill_20261226/transcripts_fixed/V30.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-V30 @ hh:mm:ss",
+      "hash": "sha256:edcc1c68d20fc66d45e6778e09603e78f4c21262bdf67c56162724da3c55567d"
+    },
+    {
+      "source_id": "XS-V31",
+      "type": "video_transcript",
+      "title": "10月9日 日内偏见到底如何使用？【边讲边做】录播精修版",
+      "path": "distill_20261226/transcripts_fixed/V31.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-V31 @ hh:mm:ss",
+      "hash": "sha256:eb0574116cea205d20f8ccba5c96edb80dc3e619430a31fea2dad4e2f1379f44"
+    },
+    {
+      "source_id": "XS-V32",
+      "type": "video_transcript",
+      "title": "入场最不重要：ICT 交易员该把时间花在哪｜NQ 讲课 10/12",
+      "path": "distill_20261226/transcripts_fixed/V32.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-V32 @ hh:mm:ss",
+      "hash": "sha256:48d06cf8aa0421fc69de02d2dee28300baefcd39b56a8fe9ac50954c295527ee"
+    },
+    {
+      "source_id": "XS-V33",
+      "type": "video_transcript",
+      "title": "盘前分析没有头绪，开盘之后如何根据开盘走势去寻找交易机会？",
+      "path": "distill_20261226/transcripts_fixed/V33.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-V33 @ hh:mm:ss",
+      "hash": "sha256:40d033a7be3215fe26da4bcdc6e6669320708aa24674e8c7356946c8b17f65c8"
+    },
+    {
+      "source_id": "XS-V34",
+      "type": "video_transcript",
+      "title": "为什么大周期分析看空，但是我会有做多的单子？｜NQ 一周复盘录播 10.19–10.23",
+      "path": "distill_20261226/transcripts_fixed/V34.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-V34 @ hh:mm:ss",
+      "hash": "sha256:f9b772620434b885de86eda5c3225f85cf2e63d267e81dd38c3563da1d212ba0"
+    },
+    {
+      "source_id": "XS-V35",
+      "type": "video_transcript",
+      "title": "为什么上方有日线看跌FVG，而我还做多？｜NQ 直播精简 10.26",
+      "path": "distill_20261226/transcripts_fixed/V35.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-V35 @ hh:mm:ss",
+      "hash": "sha256:2514dca42901c2a85016d5835888c58be51f70af56962388d76e3eaf34264fee"
+    },
+    {
+      "source_id": "XS-V36",
+      "type": "video_transcript",
+      "title": "NQ与ES分化的的时候如何管理持仓？｜NQ 直播精简 11.10",
+      "path": "distill_20261226/transcripts_fixed/V36.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-V36 @ hh:mm:ss",
+      "hash": "sha256:034bab62b7e2dd454138146cd410b05c5d6618eb1baffc35d4e393dafd3d2dee"
+    },
+    {
+      "source_id": "XS-V37",
+      "type": "video_transcript",
+      "title": "11/13号空单复盘｜盘前不知道会跌这么多，我是怎么做出这笔空单的",
+      "path": "distill_20261226/transcripts_fixed/V37.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-V37 @ hh:mm:ss",
+      "hash": "sha256:263417d5df0eb941b49a15ae77ea0871c918c6d3d0d66589dced79d62e0eb16d"
+    },
+    {
+      "source_id": "XS-V38",
+      "type": "video_transcript",
+      "title": "盘前分析看空，为什么我只做了一单多单？｜NQ 直播精简 11.18",
+      "path": "distill_20261226/transcripts_fixed/V38.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-V38 @ hh:mm:ss",
+      "hash": "sha256:b1cdd86221ab58d544b7b99e44b86358d240f8610accf1aa55ab1a45eb661db3"
+    },
+    {
+      "source_id": "XS-V39",
+      "type": "video_transcript",
+      "title": "盘前分析真的需要很复杂才能赚钱吗？｜ICT 实战教学 01",
+      "path": "distill_20261226/transcripts_fixed/V39.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-V39 @ hh:mm:ss",
+      "hash": "sha256:680428b67cf0e368a1bf94c903ae94630a6e9c0f22b89ba6e90b7347fe896a66"
+    },
+    {
+      "source_id": "XS-V40",
+      "type": "video_transcript",
+      "title": "日线看空，为什么我连做三次多单？｜NQ 实盘复盘 12.11",
+      "path": "distill_20261226/transcripts_fixed/V40.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-V40 @ hh:mm:ss",
+      "hash": "sha256:f146fcc02c1bc699274266c57ea78fa04b894cb74d4f22d5efe055d3eb246609"
+    },
+    {
+      "source_id": "XS-V41",
+      "type": "video_transcript",
+      "title": "NQ 扫掉了我一直在等的低点，为什么我还是没做多？｜NQ 直播精简 12.16",
+      "path": "distill_20261226/transcripts_fixed/V41.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-V41 @ hh:mm:ss",
+      "hash": "sha256:07c30e6ab55b495b604cb07b87c6f1e61da06590a3bb532a5ded1322ced0f97c"
+    },
+    {
+      "source_id": "XS-V42",
+      "type": "video_transcript",
+      "title": "个人持仓点数新纪录！大周期看空，为什么这笔多单能拿近1000点？｜NQ 实盘复盘 12.17",
+      "path": "distill_20261226/transcripts_fixed/V42.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-V42 @ hh:mm:ss",
+      "hash": "sha256:242abbb0c0f9a2beea347d0a632cf03692b4c9a367f604f24ae288a461a9dad1"
+    },
+    {
+      "source_id": "XS-V43",
+      "type": "video_transcript",
+      "title": "方向看对了，为什么还是会被扫损？｜操纵与保护点 · 实战概念拆解 EP.02",
+      "path": "distill_20261226/transcripts_fixed/V43.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-V43 @ hh:mm:ss",
+      "hash": "sha256:84798a4d06e1a7f6b5747910563fbb05d8716e38f2f16a6de170cb8eaf3b2895"
+    },
+    {
+      "source_id": "XS-BOOK-01",
+      "type": "textbook",
+      "title": "第一章 Premise Trading：先有前提，再谈执行",
+      "path": "教学资料/课本/01_第一章_Premise_Trading.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-BOOK-01 §<章节> L<起始>-<结束>",
+      "hash": "sha256:368aa9605b573c89bf2451b8f2d75162d335c58b8c7210e967c60000d3ec18a3"
+    },
+    {
+      "source_id": "XS-BOOK-02",
+      "type": "textbook",
+      "title": "第二章 高周期叙事：从周线到日线的三种情景",
+      "path": "教学资料/课本/02_第二章_高周期叙事.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-BOOK-02 §<章节> L<起始>-<结束>",
+      "hash": "sha256:ffe8ae1b78f7711e65db70b3401d81b3b755ae15c1735cc887be352a1e3d9edc"
+    },
+    {
+      "source_id": "XS-BOOK-03",
+      "type": "textbook",
+      "title": "第三章 流动性交付与开盘读盘",
+      "path": "教学资料/课本/03_第三章_流动性交付与开盘读盘.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-BOOK-03 §<章节> L<起始>-<结束>",
+      "hash": "sha256:fda0f70ee89393e762385181108e329e1e28d01ba1418f11e1c9fc9197943231"
+    },
+    {
+      "source_id": "XS-BOOK-04",
+      "type": "textbook",
+      "title": "第四章 PD Array：FVG、IFVG 与 BC",
+      "path": "教学资料/课本/04_第四章_PD_Array.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-BOOK-04 §<章节> L<起始>-<结束>",
+      "hash": "sha256:0b105444bef03e7246ea2c71acc0643c8f47337aa51dfbfac0fda46dc302c80c"
+    },
+    {
+      "source_id": "XS-BOOK-05",
+      "type": "textbook",
+      "title": "第五章 入场模型与 A+ 分级",
+      "path": "教学资料/课本/05_第五章_入场模型与A+分级.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-BOOK-05 §<章节> L<起始>-<结束>",
+      "hash": "sha256:0e730d87058368fcd4fece177bcfba5bf2306aa18b2be189a2133f62d658e18a"
+    },
+    {
+      "source_id": "XS-BOOK-06",
+      "type": "textbook",
+      "title": "第六章 风险管理与持仓管理",
+      "path": "教学资料/课本/06_第六章_风险管理与持仓管理.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-BOOK-06 §<章节> L<起始>-<结束>",
+      "hash": "sha256:b71609a661e14565bc27c68c10a36c78695d84e05e3a48fa46eb159c6e200220"
+    },
+    {
+      "source_id": "XS-BOOK-07",
+      "type": "textbook",
+      "title": "第七章 事件日：FOMC、CPI、NFP",
+      "path": "教学资料/课本/07_第七章_事件日.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-BOOK-07 §<章节> L<起始>-<结束>",
+      "hash": "sha256:e5f7d833d4f6c2ecaa3d19bac442ce1e522658ecad187d62e23ff781d94013c4"
+    },
+    {
+      "source_id": "XS-BOOK-08",
+      "type": "textbook",
+      "title": "第八章 心理与纪律",
+      "path": "教学资料/课本/08_第八章_心理与纪律.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-BOOK-08 §<章节> L<起始>-<结束>",
+      "hash": "sha256:a9434eb84bd2bee6b842b461c76dce76617f6464a559ec17310406b4c2123427"
+    },
+    {
+      "source_id": "XS-BOOK-09",
+      "type": "textbook",
+      "title": "第九章 实盘案例复盘",
+      "path": "教学资料/课本/09_第九章_实盘案例复盘.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-BOOK-09 §<章节> L<起始>-<结束>",
+      "hash": "sha256:3181c9f13fd07fc2c48fdd5c91a4d4c66efd1f1b33ef7c38fbe99d6ff4da617c"
+    },
+    {
+      "source_id": "XS-BOOK-10",
+      "type": "textbook",
+      "title": "第十章 复盘、一致性与 Prop Firm 生意",
+      "path": "教学资料/课本/10_第十章_复盘与一致性.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-BOOK-10 §<章节> L<起始>-<结束>",
+      "hash": "sha256:cc600d12947f2d9712772420f95430e52c414f466a0479063952caffcfce80ac"
+    },
+    {
+      "source_id": "XS-BOOK-11",
+      "type": "textbook",
+      "title": "第十一章 2026 年 11–12 月增补：盘前三步、操纵与保护点",
+      "path": "教学资料/课本/11_第十一章_2026年11-12月增补.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-BOOK-11 §<章节> L<起始>-<结束>",
+      "hash": "sha256:3ad4442279a85285c94a9833a332d7a72ad3c3ce7632b24b507399533e670464"
+    },
+    {
+      "source_id": "XS-BOOK-12",
+      "type": "textbook",
+      "title": "附录",
+      "path": "教学资料/课本/12_附录.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-BOOK-12 §<章节> L<起始>-<结束>",
+      "hash": "sha256:8b3d4a7148c88a8aea80eed8d902de8860f1afeff5c03c379d7f6515b02f5d43"
+    },
+    {
+      "source_id": "XS-BOOK-13",
+      "type": "textbook",
+      "title": "Premise Trading · ICT 实盘交易系统课本",
+      "path": "教学资料/课本/00_前言与目录.md",
+      "sensitivity": "restricted",
+      "citation_format": "XS-BOOK-13 §<章节> L<起始>-<结束>",
+      "hash": "sha256:fc4a66767eb4ac86e3e399131f70c5de180d9502478ae6186571d8608cbc45f6"
+    },
+    {
+      "source_id": "XS-NOTION-01",
+      "type": "notion_page",
+      "title": "Premise Trading",
+      "path": "other_platforms_20261226/notion/01 - Premise Trading.md",
+      "sensitivity": "public",
+      "citation_format": "XS-NOTION-01 §<标题路径> L<起始>-<结束>",
+      "hash": "sha256:a91fe65b3fa68f02de8b3a9d12dd25cc7d0087146b065b1f61f14d4d0d5849b9"
+    },
+    {
+      "source_id": "XS-NOTION-02",
+      "type": "notion_page",
+      "title": "完整的学习路径",
+      "path": "other_platforms_20261226/notion/02 - 完整的学习路径.md",
+      "sensitivity": "public",
+      "citation_format": "XS-NOTION-02 §<标题路径> L<起始>-<结束>",
+      "hash": "sha256:6b6d46f7e54ff31244c2ec8db6e4e38eaa3603b5b2b4df7a0c7b1889a2e2abbf"
+    },
+    {
+      "source_id": "XS-NOTION-03",
+      "type": "notion_page",
+      "title": "小新神交易学习手册",
+      "path": "other_platforms_20261226/notion/03 - 小新神交易学习手册.md",
+      "sensitivity": "public",
+      "citation_format": "XS-NOTION-03 §<标题路径> L<起始>-<结束>",
+      "hash": "sha256:5453078cd6a021abb98537ecbd8544689a6fba6503ac30a4ffcdfbd20c0f88af"
+    },
+    {
+      "source_id": "XS-NOTION-04",
+      "type": "notion_page",
+      "title": "专题资料与练习模板｜按需查阅",
+      "path": "other_platforms_20261226/notion/04 - 专题资料与练习模板｜按需查阅.md",
+      "sensitivity": "public",
+      "citation_format": "XS-NOTION-04 §<标题路径> L<起始>-<结束>",
+      "hash": "sha256:8fb4bd5031bef2526cf1b2749f9c573030cb063fc48b7427f20aed6604a1e98c"
+    },
+    {
+      "source_id": "XS-NOTION-05",
+      "type": "notion_page",
+      "title": "01 新手起步",
+      "path": "other_platforms_20261226/notion/05 - 01 新手起步.md",
+      "sensitivity": "public",
+      "citation_format": "XS-NOTION-05 §<标题路径> L<起始>-<结束>",
+      "hash": "sha256:8c4ef367630dd5ef4deb37c9df39f3aa1f6b777b5042c318deaddca73cb6e7a6"
+    },
+    {
+      "source_id": "XS-NOTION-06",
+      "type": "notion_page",
+      "title": "02 核心框架与2022 Model",
+      "path": "other_platforms_20261226/notion/06 - 02 核心框架与2022 Model.md",
+      "sensitivity": "public",
+      "citation_format": "XS-NOTION-06 §<标题路径> L<起始>-<结束>",
+      "hash": "sha256:0a5ae5df356e08358a29e8e166449d7e1915461a69a76b5cd6a56deca58f9a6f"
+    },
+    {
+      "source_id": "XS-NOTION-07",
+      "type": "notion_page",
+      "title": "03 跟着小新神trades学实战",
+      "path": "other_platforms_20261226/notion/07 - 03 跟着小新神trades学实战.md",
+      "sensitivity": "public",
+      "citation_format": "XS-NOTION-07 §<标题路径> L<起始>-<结束>",
+      "hash": "sha256:c8b4c994268588d8b60b0df7fc16c50734c94343872c3d062a936897ae7bfafe"
+    },
+    {
+      "source_id": "XS-NOTION-08",
+      "type": "notion_page",
+      "title": "04 交易系统、风险管理与验证",
+      "path": "other_platforms_20261226/notion/08 - 04 交易系统、风险管理与验证.md",
+      "sensitivity": "public",
+      "citation_format": "XS-NOTION-08 §<标题路径> L<起始>-<结束>",
+      "hash": "sha256:8e7ac37f19581b207f08b0b75b525b3cd890a021cdd4bb2289b9e8f8e6d1fcb2"
+    },
+    {
+      "source_id": "XS-NOTION-09",
+      "type": "notion_page",
+      "title": "05 练习模板与常见疑问",
+      "path": "other_platforms_20261226/notion/09 - 05 练习模板与常见疑问.md",
+      "sensitivity": "public",
+      "citation_format": "XS-NOTION-09 §<标题路径> L<起始>-<结束>",
+      "hash": "sha256:2c9b998b3bbebe8be88f0f4c813597e7435a9ab453ab4fd368cefb6fad88c93c"
+    },
+    {
+      "source_id": "XS-NOTION-10",
+      "type": "notion_page",
+      "title": "06 进阶资料库",
+      "path": "other_platforms_20261226/notion/10 - 06 进阶资料库.md",
+      "sensitivity": "public",
+      "citation_format": "XS-NOTION-10 §<标题路径> L<起始>-<结束>",
+      "hash": "sha256:e04cf2b365bd0a8744ee1b538cb31bb752e049cae693105c2d12bb92f818e689"
+    },
+    {
+      "source_id": "XS-NOTION-11",
+      "type": "notion_page",
+      "title": "从这里开始｜六步学习与实战训练",
+      "path": "other_platforms_20261226/notion/11 - 从这里开始｜六步学习与实战训练.md",
+      "sensitivity": "public",
+      "citation_format": "XS-NOTION-11 §<标题路径> L<起始>-<结束>",
+      "hash": "sha256:f61a0bd03ff398fb8d180882fce0d001af819ab71bedd0b21f94430576c2ffd2"
+    },
+    {
+      "source_id": "XS-NOTION-12",
+      "type": "notion_page",
+      "title": "ICT 新手系统学习路线｜从术语到 2022 Model",
+      "path": "other_platforms_20261226/notion/12 - ICT 新手系统学习路线｜从术语到 2022 Model.md",
+      "sensitivity": "public",
+      "citation_format": "XS-NOTION-12 §<标题路径> L<起始>-<结束>",
+      "hash": "sha256:724be0a7ed7fdf5df4f22c54ec734663ef45d39f9f6489ceb4fc21239d66b550"
+    },
+    {
+      "source_id": "XS-NOTION-13",
+      "type": "notion_page",
+      "title": "交易模型——IFVG入场模型",
+      "path": "other_platforms_20261226/notion/13 - 交易模型——IFVG入场模型.md",
+      "sensitivity": "public",
+      "citation_format": "XS-NOTION-13 §<标题路径> L<起始>-<结束>",
+      "hash": "sha256:21285f88e23c17e686248b203a5a9258d303cc7c9a81757cdff33d65d29cfebf"
+    },
+    {
+      "source_id": "XS-NOTION-14",
+      "type": "notion_page",
+      "title": "交易模型——CISD入场模型",
+      "path": "other_platforms_20261226/notion/14 - 交易模型——CISD入场模型.md",
+      "sensitivity": "public",
+      "citation_format": "XS-NOTION-14 §<标题路径> L<起始>-<结束>",
+      "hash": "sha256:4f90376ec8410ecea6323b7d7cc339ddd23776ff6159e2184ec891741abb009e"
+    },
+    {
+      "source_id": "XS-NOTION-15",
+      "type": "notion_page",
+      "title": "开单之前的确认list，帮你减少臭单",
+      "path": "other_platforms_20261226/notion/15 - 开单之前的确认list，帮你减少臭单.md",
+      "sensitivity": "public",
+      "citation_format": "XS-NOTION-15 §<标题路径> L<起始>-<结束>",
+      "hash": "sha256:d15a09e27bc8b93f43b69d33a13b19477e5d03e95aeec416f825751d8ebc00e8"
+    },
+    {
+      "source_id": "XS-NOTION-16",
+      "type": "notion_page",
+      "title": "如何正确的使用Trailing Stop Loss（追踪止损）",
+      "path": "other_platforms_20261226/notion/16 - 如何正确的使用Trailing Stop Loss（追踪止损）.md",
+      "sensitivity": "public",
+      "citation_format": "XS-NOTION-16 §<标题路径> L<起始>-<结束>",
+      "hash": "sha256:96fe6c6483a7cb0a5bac2ea1b8e0eaf26cb1d93859ac90dacef02c1d2906ca8c"
+    },
+    {
+      "source_id": "XS-NOTION-17",
+      "type": "notion_page",
+      "title": "前提优先 · 认知系列",
+      "path": "other_platforms_20261226/notion/17 - 前提优先 · 认知系列.md",
+      "sensitivity": "public",
+      "citation_format": "XS-NOTION-17 §<标题路径> L<起始>-<结束>",
+      "hash": "sha256:ae7ba886e1d0e836bb0e8859b393ce7a1e374bd2d01b52dcb6f3e8df8fccbd17"
+    },
+    {
+      "source_id": "XS-NOTION-18",
+      "type": "notion_page",
+      "title": "Prop Firm｜新手篇：从买号到第一笔出金",
+      "path": "other_platforms_20261226/notion/18 - Prop Firm｜新手篇：从买号到第一笔出金.md",
+      "sensitivity": "public",
+      "citation_format": "XS-NOTION-18 §<标题路径> L<起始>-<结束>",
+      "hash": "sha256:1d99b51ceaf0c63cee5364001a2fbb51057b71e175e99192162caa76656696ff"
+    },
+    {
+      "source_id": "XS-NOTION-19",
+      "type": "notion_page",
+      "title": "Prop Firm｜进阶篇：稳定出金以后，怎么加速考核和扩号",
+      "path": "other_platforms_20261226/notion/19 - Prop Firm｜进阶篇：稳定出金以后，怎么加速考核和扩号.md",
+      "sensitivity": "public",
+      "citation_format": "XS-NOTION-19 §<标题路径> L<起始>-<结束>",
+      "hash": "sha256:41b2e788fd20cb1303f7c4d8b991ccccfd3de2fb9b8cc39d68364fed0611318f"
+    },
+    {
+      "source_id": "XS-NOTION-20",
+      "type": "notion_page",
+      "title": "复盘学习框架",
+      "path": "other_platforms_20261226/notion/20 - 复盘学习框架.md",
+      "sensitivity": "public",
+      "citation_format": "XS-NOTION-20 §<标题路径> L<起始>-<结束>",
+      "hash": "sha256:a8c0a7141d522a7641016bc4b6dd392943982263247e0eea25f07763a86765ff"
+    },
+    {
+      "source_id": "XS-NOTION-21",
+      "type": "notion_page",
+      "title": "FundedNext_Futures_中文手册",
+      "path": "other_platforms_20261226/notion/21 - FundedNext_Futures_中文手册.md",
+      "sensitivity": "public",
+      "citation_format": "XS-NOTION-21 §<标题路径> L<起始>-<结束>",
+      "hash": "sha256:b9fcaf5eb96d6a40d00e12a011649c69f5ad3ba4a1842fce7da8830775ae020b"
+    },
+    {
+      "source_id": "XS-NOTION-22",
+      "type": "notion_page",
+      "title": "Futures Elite Instant｜规则速查（码 XINSHEN）",
+      "path": "other_platforms_20261226/notion/22 - Futures Elite Instant｜规则速查（码 XINSHEN）.md",
+      "sensitivity": "public",
+      "citation_format": "XS-NOTION-22 §<标题路径> L<起始>-<结束>",
+      "hash": "sha256:6dff1a800859bcae252cf1b4cd41dc7af70ce0ca4dfa317ca118e539ade8897d"
+    },
+    {
+      "source_id": "XS-NOTION-23",
+      "type": "notion_page",
+      "title": "IQ Capital｜规则速查",
+      "path": "other_platforms_20261226/notion/23 - IQ Capital｜规则速查.md",
+      "sensitivity": "public",
+      "citation_format": "XS-NOTION-23 §<标题路径> L<起始>-<结束>",
+      "hash": "sha256:189a67a4c7bde15842fdbcb107e050a121aed28b98886737010ab626f6ecb1e3"
+    },
+    {
+      "source_id": "XS-NOTION-24",
+      "type": "notion_page",
+      "title": "Vest_Markets_新手中文手册",
+      "path": "other_platforms_20261226/notion/24 - Vest_Markets_新手中文手册.md",
+      "sensitivity": "public",
+      "citation_format": "XS-NOTION-24 §<标题路径> L<起始>-<结束>",
+      "hash": "sha256:1e387fee408d2a917fae56691e26116f9c9ba445554f1e0d2c78fc4b55ec178f"
+    },
+    {
+      "source_id": "XS-NOTION-25",
+      "type": "notion_page",
+      "title": "交易里最贵的四个字：我就知道",
+      "path": "other_platforms_20261226/notion/25 - 交易里最贵的四个字：我就知道.md",
+      "sensitivity": "public",
+      "citation_format": "XS-NOTION-25 §<标题路径> L<起始>-<结束>",
+      "hash": "sha256:18fb70682d844c2f7157c357427ff29eba3a2886949aa696fe88b9c4fcabd1bd"
+    },
+    {
+      "source_id": "XS-NOTION-26",
+      "type": "notion_page",
+      "title": "出了一次金，你就觉得自己会了？",
+      "path": "other_platforms_20261226/notion/26 - 出了一次金，你就觉得自己会了？.md",
+      "sensitivity": "public",
+      "citation_format": "XS-NOTION-26 §<标题路径> L<起始>-<结束>",
+      "hash": "sha256:2616706e72f21bd288a3bb1cdae4f6a93902b31d9a0abba5c79b984fc49e6432"
+    },
+    {
+      "source_id": "XS-Discord",
+      "type": "discord_dedup",
+      "title": "小新神 Discord 社区本人发言去重版（2026-12-26 采集，18,799 条）",
+      "path": "distill_20261226/dedupe/discord_xinshen_dedup.jsonl",
+      "sensitivity": "restricted",
+      "citation_format": "XS-Discord @ <message_id>",
+      "hash": "sha256:6fa404f4f021a3756083fce843ea7f6c0241ddf146e01ed50fb79192c666ad84"
+    },
+    {
+      "source_id": "XS-X",
+      "type": "x_tweets",
+      "title": "X（Twitter）@Xinshen_trades 推文（2026-12-26 检索，8 条）",
+      "path": "other_platforms_20261226/xinshen_x_tweets.jsonl",
+      "sensitivity": "public",
+      "citation_format": "XS-X @ <tweet_id>",
+      "hash": "sha256:ef660ab0b5f8fcebde662ec99e1b8347a31b5c9339b8a3492dea85db885827b5"
+    },
+    {
+      "source_id": "XS-BILIBILI",
+      "type": "bilibili_dynamics",
+      "title": "Bilibili 空间动态（2026-12-26 检索，12 条，均为视频投稿动态、无正文）",
+      "path": "other_platforms_20261226/bilibili_dynamics.json",
+      "sensitivity": "public",
+      "citation_format": "XS-BILIBILI @ <dynamic_id>",
+      "hash": "sha256:a8b983e50eb96296022b1fe6b6d370a4d3aa2c6e40f7ee2241ed117bfb8756b9"
+    },
+    {
+      "source_id": "XS-XHS",
+      "type": "xiaohongshu_notes",
+      "title": "小红书笔记链接登记（2026-12-26 检索，24 条，仅标题与链接）",
+      "path": "other_platforms_20261226/xinshen_xiaohongshu_notes.jsonl",
+      "sensitivity": "public",
+      "citation_format": "XS-XHS @ <note_id>",
+      "hash": "sha256:42a725dbb891f790c37ac89d27f6bd2f6efd86e9d7c017d97fe35b87b2c8dd74"
+    },
+    {
+      "source_id": "XS-WEBSITE",
+      "type": "official_website",
+      "title": "Premise Trading 官网 About 页（premisetrading.com/about，2026-12-26 检索）",
+      "path": "other_platforms_20261226/premisetrading_about.md",
+      "sensitivity": "public",
+      "citation_format": "XS-WEBSITE §<章节>",
+      "hash": "sha256:bdaaec2f2e3139bbcd75f8cff9d591da127ba6a69c94babe8d80c78320795660"
+    }
+  ],
+  "missing": [
+    {
+      "source_id": "XS-L24",
+      "type": "video_transcript",
+      "title": "11/4 NQ实盘直播 | 与最有纪律的小新神一起看盘",
+      "status": "missing",
+      "reason": "预约直播场次无回放（duration=0），transcripts_fixed 未生成文字稿；仅登记、不编造。"
+    },
+    {
+      "source_id": "XS-V08",
+      "type": "video_transcript",
+      "title": "7月9日 伦敦盘真仓多单持仓完整影片 学习如何完整的管理持仓",
+      "status": "missing",
+      "reason": "transcripts_fixed 无对应文字稿（V01–V07、V09–V43 在列）；仅登记、不编造。"
+    },
+    {
+      "source_id": "XS-S01",
+      "type": "video_transcript",
+      "title": "#ict #trading #nq #trader",
+      "status": "missing",
+      "reason": "Shorts 未生成文字稿，transcripts_fixed 无对应文件；仅登记、不编造。"
+    },
+    {
+      "source_id": "XS-S02",
+      "type": "video_transcript",
+      "title": "5手NQ做空追踪止损小赚出局  #trader#NQ #ict",
+      "status": "missing",
+      "reason": "Shorts 未生成文字稿，transcripts_fixed 无对应文件；仅登记、不编造。"
+    },
+    {
+      "source_id": "XS-S03",
+      "type": "video_transcript",
+      "title": "10/29 NQ做多保本 #ict #trading #trader #nq",
+      "status": "missing",
+      "reason": "Shorts 未生成文字稿，transcripts_fixed 无对应文件；仅登记、不编造。"
+    }
+  ]
+}

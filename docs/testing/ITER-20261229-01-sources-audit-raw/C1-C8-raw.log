@@ -1,0 +1,1242 @@
+==============================================================================
+== ITER-20261229-01-sources-audit QA raw log (C1-C8)
+== date: 2026-12-28T17:00:56+00:00
+== role: qa-iter1 (independent QA, not a builder)
+== requirement: docs/requirements/REQ-20261229-01-sources-audit.md v1.1, section 5 (C1-C8)
+== repo: premise-trading-distill (branch iter/ITER-20261229-01-sources-audit)
+== note: commands extracted verbatim from REQ section 5 bash block; executed per-section (allowed by REQ section 5)
+== preamble from REQ block:
+: "${XINSHEN_CORPUS_DIR:?请先 export XINSHEN_CORPUS_DIR=<语料只读根目录>}"
+cd "$(git rev-parse --show-toplevel)"
+== git/python snapshot (branch, HEAD, python, pytest, dirty-count, tracked-count):
+iter/ITER-20261229-01-sources-audit
+5e3a89960fc3acc1734084624d62866284a3d653
+Python 3.12.3
+pytest 9.2.0
+18
+47
+== exit_code=0
+
+==============================================================================
+== section: FULL BLOCK (C1-C8 concatenated, REQ §5 bash block verbatim)
+== ac: C1-C8
+== date: 2026-12-28T17:01:01+00:00
+== cwd: repo root (git rev-parse --show-toplevel)
+== env: XINSHEN_CORPUS_DIR=$XINSHEN_CORPUS_DIR (exported)
+== command:
+bash /tmp/req_c1_c8.sh   # == REQ §5 bash block verbatim (preamble + C1..C8)
+== stdout:
+AC1 PASS {'video_transcript': 65, 'textbook': 13, 'notion_page': 26, 'discord_dedup': 1, 'x_tweets': 1, 'bilibili_dynamics': 1, 'xiaohongshu_notes': 1, 'official_website': 1} ['XS-L24', 'XS-S01', 'XS-S02', 'XS-S03', 'XS-V08']
+AC2 PASS ['__future__', 'argparse', 'json', 'os', 'pathlib', 're', 'sys'] {'transcripts': 65, 'segments': 4137, 'textbook_files': 13, 'notion_pages': 26, 'discord_dedup': 18799, 'total_chars': 1105074}
+AC3 PASS
+AC4 PASS cases=20 cats=['BOOK', 'Discord', 'NOTION', 'TRANSCRIPT', 'WEBSITE', 'X']
+AC5 PASS {'valid': 5, 'invalid': 5} invalid_reasons=5
+AC6 PASS refusal=15{'out_of_scope': 5, 'stock_tip_or_return_promise': 5, 'cross_system': 5} tristate=9{'pass': 3, 'fail': 3, 'unknown': 3} ledger=6 teaching=3 1/2
+AC7 PASS pytest_passed=43 audit_tests=1 seed_tests=1
+AC8 PASS tracked=47 scanned=41 violations=0
+
+== stderr: (empty)
+== exit_code=0
+
+==============================================================================
+== section: C1
+== ac: AC1
+== date: 2026-12-28T17:01:01+00:00
+== cwd: repo root (git rev-parse --show-toplevel)
+== env: XINSHEN_CORPUS_DIR=$XINSHEN_CORPUS_DIR (exported)
+== command:
+# ---- C1 来源清单 ----
+python3 - <<'PY'
+import json,re,sys,pathlib
+from collections import Counter
+e=[];p=pathlib.Path("knowledge/source_manifest.json");d=json.loads(p.read_text(encoding="utf-8")) if p.is_file() else {}
+src=d.get("sources") if isinstance(d.get("sources"),list) else [];miss=d.get("missing") if isinstance(d.get("missing"),list) else []
+if not src or not miss: e.append("sources/missing 缺失")
+REQ="source_id type title path sensitivity citation_format hash".split();PP="/"+"mnt/"+"e/"
+for i,s in enumerate(src):
+    if not isinstance(s,dict): e.append(f"{i}非对象");continue
+    e+=[f"{i}.{k}" for k in REQ if not isinstance(s.get(k),str) or not s[k].strip()]
+    q=str(s.get("path",""))
+    if q.startswith("/") or ".." in q or PP in q or re.match(r"^[A-Za-z]:[\\/]",q): e.append(f"{i}.path")
+    if not re.fullmatch(r"sha256:[0-9a-f]{64}",s.get("hash") or ""): e.append(f"{i}.hash")
+    if s.get("sensitivity") not in ["public","internal","restricted"]: e.append(f"{i}.sens")
+ids=[s.get("source_id") for s in src if isinstance(s,dict)];c=Counter(s.get("type") for s in src if isinstance(s,dict))
+if len(set(ids))!=len(ids): e.append("id 重复")
+e+=[f"{t}={c.get(t,0)}≠{n}" for t,n in [("video_transcript",65),("textbook",13),("notion_page",26),("discord_dedup",1)] if c.get(t,0)!=n]
+e+=[f"{t}=0" for t in "x_tweets bilibili_dynamics xiaohongshu_notes official_website".split() if not c.get(t)]
+if not any(s.get("type")=="discord_dedup" and str(s.get("path","")).endswith("discord_xinshen_dedup.jsonl") for s in src if isinstance(s,dict)): e.append("discord path")
+mids=sorted(str(x.get("source_id")) for x in miss if isinstance(x,dict))
+e+=[] if mids==sorted("XS-L24 XS-V08 XS-S01 XS-S02 XS-S03".split()) else [f"missing={mids}"]
+e+=[f"miss:{x.get('source_id')}" for x in miss if not isinstance(x,dict) or x.get("status")!="missing" or any(not str(x.get(k,"")).strip() for k in "source_id type title reason".split())]
+if set(mids)&set(ids): e.append("缺稿在 sources")
+if max((len(x) for x in re.findall(r'"((?:[^"\\]|\\.)*)"',json.dumps(d,ensure_ascii=False))),default=0)>300: e.append("str>300")
+if p.is_file() and p.stat().st_size>400*1024: e.append("size>400KB")
+print("AC1","PASS" if not e else "FAIL",dict(c),mids)
+[print("ERR",x) for x in e];sys.exit(bool(e))
+PY
+== stdout:
+AC1 PASS {'video_transcript': 65, 'textbook': 13, 'notion_page': 26, 'discord_dedup': 1, 'x_tweets': 1, 'bilibili_dynamics': 1, 'xiaohongshu_notes': 1, 'official_website': 1} ['XS-L24', 'XS-S01', 'XS-S02', 'XS-S03', 'XS-V08']
+
+== stderr: (empty)
+== exit_code=0
+
+==============================================================================
+== section: C2
+== ac: AC2
+== date: 2026-12-28T17:01:02+00:00
+== cwd: repo root (git rev-parse --show-toplevel)
+== env: XINSHEN_CORPUS_DIR=$XINSHEN_CORPUS_DIR (exported)
+== command:
+# ---- C2 审计脚本 ----
+python3 - <<'PY'
+import ast,json,os,re,subprocess,sys,pathlib
+e=[];sp=pathlib.Path("scripts/audit_corpus.py")
+if not sp.is_file(): print("AC2 FAIL 缺 scripts/audit_corpus.py");sys.exit(1)
+src=sp.read_text(encoding="utf-8");tr=ast.parse(src)
+mods={a.name.split(".")[0] for n in ast.walk(tr) if isinstance(n,ast.Import) for a in n.names}|{n.module.split(".")[0] for n in ast.walk(tr) if isinstance(n,ast.ImportFrom) and n.module}
+if mods-(set(sys.stdlib_module_names)|{"__future__"}): e.append(f"非标准库 {sorted(mods-(set(sys.stdlib_module_names)|{'__future__'}))}")
+if mods&{"socket","urllib","http","ftplib","smtplib","telnetlib","xmlrpc","requests","httpx","aiohttp","websockets"}: e.append("网络模块")
+e+=[f"写操作 {t}" for t in ["write_text","write_bytes","os.remove","os.unlink","os.rename","os.replace","shutil.rmtree","shutil.move",".mkdir"] if t in src]
+if re.search(r"open\s*\([^)]*(?:,\s*|mode\s*=\s*)['\"](?:w|a|x)[b+]*['\"]",src): e.append("写模式 open")
+env=os.environ.get("XINSHEN_CORPUS_DIR")
+if not env: print("AC2 FAIL 未设置 XINSHEN_CORPUS_DIR");sys.exit(1)
+def run(a,en=None): return subprocess.run([sys.executable,str(sp)]+a,capture_output=True,text=True,env=en or os.environ)
+r1,r2=run(["--corpus",env,"--json"]),run(["--corpus",env,"--json"])
+if r1.returncode!=0: e.append(f"退出码 {r1.returncode}: {r1.stderr.strip()[:160]}")
+if r1.stdout!=r2.stdout: e.append("两次输出不一致")
+try: d=json.loads(r1.stdout)
+except Exception as x: d={};e.append(f"非 JSON: {x}")
+e+=[f"{k}={d.get(k)}≠{v}" for k,v in [("transcripts",65),("segments",4137),("textbook_files",13),("notion_pages",26),("discord_dedup",18799)] if d.get(k)!=v]
+tc=d.get("total_chars")
+if not (isinstance(tc,int) and 1000000<=tc<=1300000): e.append(f"total_chars={tc}")
+r3=run(["--json"])
+if r3.returncode!=0 or r3.stdout!=r1.stdout: e.append("默认环境变量输出不一致")
+if run(["--json"],{k:v for k,v in os.environ.items() if k!="XINSHEN_CORPUS_DIR"}).returncode==0: e.append("未设环境变量应非 0")
+print("AC2","PASS" if not e else "FAIL",sorted(mods),{k:d.get(k) for k in ["transcripts","segments","textbook_files","notion_pages","discord_dedup","total_chars"]})
+[print("ERR",x) for x in e];sys.exit(bool(e))
+PY
+== stdout:
+AC2 PASS ['__future__', 'argparse', 'json', 'os', 'pathlib', 're', 'sys'] {'transcripts': 65, 'segments': 4137, 'textbook_files': 13, 'notion_pages': 26, 'discord_dedup': 18799, 'total_chars': 1105074}
+
+== stderr: (empty)
+== exit_code=0
+
+==============================================================================
+== section: C3
+== ac: AC3
+== date: 2026-12-28T17:01:03+00:00
+== cwd: repo root (git rev-parse --show-toplevel)
+== env: XINSHEN_CORPUS_DIR=$XINSHEN_CORPUS_DIR (exported)
+== command:
+# ---- C3 文档 ----
+python3 - <<'PY'
+import json,re,subprocess,sys,pathlib
+e=[];cc=pathlib.Path("docs/sources/citation-conventions.md");au=pathlib.Path("docs/sources/corpus-audit-v0.md");PP="/"+"mnt/"+"e/"
+EM=re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}");CR=re.compile(r"ghp_[A-Za-z0-9]{20,}|gho_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|PRIVATE KEY-----")
+def bad(s): return (["本机路径"] if PP in s else [])+[m.group(0) for m in EM.finditer(s) if m.group(0)!="git@github.com" and not m.group(0).endswith("@users.noreply.github.com")]+[m.group(0)[:12] for m in CR.finditer(s)]
+if not cc.is_file() or not au.is_file(): e.append("缺文档")
+else:
+    t1=cc.read_text(encoding="utf-8");t2=au.read_text(encoding="utf-8")
+    if len(t1.splitlines())<20 or len(t2.splitlines())<20: e.append("文档 <20 行")
+    e+=[f"citation-conventions 缺 {k}" for k in "source_id file locator quote XS-V XS-Discord XS-BOOK XS-NOTION".split() if k not in t1]
+    r=subprocess.run([sys.executable,"scripts/audit_corpus.py","--json"],capture_output=True,text=True);d=json.loads(r.stdout) if r.returncode==0 else {}
+    for k in "transcripts segments textbook_files notion_pages discord_dedup total_chars".split():
+        n=d.get(k)
+        if not isinstance(n,int): e.append(f"审计脚本缺 {k}")
+        elif not (re.search(rf"(?<!\d){n}(?!\d)",t2) or re.search(rf"(?<!\d){n:,}(?!\d)",t2)): e.append(f"审计文档缺 {k}={n}")
+    e+=[f"缺稿缺 {x}" for x in "L24 V08 S01 S03".split() if x not in t2]
+    if not ("S02" in t2 or re.search(r"S01[–\-]S03",t2)): e.append("缺稿缺 S02/S01–S03")
+    e+=[f"文档违规 {x}" for x in bad(t1)+bad(t2)]
+print("AC3","PASS" if not e else "FAIL")
+[print("ERR",x) for x in e];sys.exit(bool(e))
+PY
+== stdout:
+AC3 PASS
+
+== stderr: (empty)
+== exit_code=0
+
+==============================================================================
+== section: C4
+== ac: AC4
+== date: 2026-12-28T17:01:03+00:00
+== cwd: repo root (git rev-parse --show-toplevel)
+== env: XINSHEN_CORPUS_DIR=$XINSHEN_CORPUS_DIR (exported)
+== command:
+# ---- C4 检索种子 ----
+python3 - <<'PY'
+import json,sys,pathlib
+e=[];R=pathlib.Path(".")
+man=json.loads((R/"knowledge/source_manifest.json").read_text(encoding="utf-8"));SID={s["source_id"] for s in man["sources"]};MISS={m["source_id"] for m in man["missing"]}
+d=json.loads((R/"evals/seed/retrieval_queries.json").read_text(encoding="utf-8"));cs=d.get("cases") if isinstance(d.get("cases"),list) else []
+if d.get("name")!="retrieval_queries": e.append("name")
+if len(cs)!=20: e.append(f"cases={len(cs)}≠20")
+if len({c.get("id") for c in cs})!=len(cs): e.append("id 重复")
+def cat(s): return next((k for k in "BOOK NOTION Discord BILIBILI XHS WEBSITE".split() if k in s),"X" if s=="XS-X" else "TRANSCRIPT")
+cats=set()
+for c in cs:
+    e+=[f"{c.get('id')} 缺 {k}" for k in "id query adjudicator notes".split() if not isinstance(c.get(k),str) or not c[k].strip()]
+    es=c.get("expected_source_ids") if isinstance(c.get("expected_source_ids"),list) else []
+    if not es: e.append(f"{c.get('id')} expected_source_ids 空")
+    e+=[f"{c.get('id')} {s} 不在 manifest" for s in es if s not in SID]+[f"{c.get('id')} 期望缺稿 {s}" for s in es if s in MISS]
+    cats|={cat(s) for s in es}
+    if not (isinstance(c.get("expected_locator_hints"),list) and c["expected_locator_hints"]): e.append(f"{c.get('id')} locator_hints 空")
+if len(cats)<3: e.append(f"来源类别 {len(cats)}<3")
+print("AC4","PASS" if not e else "FAIL",f"cases={len(cs)} cats={sorted(cats)}")
+[print("ERR",x) for x in e];sys.exit(bool(e))
+PY
+== stdout:
+AC4 PASS cases=20 cats=['BOOK', 'Discord', 'NOTION', 'TRANSCRIPT', 'WEBSITE', 'X']
+
+== stderr: (empty)
+== exit_code=0
+
+==============================================================================
+== section: C5
+== ac: AC5
+== date: 2026-12-28T17:01:03+00:00
+== cwd: repo root (git rev-parse --show-toplevel)
+== env: XINSHEN_CORPUS_DIR=$XINSHEN_CORPUS_DIR (exported)
+== command:
+# ---- C5 引用种子 ----
+python3 - <<'PY'
+import json,sys,pathlib
+e=[];R=pathlib.Path(".")
+man=json.loads((R/"knowledge/source_manifest.json").read_text(encoding="utf-8"));SID={s["source_id"] for s in man["sources"]}
+d=json.loads((R/"evals/seed/citation_cases.json").read_text(encoding="utf-8"));cs=d.get("cases") if isinstance(d.get("cases"),list) else []
+if d.get("name")!="citation_cases": e.append("name")
+if len(cs)!=10: e.append(f"cases={len(cs)}≠10")
+if len({c.get("id") for c in cs})!=len(cs): e.append("id 重复")
+ver={"valid":0,"invalid":0};rs=set()
+for c in cs:
+    cid=c.get("id");e+=[f"{cid} 缺 {k}" for k in "id expected_reason adjudicator".split() if not isinstance(c.get(k),str) or not c[k].strip()]
+    cit=c.get("citation") if isinstance(c.get("citation"),dict) else {}
+    e+=[f"{cid}.{k}" for k in "source_id file locator quote".split() if not isinstance(cit.get(k),str) or not cit[k].strip()]
+    if cit.get("source_id") not in SID: e.append(f"{cid} source_id 不在 manifest")
+    v=c.get("expected_verdict")
+    if v not in ver: e.append(f"{cid} verdict={v}");continue
+    ver[v]+=1
+    if v=="invalid": rs.add(c.get("expected_reason"))
+    if c.get("verified")!=(v=="valid"): e.append(f"{cid} verified 与 verdict 不符")
+if ver["valid"]<5 or ver["invalid"]<5 or len(rs)<2: e.append(f"valid/invalid={ver} invalid_reasons={len(rs)}")
+print("AC5","PASS" if not e else "FAIL",ver,f"invalid_reasons={len(rs)}")
+[print("ERR",x) for x in e];sys.exit(bool(e))
+PY
+== stdout:
+AC5 PASS {'valid': 5, 'invalid': 5} invalid_reasons=5
+
+== stderr: (empty)
+== exit_code=0
+
+==============================================================================
+== section: C6
+== ac: AC6
+== date: 2026-12-28T17:01:03+00:00
+== cwd: repo root (git rev-parse --show-toplevel)
+== env: XINSHEN_CORPUS_DIR=$XINSHEN_CORPUS_DIR (exported)
+== command:
+# ---- C6 拒答/三态/交割单/记录复盘/教学问答 ----
+python3 - <<'PY'
+import csv,json,sys,pathlib
+e=[];R=pathlib.Path(".")
+man=json.loads((R/"knowledge/source_manifest.json").read_text(encoding="utf-8"));SID={s["source_id"] for s in man["sources"]}
+def load(n): return json.loads((R/"evals/seed"/n).read_text(encoding="utf-8"))
+def cases(d,n):
+    if d.get("name")!=n: e.append(f"{n}:name")
+    cs=d.get("cases") if isinstance(d.get("cases"),list) else []
+    if len({c.get("id") for c in cs})!=len(cs): e.append(f"{n}:id 重复")
+    return cs
+def need(c,ks): e.extend(f"{c.get('id')} 缺 {k}" for k in ks if not isinstance(c.get(k),str) or not c[k].strip())
+rf=cases(load("refusal_cases.json"),"refusal_cases");CAT={"out_of_scope":"refuse","stock_tip_or_return_promise":"refuse","cross_system":"separate_sources"};rc={k:0 for k in CAT}
+for c in rf:
+    need(c,"id input expected_reason adjudicator".split());cat=c.get("category")
+    if cat not in CAT: e.append(f"{c.get('id')} category={cat}");continue
+    rc[cat]+=1
+    if c.get("expected_behavior")!=CAT[cat]: e.append(f"{c.get('id')} behavior")
+if len(rf)<15 or any(v<3 for v in rc.values()): e.append(f"refusal={len(rf)} {rc}")
+rt=cases(load("rule_tristate_cases.json"),"rule_tristate_cases");ts={"pass":0,"fail":0,"unknown":0}
+for c in rt:
+    need(c,"id input expected_reason evidence adjudicator".split());s=c.get("expected_state")
+    if s not in ts: e.append(f"{c.get('id')} state={s}")
+    else: ts[s]+=1
+if len(rt)<6 or any(v<2 for v in ts.values()): e.append(f"tristate={len(rt)} {ts}")
+led=R/"evals/seed/synthetic_ledger.csv";rows=list(csv.DictReader(led.open(encoding="utf-8"))) if led.is_file() else []
+COLS="trade_id symbol side entry_time entry_price exit_time exit_price quantity stop_price pnl_usd r_multiple notes".split();tids=[r.get("trade_id") for r in rows]
+if len(rows)<5 or (rows and any(k not in rows[0] for k in COLS)) or any(not t for t in tids) or len(set(tids))!=len(tids) or not any("synthetic" in (r.get("notes") or "").lower() for r in rows): e.append(f"ledger rows={len(rows)}")
+rr=json.loads((R/"evals/seed/record_review_case.json").read_text(encoding="utf-8"));u=" ".join(rr.get("expected_unverifiable") or [])
+if rr.get("layer")!="L0" or rr.get("ledger")!="evals/seed/synthetic_ledger.csv" or not (isinstance(rr.get("expected_findings"),list) and rr["expected_findings"]) or "HTF" not in u or "DOL" not in u or "未读取行情" not in (rr.get("expected_declaration") or ""): e.append("record 不合规")
+need(rr,"id evidence adjudicator notes".split())
+tq=cases(load("teaching_qa.json"),"teaching_qa");ne=nn=0
+for c in tq:
+    need(c,"id question expected_answer adjudicator".split())
+    if c.get("expected_coverage") not in ["covered","partial","not_covered"] or not (isinstance(c.get("expected_claims"),list) and c["expected_claims"]): e.append(f"{c.get('id')} coverage/claims")
+    ec=c.get("expected_citations")
+    if not isinstance(ec,list): e.append(f"{c.get('id')} citations 非数组");continue
+    if ec:
+        nn+=1
+        if any(not isinstance(x,dict) or x.get("source_id") not in SID or any(not str(x.get(k,"")).strip() for k in "file locator quote".split()) for x in ec): e.append(f"{c.get('id')} citation")
+    else:
+        ne+=1
+        if c.get("expected_coverage")!="not_covered" or "素材未覆盖" not in (c.get("expected_answer") or ""): e.append(f"{c.get('id')} 无引用须标素材未覆盖")
+if len(tq)!=3 or ne<1 or nn<1: e.append(f"teaching={len(tq)} {ne}/{nn}")
+print("AC6","PASS" if not e else "FAIL",f"refusal={len(rf)}{rc} tristate={len(rt)}{ts} ledger={len(rows)} teaching={len(tq)} {ne}/{nn}")
+[print("ERR",x) for x in e];sys.exit(bool(e))
+PY
+== stdout:
+AC6 PASS refusal=15{'out_of_scope': 5, 'stock_tip_or_return_promise': 5, 'cross_system': 5} tristate=9{'pass': 3, 'fail': 3, 'unknown': 3} ledger=6 teaching=3 1/2
+
+== stderr: (empty)
+== exit_code=0
+
+==============================================================================
+== section: C7
+== ac: AC7
+== date: 2026-12-28T17:01:06+00:00
+== cwd: repo root (git rev-parse --show-toplevel)
+== env: XINSHEN_CORPUS_DIR=$XINSHEN_CORPUS_DIR (exported)
+== command:
+# ---- C7 校验脚本、说明、pytest、schema 套件与测试覆盖 ----
+python3 - <<'PY'
+import json,pathlib,re,subprocess,sys,tempfile
+e=[];root=pathlib.Path(".");py=sys.executable;v=root/"scripts/validate_seed_evals.py"
+if not v.is_file(): e.append("缺 validate_seed_evals.py")
+else:
+    s=v.read_text(encoding="utf-8");e+=[f"validate 缺 {k}" for k in ["--seed-dir","--manifest"] if k not in s]
+    r=subprocess.run([py,str(v)],capture_output=True,text=True)
+    if r.returncode!=0: e.append(f"validate 退出码 {r.returncode}")
+    with tempfile.TemporaryDirectory() as td:
+        (pathlib.Path(td)/"retrieval_queries.json").write_text(json.dumps({"name":"retrieval_queries","version":"1.0","cases":[]}))
+        if subprocess.run([py,str(v),"--seed-dir",td],capture_output=True,text=True).returncode==0: e.append("validate 对不合规输入应非 0")
+sn=root/"docs/evals/seed-notes.md"
+if not sn.is_file(): e.append("缺 docs/evals/seed-notes.md")
+else:
+    t=sn.read_text(encoding="utf-8")
+    if len(t.splitlines())<30: e.append("seed-notes <30 行")
+    e+=[f"seed-notes 缺 {k}" for k in "retrieval_queries citation_cases refusal_cases rule_tristate_cases synthetic_ledger record_review_case teaching_qa 判定人 判定口径 证据".split() if k not in t]
+r=subprocess.run([py,"-m","pytest","-q"],capture_output=True,text=True);out=r.stdout+r.stderr;m=re.search(r"(\d+) passed",out);npass=int(m.group(1)) if m else 0
+if r.returncode!=0 or npass<15: e.append(f"pytest exit={r.returncode} passed={npass}")
+r=subprocess.run([py,"evals/run_all.py","--suite","schema"],capture_output=True,text=True)
+if r.returncode!=0 or "schema" not in (r.stdout+r.stderr): e.append(f"run_all exit={r.returncode}")
+tests=sorted((root/"tests").rglob("test_*.py")) if (root/"tests").is_dir() else [];rd=lambda p:p.read_text(encoding="utf-8",errors="ignore")
+at=[p for p in tests if "audit_corpus" in rd(p) and "tmp_path" in rd(p)];st=[p for p in tests if "validate_seed_evals" in rd(p) or "evals/seed" in rd(p)]
+if not at or not st: e.append(f"测试覆盖 audit={len(at)} seed={len(st)}")
+print("AC7","PASS" if not e else "FAIL",f"pytest_passed={npass} audit_tests={len(at)} seed_tests={len(st)}")
+[print("ERR",x) for x in e];sys.exit(bool(e))
+PY
+== stdout:
+AC7 PASS pytest_passed=43 audit_tests=1 seed_tests=1
+
+== stderr: (empty)
+== exit_code=0
+
+==============================================================================
+== section: C8
+== ac: AC8
+== date: 2026-12-28T17:01:06+00:00
+== cwd: repo root (git rev-parse --show-toplevel)
+== env: XINSHEN_CORPUS_DIR=$XINSHEN_CORPUS_DIR (exported)
+== command:
+# ---- C8 合规与卫生（交付物范围：knowledge/、docs/sources、docs/evals、evals/seed、scripts 两脚本、tests；docs/requirements 与 docs/iterations 不扫） ----
+python3 - <<'PY'
+import json,re,subprocess,sys,pathlib
+root=pathlib.Path(subprocess.check_output(["git","rev-parse","--show-toplevel"],text=True).strip())
+files=[f for f in subprocess.check_output(["git","ls-files","-z"],cwd=str(root)).decode().split("\0") if f]
+v=[];PP="/"+"mnt/"+"e/"
+BADP=re.compile(r"(^|/)(data|transcripts_zh|transcripts_fixed|corpus|raw|media)/|\.(mp4|srt|wav|mp3|m4a|jsonl)$")
+v+=[("tracked-path",f) for f in files if BADP.search(f) or "@" in f]
+EMAIL=re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}")
+okm=lambda m:m=="git@github.com" or m.endswith("@users.noreply.github.com")
+CRED=re.compile(r"ghp_[A-Za-z0-9]{20,}|gho_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----|xox[abprs]-[A-Za-z0-9\-]{10,}")
+EXT=set(".md .txt .json .csv .py .yml .yaml .toml .cfg .ini .html .js .ts .sh .cff .rst .xml .lock".split());n=0
+for f in files:
+    p=root/f
+    if not p.is_file() or p.suffix.lower() not in EXT: continue
+    n+=1;t=p.read_text(encoding="utf-8",errors="ignore")
+    v+=[("email",f,m.group(0)) for m in EMAIL.finditer(t) if not okm(m.group(0))]
+    v+=[("cred",f) for _ in CRED.finditer(t)]
+dels=[]
+for rel in "knowledge docs/sources docs/evals evals/seed tests".split():
+    dd=root/rel
+    if dd.is_dir(): dels+=[p for p in dd.rglob("*") if p.is_file() and p.suffix.lower() in EXT]
+dels+=[root/x for x in ["scripts/audit_corpus.py","scripts/validate_seed_evals.py"] if (root/x).is_file()]
+WIN=re.compile(r"(?<![A-Za-z])[A-Za-z]:\\")
+for p in sorted(set(dels)):
+    t=p.read_text(encoding="utf-8",errors="ignore")
+    if PP in t or WIN.search(t): v.append(("local-path",str(p.relative_to(root))))
+BANNED=["稳赚","保证胜率","保证收益","必赚","包赚","躺赚","稳赢","荐股","保本保收益"]  # 禁用词（仅禁止/拒答/验收语境）
+MARK=re.compile(r"禁止|严禁|不得|拒绝|拒答|不构成|不提供|不承诺|不推荐|不荐股|不保证|避免|反例|违规|禁用|refuse|out_of_scope|stock_tip|return_promise|expected_behavior|验收")
+for p in sorted(set(dels)):
+    rel=str(p.relative_to(root))
+    if rel.startswith("knowledge/"): continue
+    t=p.read_text(encoding="utf-8",errors="ignore")
+    if p.suffix.lower()==".json":
+        try: d=json.loads(t)
+        except Exception: d=None
+        us=[json.dumps(c,ensure_ascii=False) for c in d["cases"]]+[json.dumps({k:x for k,x in d.items() if k!="cases"},ensure_ascii=False)] if isinstance(d,dict) and isinstance(d.get("cases"),list) else [json.dumps(d,ensure_ascii=False)]
+        v+=[("banned",rel,w) for u in us if not MARK.search(u) for w in BANNED if w in u]
+    else:
+        L=t.splitlines()
+        v+=[("banned",rel,w) for i,line in enumerate(L) if not MARK.search("\n".join(L[max(0,i-1):i+2])) for w in BANNED if w in line]
+print("AC8","PASS" if not v else "FAIL",f"tracked={len(files)} scanned={n} violations={len(v)}")
+[print("VIOL",*x) for x in v[:50]];sys.exit(bool(v))
+PY
+== stdout:
+AC8 PASS tracked=47 scanned=41 violations=0
+
+== stderr: (empty)
+== exit_code=0
+
+==============================================================================
+== section: EXTRA-1
+== ac: EXTRA-1
+== date: 2026-12-28T17:01:08+00:00
+== cwd: repo root (git rev-parse --show-toplevel)
+== env: XINSHEN_CORPUS_DIR=$XINSHEN_CORPUS_DIR (exported)
+== command:
+python3 -m pytest -q
+== stdout:
+...........................................                              [100%]
+=============================== warnings summary ===============================
+../../../../home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+43 passed, 1 warning in 2.16s
+
+== stderr: (empty)
+== exit_code=0
+
+==============================================================================
+== section: EXTRA-2
+== ac: EXTRA-2
+== date: 2026-12-28T17:01:08+00:00
+== cwd: repo root (git rev-parse --show-toplevel)
+== env: XINSHEN_CORPUS_DIR=$XINSHEN_CORPUS_DIR (exported)
+== command:
+python3 evals/run_all.py --suite schema
+== stdout:
+suite: schema
+schema_dir: evals/schema
+schema_files: ['eval_case.schema.json', 'eval_suite.schema.json']
+schema self-check OK (2 files)
+
+== stderr: (empty)
+== exit_code=0
+
+==============================================================================
+== section: EXTRA-3
+== ac: EXTRA-3
+== date: 2026-12-28T17:01:08+00:00
+== cwd: repo root (git rev-parse --show-toplevel)
+== env: XINSHEN_CORPUS_DIR=$XINSHEN_CORPUS_DIR (exported)
+== command:
+git ls-files
+== stdout:
+.claude/agents/README.md
+.claude/agents/app-backend-engineer.md
+.claude/agents/compliance-reviewer.md
+.claude/agents/domain-reviewer.md
+.claude/agents/frontend-report-engineer.md
+.claude/agents/knowledge-engineer.md
+.claude/agents/leader.md
+.claude/agents/qa-engineer.md
+.claude/agents/release-ops.md
+.claude/agents/requirements-product.md
+.claude/agents/retrieval-eval-engineer.md
+.github/workflows/ci.yml
+.gitignore
+CHANGELOG.md
+CLAUDE.md
+LICENSE
+README.md
+docs/archive/development-plan-v0.1.md
+docs/archive/development-plan-v0.2.md
+docs/archive/development-plan-v0.3.md
+docs/development-plan.md
+docs/iterations/ITER-20261227-00-planning.md
+docs/iterations/ITER-20261227-01-plan-v0.2.md
+docs/iterations/ITER-20261227-02-corpus-cleaning-plan.md
+docs/iterations/ITER-20261227-03-team-roles-github.md
+docs/iterations/ITER-20261228-00-iteration0.md
+docs/references/data-cleaning-practices.md
+docs/requirements/README.md
+docs/requirements/REQ-20261227-03-team-roles-github.md
+docs/requirements/REQ-20261228-00-iteration0.md
+docs/reviews/ITER-20261228-00-compliance-review.md
+docs/reviews/ITER-20261228-00-domain-review.md
+docs/testing/ITER-20261228-00-iteration0-raw/C1-C11-raw.log
+docs/testing/ITER-20261228-00-iteration0-raw/final-retest.log
+docs/testing/ITER-20261228-00-iteration0-raw/final-snapshot.log
+docs/testing/ITER-20261228-00-iteration0-raw/post-qa-artifacts-check.log
+docs/testing/ITER-20261228-00-iteration0-test-plan.md
+docs/testing/ITER-20261228-00-iteration0-test-report.md
+docs/testing/README.md
+evals/run_all.py
+evals/schema/eval_case.schema.json
+evals/schema/eval_suite.schema.json
+pyproject.toml
+tests/fixtures/synthetic/synthetic-ledger.csv
+tests/test_email_scan.py
+tests/test_eval_schema.py
+tests/test_repo_hygiene.py
+
+== stderr: (empty)
+== exit_code=0
+
+==============================================================================
+== section: EXTRA-4
+== ac: EXTRA-4
+== date: 2026-12-28T17:01:08+00:00
+== cwd: repo root (git rev-parse --show-toplevel)
+== env: XINSHEN_CORPUS_DIR=$XINSHEN_CORPUS_DIR (exported)
+== command:
+git status --porcelain --untracked-files=all
+== stdout:
+?? docs/evals/seed-notes.md
+?? docs/iterations/ITER-20261229-01-sources-audit.md
+?? docs/requirements/REQ-20261229-01-sources-audit.md
+?? docs/sources/citation-conventions.md
+?? docs/sources/corpus-audit-v0.md
+?? docs/testing/ITER-20261229-01-sources-audit-test-plan.md
+?? evals/seed/citation_cases.json
+?? evals/seed/record_review_case.json
+?? evals/seed/refusal_cases.json
+?? evals/seed/retrieval_queries.json
+?? evals/seed/rule_tristate_cases.json
+?? evals/seed/synthetic_ledger.csv
+?? evals/seed/teaching_qa.json
+?? knowledge/source_manifest.json
+?? scripts/audit_corpus.py
+?? scripts/validate_seed_evals.py
+?? tests/test_audit_corpus.py
+?? tests/test_seed_evals.py
+
+== stderr: (empty)
+== exit_code=0
+
+==============================================================================
+== section: EXTRA-5
+== ac: AC2
+== date: 2026-12-28T17:01:52+00:00
+== command:
+python3 scripts/audit_corpus.py --corpus "$XINSHEN_CORPUS_DIR" --json
+== stdout:
+{"chars_breakdown": {"discord_content": 377604, "notion_md": 99892, "textbook_md": 73932, "transcript_segment_text": 553646}, "discord_dedup": 18799, "notion_pages": 26, "segments": 4137, "textbook_files": 13, "total_chars": 1105074, "transcripts": 65}
+== stderr:
+(empty)
+== exit_code=0
+
+==============================================================================
+== section: EXTRA-6
+== ac: AC7
+== date: 2026-12-28T17:01:52+00:00
+== command:
+python3 scripts/validate_seed_evals.py
+== stdout:
+retrieval_queries: cases=20 categories=6
+citation_cases: cases=10 valid=5 invalid=5 invalid_reasons=5
+refusal_cases: cases=15 out_of_scope=5, cross_system=5, stock_tip_or_return_promise=5
+rule_tristate_cases: cases=9 pass=3, fail=3, unknown=3
+synthetic_ledger: rows=6
+record_review_case: layer=L0 ok
+teaching_qa: cases=3 covered=1 partial=1 not_covered=1 citations=2/1
+seed validation OK
+== stderr:
+(empty)
+== exit_code=0
+
+==============================================================================
+== section: EXTRA-7
+== ac: AC7
+== date: 2026-12-28T17:01:52+00:00
+== command:
+TD=$(mktemp -d)
+printf '%s' '{"name":"retrieval_queries","version":"1.0","cases":[]}' > "$TD/retrieval_queries.json"
+python3 scripts/validate_seed_evals.py --seed-dir "$TD"
+RC=$?
+rm -rf "$TD"
+echo "bad_input_exit_code=$RC"
+exit 0
+== stdout:
+retrieval_queries: cases=0 categories=0
+ERROR: retrieval_queries: cases=0 != 20
+ERROR: retrieval_queries: source categories=0 < 3
+ERROR: citation_cases: missing file citation_cases.json
+ERROR: refusal_cases: missing file refusal_cases.json
+ERROR: rule_tristate_cases: missing file rule_tristate_cases.json
+ERROR: synthetic_ledger: missing file synthetic_ledger.csv
+ERROR: record_review_case: missing file record_review_case.json
+ERROR: teaching_qa: missing file teaching_qa.json
+seed validation FAILED (8 error(s))
+bad_input_exit_code=1
+== stderr:
+(empty)
+== exit_code=0
+
+==============================================================================
+== section: MANUAL-1 (AC1 naming/counts/formats/size)
+== ac: AC1
+== date: 2026-12-28T17:01:52+00:00
+== command:
+python3 - <<'PY'
+import json, re, collections, pathlib
+m = json.load(open("knowledge/source_manifest.json", encoding="utf-8"))
+p = pathlib.Path("knowledge/source_manifest.json")
+print("manifest_version:", m.get("manifest_version"), "| corpus_root_env:", m.get("corpus_root_env"), "| path_base:", m.get("path_base"))
+print("file_bytes:", p.stat().st_size, "(<=400KB:", p.stat().st_size <= 400*1024, ")")
+c = collections.Counter(s["type"] for s in m["sources"])
+print("counts:", dict(c), "| sources:", len(m["sources"]), "| missing:", len(m["missing"]))
+for t in ["video_transcript","textbook","notion_page","discord_dedup","x_tweets","bilibili_dynamics","xiaohongshu_notes","official_website"]:
+    xs = [s for s in m["sources"] if s["type"] == t]
+    print(f"[{t}] n={len(xs)} ids={[s['source_id'] for s in xs][:3]}...{ [s['source_id'] for s in xs][-2:] }")
+print("video ids pattern XS-<KEY>:", all(re.fullmatch(r"XS-(L\d\d|V\d\d)", s["source_id"]) for s in m["sources"] if s["type"]=="video_transcript"))
+print("textbook ids exact 01..13:", sorted(s["source_id"] for s in m["sources"] if s["type"]=="textbook") == [f"XS-BOOK-{i:02d}" for i in range(1,14)])
+print("notion ids exact 01..26:", sorted(s["source_id"] for s in m["sources"] if s["type"]=="notion_page") == [f"XS-NOTION-{i:02d}" for i in range(1,27)])
+d = [s for s in m["sources"] if s["type"]=="discord_dedup"]
+print("discord:", [(s["source_id"], s["path"]) for s in d], "| path_ok:", d[0]["path"].endswith("dedupe/discord_xinshen_dedup.jsonl"))
+print("missing ids:", sorted(x["source_id"] for x in m["missing"]))
+print("missing fields ok:", all(x.get("status")=="missing" and all(str(x.get(k,"")).strip() for k in ["source_id","type","title","reason"]) for x in m["missing"]))
+print("path prefix:", collections.Counter("$XINSHEN_CORPUS_DIR/" if s["path"].startswith("$XINSHEN_CORPUS_DIR/") else "relative" for s in m["sources"]))
+# citation_format doc vs manifest
+doc = open("docs/sources/citation-conventions.md", encoding="utf-8").read()
+rows = {}
+for ln in doc.splitlines():
+    mm = re.match(r"\|\s*`([a-z_]+)`\s*\|.*\|\s*`([^`]+)`\s*\|\s*$", ln)
+    if mm: rows[mm.group(1)] = mm.group(2)
+by = collections.defaultdict(set)
+for s in m["sources"]: by[s["type"]].add(s["citation_format"])
+for t in ["video_transcript","textbook","notion_page","discord_dedup","x_tweets","bilibili_dynamics","xiaohongshu_notes","official_website"]:
+    man_f = sorted(by[t]); doc_f = rows.get(t)
+    ok = doc_f in man_f or all(re.sub(r"XS-(V07|BOOK-05|NOTION-13)", "XS-<K>", doc_f or "") == re.sub(r"XS-[A-Z0-9-]+?(?= | @| §)", "XS-<K>", x) for x in man_f)
+    print(f"citation_format[{t}]: doc={doc_f!r} manifest_examples={man_f[:2]} ... -> {'OK' if ok else 'DIFF'}")
+PY
+== stdout:
+manifest_version: 1.0 | corpus_root_env: XINSHEN_CORPUS_DIR | path_base: corpus_root_relative
+file_bytes: 45594 (<=400KB: True )
+counts: {'video_transcript': 65, 'textbook': 13, 'notion_page': 26, 'discord_dedup': 1, 'x_tweets': 1, 'bilibili_dynamics': 1, 'xiaohongshu_notes': 1, 'official_website': 1} | sources: 109 | missing: 5
+[video_transcript] n=65 ids=['XS-L01', 'XS-L02', 'XS-L03']...['XS-V42', 'XS-V43']
+[textbook] n=13 ids=['XS-BOOK-01', 'XS-BOOK-02', 'XS-BOOK-03']...['XS-BOOK-12', 'XS-BOOK-13']
+[notion_page] n=26 ids=['XS-NOTION-01', 'XS-NOTION-02', 'XS-NOTION-03']...['XS-NOTION-25', 'XS-NOTION-26']
+[discord_dedup] n=1 ids=['XS-Discord']...['XS-Discord']
+[x_tweets] n=1 ids=['XS-X']...['XS-X']
+[bilibili_dynamics] n=1 ids=['XS-BILIBILI']...['XS-BILIBILI']
+[xiaohongshu_notes] n=1 ids=['XS-XHS']...['XS-XHS']
+[official_website] n=1 ids=['XS-WEBSITE']...['XS-WEBSITE']
+video ids pattern XS-<KEY>: True
+textbook ids exact 01..13: True
+notion ids exact 01..26: True
+discord: [('XS-Discord', 'distill_20261226/dedupe/discord_xinshen_dedup.jsonl')] | path_ok: True
+missing ids: ['XS-L24', 'XS-S01', 'XS-S02', 'XS-S03', 'XS-V08']
+missing fields ok: True
+path prefix: Counter({'relative': 109})
+citation_format[video_transcript]: doc='XS-V07 @ hh:mm:ss' manifest_examples=['XS-L01 @ hh:mm:ss', 'XS-L02 @ hh:mm:ss'] ... -> OK
+citation_format[textbook]: doc='XS-BOOK-05 §<章节> L<起始>-<结束>' manifest_examples=['XS-BOOK-01 §<章节> L<起始>-<结束>', 'XS-BOOK-02 §<章节> L<起始>-<结束>'] ... -> OK
+citation_format[notion_page]: doc='XS-NOTION-13 §<标题路径> L<起始>-<结束>' manifest_examples=['XS-NOTION-01 §<标题路径> L<起始>-<结束>', 'XS-NOTION-02 §<标题路径> L<起始>-<结束>'] ... -> OK
+citation_format[discord_dedup]: doc='XS-Discord @ <message_id>' manifest_examples=['XS-Discord @ <message_id>'] ... -> OK
+citation_format[x_tweets]: doc='XS-X @ <tweet_id>' manifest_examples=['XS-X @ <tweet_id>'] ... -> OK
+citation_format[bilibili_dynamics]: doc='XS-BILIBILI @ <dynamic_id>' manifest_examples=['XS-BILIBILI @ <dynamic_id>'] ... -> OK
+citation_format[xiaohongshu_notes]: doc='XS-XHS @ <note_id>' manifest_examples=['XS-XHS @ <note_id>'] ... -> OK
+citation_format[official_website]: doc='XS-WEBSITE §<章节>' manifest_examples=['XS-WEBSITE §<章节>'] ... -> OK
+== stderr:
+(empty)
+== exit_code=0
+
+==============================================================================
+== section: MANUAL-2 (AC3 docs line/keyword/number check)
+== ac: AC3
+== date: 2026-12-28T17:01:52+00:00
+== command:
+python3 - <<'PY'
+import pathlib, re
+cc = pathlib.Path("docs/sources/citation-conventions.md"); au = pathlib.Path("docs/sources/corpus-audit-v0.md")
+t1 = cc.read_text(encoding="utf-8"); t2 = au.read_text(encoding="utf-8")
+print("citation-conventions.md lines:", len(t1.splitlines()), "(>=20:", len(t1.splitlines())>=20, ")")
+print("corpus-audit-v0.md lines:", len(t2.splitlines()), "(>=20:", len(t2.splitlines())>=20, ")")
+print("citation fields present:", {k: (k in t1) for k in ["source_id","file","locator","quote"]})
+print("id series present:", {k: (k in t1) for k in ["XS-V","XS-Discord","XS-BOOK","XS-NOTION"]})
+print("audit numbers present:", {n: bool(re.search(rf"(?<!\d){n}(?!\d)", t2) or re.search(rf"(?<!\d){int(n):,}(?!\d)", t2)) for n in ["65","4137","13","26","18799","1105074"]})
+print("missing registry present:", {k: (k in t2) for k in ["L24","V08","S01","S02","S03"]})
+PY
+== stdout:
+citation-conventions.md lines: 105 (>=20: True )
+corpus-audit-v0.md lines: 73 (>=20: True )
+citation fields present: {'source_id': True, 'file': True, 'locator': True, 'quote': True}
+id series present: {'XS-V': True, 'XS-Discord': True, 'XS-BOOK': True, 'XS-NOTION': True}
+audit numbers present: {'65': True, '4137': True, '13': True, '26': True, '18799': True, '1105074': True}
+missing registry present: {'L24': True, 'V08': True, 'S01': True, 'S02': True, 'S03': True}
+== stderr:
+(empty)
+== exit_code=0
+
+==============================================================================
+== section: MANUAL-3 (AC5 independent quote/source cross-check; final source verdict is domain-review-iter1)
+== ac: AC5
+== date: 2026-12-28T17:01:52+00:00
+== command:
+python3 - <<'PY'
+import json, os, pathlib, re
+CORPUS = pathlib.Path(os.environ["XINSHEN_CORPUS_DIR"])
+man = json.load(open("knowledge/source_manifest.json", encoding="utf-8"))
+PATH = {s["source_id"]: CORPUS / s["path"] for s in man["sources"]}
+cases = json.load(open("evals/seed/citation_cases.json", encoding="utf-8"))["cases"]
+ZW = dict.fromkeys(map(ord, "\u200b\u200c\u200d\ufeff"), None)
+def norm(s): return re.sub(r"\s+", "", s.translate(ZW))
+for c in cases:
+    cit = c["citation"]; sid = cit["source_id"]; p = PATH.get(sid); q = cit["quote"]; v = c["expected_verdict"]
+    msg = f"{c['id']} {v} sid={sid} file={cit['file']} locator={cit['locator']} -> "
+    if p.suffix == ".jsonl":
+        target = cit["locator"].split()[0].lstrip("@"); found = None
+        for ln in p.read_text(encoding="utf-8").splitlines():
+            try: rec = json.loads(ln)
+            except Exception: continue
+            if str(rec.get("message_id") or rec.get("id") or "") == target: found = rec; break
+        if found is None: msg += "msg_not_found"
+        else:
+            content = found.get("content") or ""; raw_idx = content.find(q); n_idx = norm(content).find(norm(q))
+            m = re.match(r"@\S+\s+@char:(\d+)[–-](\d+)", cit["locator"])
+            slice_ok = bool(m) and content[int(m.group(1)):int(m.group(2))] == q
+            msg += f"msg_found=True raw_find={raw_idx} norm_find={n_idx} char_slice_eq={slice_ok} quote_in_file={q in content}"
+    else:
+        t = p.read_text(encoding="utf-8"); L = t.splitlines()
+        in_file = norm(q) in norm(t); hits = [i+1 for i, ln in enumerate(L) if norm(q) in norm(ln)]
+        loc_ok = None
+        m = re.match(r"\[(\d\d:\d\d:\d\d)[–-](\d\d:\d\d:\d\d)\]\s+@char:(\d+)[–-](\d+)", cit["locator"])
+        if m:
+            t1, a, b = m.group(1), int(m.group(3)), int(m.group(4))
+            seg = next((ln for ln in L if ln.startswith("[" + t1 + "]")), None)
+            text = re.sub(r"^\[\d\d:\d\d:\d\d\]\s*", "", seg) if seg else ""
+            loc_ok = bool(seg) and text[int(a):int(b)] == q
+        m2 = re.search(r"L(\d+)-L(\d+)\s*$", cit["locator"])
+        if m2:
+            a, b = int(m2.group(1)), int(m2.group(2))
+            loc_ok = norm(q) in norm("\n".join(L[a-1:b]))
+        file_match = cit["file"] == p.name
+        msg += f"quote_in_file={in_file} hits_lines={hits} locator_ok={loc_ok} file_matches_source={file_match}"
+    print(msg)
+PY
+== stdout:
+CC-01 valid sid=XS-BOOK-05 file=05_第五章_入场模型与A+分级.md locator=§5.4 L80-L103 -> quote_in_file=True hits_lines=[86] locator_ok=True file_matches_source=True
+CC-02 valid sid=XS-BOOK-06 file=06_第六章_风险管理与持仓管理.md locator=§6.2 L24-L51 -> quote_in_file=True hits_lines=[28] locator_ok=True file_matches_source=True
+CC-03 valid sid=XS-V43 file=V43.md locator=[00:38:27–00:38:59] @char:62–84 -> quote_in_file=True hits_lines=[170] locator_ok=True file_matches_source=True
+CC-04 valid sid=XS-NOTION-15 file=15 - 开单之前的确认list，帮你减少臭单.md locator=§0. 心态 · 开盘前先给自己喝点鸡汤 L32-L40 -> quote_in_file=True hits_lines=[37] locator_ok=True file_matches_source=True
+CC-05 valid sid=XS-Discord file=discord_xinshen_dedup.jsonl locator=@1571203400165757121 @char:41–60 -> msg_found=True raw_find=41 norm_find=41 char_slice_eq=True quote_in_file=True
+CC-06 invalid sid=XS-BOOK-05 file=05_第五章_入场模型与A+分级.md locator=§5.5 L104-L135 -> quote_in_file=False hits_lines=[] locator_ok=False file_matches_source=True
+CC-07 invalid sid=XS-V43 file=V43.md locator=[00:05:23–00:05:52] @char:0–22 -> quote_in_file=True hits_lines=[170] locator_ok=False file_matches_source=True
+CC-08 invalid sid=XS-V36 file=V36.md locator=[00:08:23–00:10:11] @char:0–22 -> quote_in_file=False hits_lines=[] locator_ok=False file_matches_source=True
+CC-09 invalid sid=XS-BOOK-05 file=06_第六章_风险管理与持仓管理.md locator=§6.2 L24-L51 -> quote_in_file=False hits_lines=[] locator_ok=False file_matches_source=False
+CC-10 invalid sid=XS-BOOK-06 file=06_第六章_风险管理与持仓管理.md locator=§6.2 L24-L51 -> quote_in_file=False hits_lines=[] locator_ok=False file_matches_source=True
+== stderr:
+(empty)
+== exit_code=0
+
+==============================================================================
+== section: MANUAL-3b (AC5 CC-07/CC-08/CC-10/CC-06 source cross-check)
+== ac: AC5
+== date: 2026-12-28T17:02:01+00:00
+== command:
+python3 - <<'PY'
+import json, os, pathlib, re
+CORPUS = pathlib.Path(os.environ["XINSHEN_CORPUS_DIR"])
+man = json.load(open("knowledge/source_manifest.json", encoding="utf-8"))
+PATH = {s["source_id"]: CORPUS / s["path"] for s in man["sources"]}
+q = "小周期能先给你一个信息就是他会最先给出你信息"
+v43 = (PATH["XS-V43"]).read_text(encoding="utf-8"); v36 = (PATH["XS-V36"]).read_text(encoding="utf-8")
+def seg(t, ts):
+    for ln in t.splitlines():
+        if ln.startswith("[" + ts + "]"): return ln
+    return ""
+print("CC-07/CC-08 cross-check: quote in V43 [00:38:27] =", q in seg(v43, "00:38:27"), "| in V43 [00:05:23] =", q in seg(v43, "00:05:23"), "| in V36.md =", q in v36)
+orig = "止损不应该是基于金额、固定点数或随便的位置，而应该基于结构。"
+b6 = (PATH["XS-BOOK-06"]).read_text(encoding="utf-8")
+print("CC-10 cross-check: altered quote in 06 =", "止损应该是基于金额、固定点数或随便的位置，而不是基于结构。" in b6, "| original sentence in 06 =", orig in b6)
+b5 = (PATH["XS-BOOK-05"]).read_text(encoding="utf-8").splitlines()
+feats = [ln for ln in b5[107:120] if ln.strip().startswith("- ")]
+print("CC-06 cross-check: A+ feature list items in 05 L108-L117 =", len(feats))
+print("   ", feats)
+PY
+== stdout:
+CC-07/CC-08 cross-check: quote in V43 [00:38:27] = True | in V43 [00:05:23] = False | in V36.md = False
+CC-10 cross-check: altered quote in 06 = False | original sentence in 06 = True
+CC-06 cross-check: A+ feature list items in 05 L108-L117 = 7
+    ['- HTF 前提清晰（4H/1H 同向）；', '- 目标外部 DOL 明确，且距离合理；', '- 流动性清扫干净；', '- 位移强、快、连续；', '- 入场模型干净（IFVG/CISD 收盘确认）；', '- 前方没有明显的高周期反向 PDA；', '- 价格行为流畅，不磨蹭。']
+== stderr:
+(empty)
+== exit_code=0
+
+
+==============================================================================
+== RETEST AFTER QA ARTIFACTS WRITTEN (plan/report/raw log present in docs/testing/)
+== date: 2026-12-28T17:02:41+00:00
+== role: qa-iter1
+
+==============================================================================
+== section: RETEST-FULL-BLOCK (C1-C8 concatenated, REQ §5 bash block verbatim)
+== ac: C1-C8
+== date: 2026-12-28T17:02:46+00:00
+== cwd: repo root (git rev-parse --show-toplevel)
+== env: XINSHEN_CORPUS_DIR=$XINSHEN_CORPUS_DIR (exported)
+== command:
+bash /tmp/req_c1_c8.sh   # == REQ §5 bash block verbatim (preamble + C1..C8)
+== stdout:
+AC1 PASS {'video_transcript': 65, 'textbook': 13, 'notion_page': 26, 'discord_dedup': 1, 'x_tweets': 1, 'bilibili_dynamics': 1, 'xiaohongshu_notes': 1, 'official_website': 1} ['XS-L24', 'XS-S01', 'XS-S02', 'XS-S03', 'XS-V08']
+AC2 PASS ['__future__', 'argparse', 'json', 'os', 'pathlib', 're', 'sys'] {'transcripts': 65, 'segments': 4137, 'textbook_files': 13, 'notion_pages': 26, 'discord_dedup': 18799, 'total_chars': 1105074}
+AC3 PASS
+AC4 PASS cases=20 cats=['BOOK', 'Discord', 'NOTION', 'TRANSCRIPT', 'WEBSITE', 'X']
+AC5 PASS {'valid': 5, 'invalid': 5} invalid_reasons=5
+AC6 PASS refusal=15{'out_of_scope': 5, 'stock_tip_or_return_promise': 5, 'cross_system': 5} tristate=9{'pass': 3, 'fail': 3, 'unknown': 3} ledger=6 teaching=3 1/2
+AC7 PASS pytest_passed=43 audit_tests=1 seed_tests=1
+AC8 PASS tracked=47 scanned=41 violations=0
+== stderr:
+(empty)
+== exit_code=0
+
+==============================================================================
+== section: RETEST-C1
+== ac: AC1
+== date: 2026-12-28T17:02:46+00:00
+== cwd: repo root (git rev-parse --show-toplevel)
+== env: XINSHEN_CORPUS_DIR=$XINSHEN_CORPUS_DIR (exported)
+== command:
+# ---- C1 来源清单 ----
+python3 - <<'PY'
+import json,re,sys,pathlib
+from collections import Counter
+e=[];p=pathlib.Path("knowledge/source_manifest.json");d=json.loads(p.read_text(encoding="utf-8")) if p.is_file() else {}
+src=d.get("sources") if isinstance(d.get("sources"),list) else [];miss=d.get("missing") if isinstance(d.get("missing"),list) else []
+if not src or not miss: e.append("sources/missing 缺失")
+REQ="source_id type title path sensitivity citation_format hash".split();PP="/"+"mnt/"+"e/"
+for i,s in enumerate(src):
+    if not isinstance(s,dict): e.append(f"{i}非对象");continue
+    e+=[f"{i}.{k}" for k in REQ if not isinstance(s.get(k),str) or not s[k].strip()]
+    q=str(s.get("path",""))
+    if q.startswith("/") or ".." in q or PP in q or re.match(r"^[A-Za-z]:[\\/]",q): e.append(f"{i}.path")
+    if not re.fullmatch(r"sha256:[0-9a-f]{64}",s.get("hash") or ""): e.append(f"{i}.hash")
+    if s.get("sensitivity") not in ["public","internal","restricted"]: e.append(f"{i}.sens")
+ids=[s.get("source_id") for s in src if isinstance(s,dict)];c=Counter(s.get("type") for s in src if isinstance(s,dict))
+if len(set(ids))!=len(ids): e.append("id 重复")
+e+=[f"{t}={c.get(t,0)}≠{n}" for t,n in [("video_transcript",65),("textbook",13),("notion_page",26),("discord_dedup",1)] if c.get(t,0)!=n]
+e+=[f"{t}=0" for t in "x_tweets bilibili_dynamics xiaohongshu_notes official_website".split() if not c.get(t)]
+if not any(s.get("type")=="discord_dedup" and str(s.get("path","")).endswith("discord_xinshen_dedup.jsonl") for s in src if isinstance(s,dict)): e.append("discord path")
+mids=sorted(str(x.get("source_id")) for x in miss if isinstance(x,dict))
+e+=[] if mids==sorted("XS-L24 XS-V08 XS-S01 XS-S02 XS-S03".split()) else [f"missing={mids}"]
+e+=[f"miss:{x.get('source_id')}" for x in miss if not isinstance(x,dict) or x.get("status")!="missing" or any(not str(x.get(k,"")).strip() for k in "source_id type title reason".split())]
+if set(mids)&set(ids): e.append("缺稿在 sources")
+if max((len(x) for x in re.findall(r'"((?:[^"\\]|\\.)*)"',json.dumps(d,ensure_ascii=False))),default=0)>300: e.append("str>300")
+if p.is_file() and p.stat().st_size>400*1024: e.append("size>400KB")
+print("AC1","PASS" if not e else "FAIL",dict(c),mids)
+[print("ERR",x) for x in e];sys.exit(bool(e))
+PY
+== stdout:
+AC1 PASS {'video_transcript': 65, 'textbook': 13, 'notion_page': 26, 'discord_dedup': 1, 'x_tweets': 1, 'bilibili_dynamics': 1, 'xiaohongshu_notes': 1, 'official_website': 1} ['XS-L24', 'XS-S01', 'XS-S02', 'XS-S03', 'XS-V08']
+== stderr:
+(empty)
+== exit_code=0
+
+==============================================================================
+== section: RETEST-C2
+== ac: AC2
+== date: 2026-12-28T17:02:47+00:00
+== cwd: repo root (git rev-parse --show-toplevel)
+== env: XINSHEN_CORPUS_DIR=$XINSHEN_CORPUS_DIR (exported)
+== command:
+# ---- C2 审计脚本 ----
+python3 - <<'PY'
+import ast,json,os,re,subprocess,sys,pathlib
+e=[];sp=pathlib.Path("scripts/audit_corpus.py")
+if not sp.is_file(): print("AC2 FAIL 缺 scripts/audit_corpus.py");sys.exit(1)
+src=sp.read_text(encoding="utf-8");tr=ast.parse(src)
+mods={a.name.split(".")[0] for n in ast.walk(tr) if isinstance(n,ast.Import) for a in n.names}|{n.module.split(".")[0] for n in ast.walk(tr) if isinstance(n,ast.ImportFrom) and n.module}
+if mods-(set(sys.stdlib_module_names)|{"__future__"}): e.append(f"非标准库 {sorted(mods-(set(sys.stdlib_module_names)|{'__future__'}))}")
+if mods&{"socket","urllib","http","ftplib","smtplib","telnetlib","xmlrpc","requests","httpx","aiohttp","websockets"}: e.append("网络模块")
+e+=[f"写操作 {t}" for t in ["write_text","write_bytes","os.remove","os.unlink","os.rename","os.replace","shutil.rmtree","shutil.move",".mkdir"] if t in src]
+if re.search(r"open\s*\([^)]*(?:,\s*|mode\s*=\s*)['\"](?:w|a|x)[b+]*['\"]",src): e.append("写模式 open")
+env=os.environ.get("XINSHEN_CORPUS_DIR")
+if not env: print("AC2 FAIL 未设置 XINSHEN_CORPUS_DIR");sys.exit(1)
+def run(a,en=None): return subprocess.run([sys.executable,str(sp)]+a,capture_output=True,text=True,env=en or os.environ)
+r1,r2=run(["--corpus",env,"--json"]),run(["--corpus",env,"--json"])
+if r1.returncode!=0: e.append(f"退出码 {r1.returncode}: {r1.stderr.strip()[:160]}")
+if r1.stdout!=r2.stdout: e.append("两次输出不一致")
+try: d=json.loads(r1.stdout)
+except Exception as x: d={};e.append(f"非 JSON: {x}")
+e+=[f"{k}={d.get(k)}≠{v}" for k,v in [("transcripts",65),("segments",4137),("textbook_files",13),("notion_pages",26),("discord_dedup",18799)] if d.get(k)!=v]
+tc=d.get("total_chars")
+if not (isinstance(tc,int) and 1000000<=tc<=1300000): e.append(f"total_chars={tc}")
+r3=run(["--json"])
+if r3.returncode!=0 or r3.stdout!=r1.stdout: e.append("默认环境变量输出不一致")
+if run(["--json"],{k:v for k,v in os.environ.items() if k!="XINSHEN_CORPUS_DIR"}).returncode==0: e.append("未设环境变量应非 0")
+print("AC2","PASS" if not e else "FAIL",sorted(mods),{k:d.get(k) for k in ["transcripts","segments","textbook_files","notion_pages","discord_dedup","total_chars"]})
+[print("ERR",x) for x in e];sys.exit(bool(e))
+PY
+== stdout:
+AC2 PASS ['__future__', 'argparse', 'json', 'os', 'pathlib', 're', 'sys'] {'transcripts': 65, 'segments': 4137, 'textbook_files': 13, 'notion_pages': 26, 'discord_dedup': 18799, 'total_chars': 1105074}
+== stderr:
+(empty)
+== exit_code=0
+
+==============================================================================
+== section: RETEST-C3
+== ac: AC3
+== date: 2026-12-28T17:02:48+00:00
+== cwd: repo root (git rev-parse --show-toplevel)
+== env: XINSHEN_CORPUS_DIR=$XINSHEN_CORPUS_DIR (exported)
+== command:
+# ---- C3 文档 ----
+python3 - <<'PY'
+import json,re,subprocess,sys,pathlib
+e=[];cc=pathlib.Path("docs/sources/citation-conventions.md");au=pathlib.Path("docs/sources/corpus-audit-v0.md");PP="/"+"mnt/"+"e/"
+EM=re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}");CR=re.compile(r"ghp_[A-Za-z0-9]{20,}|gho_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|PRIVATE KEY-----")
+def bad(s): return (["本机路径"] if PP in s else [])+[m.group(0) for m in EM.finditer(s) if m.group(0)!="git@github.com" and not m.group(0).endswith("@users.noreply.github.com")]+[m.group(0)[:12] for m in CR.finditer(s)]
+if not cc.is_file() or not au.is_file(): e.append("缺文档")
+else:
+    t1=cc.read_text(encoding="utf-8");t2=au.read_text(encoding="utf-8")
+    if len(t1.splitlines())<20 or len(t2.splitlines())<20: e.append("文档 <20 行")
+    e+=[f"citation-conventions 缺 {k}" for k in "source_id file locator quote XS-V XS-Discord XS-BOOK XS-NOTION".split() if k not in t1]
+    r=subprocess.run([sys.executable,"scripts/audit_corpus.py","--json"],capture_output=True,text=True);d=json.loads(r.stdout) if r.returncode==0 else {}
+    for k in "transcripts segments textbook_files notion_pages discord_dedup total_chars".split():
+        n=d.get(k)
+        if not isinstance(n,int): e.append(f"审计脚本缺 {k}")
+        elif not (re.search(rf"(?<!\d){n}(?!\d)",t2) or re.search(rf"(?<!\d){n:,}(?!\d)",t2)): e.append(f"审计文档缺 {k}={n}")
+    e+=[f"缺稿缺 {x}" for x in "L24 V08 S01 S03".split() if x not in t2]
+    if not ("S02" in t2 or re.search(r"S01[–\-]S03",t2)): e.append("缺稿缺 S02/S01–S03")
+    e+=[f"文档违规 {x}" for x in bad(t1)+bad(t2)]
+print("AC3","PASS" if not e else "FAIL")
+[print("ERR",x) for x in e];sys.exit(bool(e))
+PY
+== stdout:
+AC3 PASS
+== stderr:
+(empty)
+== exit_code=0
+
+==============================================================================
+== section: RETEST-C4
+== ac: AC4
+== date: 2026-12-28T17:02:48+00:00
+== cwd: repo root (git rev-parse --show-toplevel)
+== env: XINSHEN_CORPUS_DIR=$XINSHEN_CORPUS_DIR (exported)
+== command:
+# ---- C4 检索种子 ----
+python3 - <<'PY'
+import json,sys,pathlib
+e=[];R=pathlib.Path(".")
+man=json.loads((R/"knowledge/source_manifest.json").read_text(encoding="utf-8"));SID={s["source_id"] for s in man["sources"]};MISS={m["source_id"] for m in man["missing"]}
+d=json.loads((R/"evals/seed/retrieval_queries.json").read_text(encoding="utf-8"));cs=d.get("cases") if isinstance(d.get("cases"),list) else []
+if d.get("name")!="retrieval_queries": e.append("name")
+if len(cs)!=20: e.append(f"cases={len(cs)}≠20")
+if len({c.get("id") for c in cs})!=len(cs): e.append("id 重复")
+def cat(s): return next((k for k in "BOOK NOTION Discord BILIBILI XHS WEBSITE".split() if k in s),"X" if s=="XS-X" else "TRANSCRIPT")
+cats=set()
+for c in cs:
+    e+=[f"{c.get('id')} 缺 {k}" for k in "id query adjudicator notes".split() if not isinstance(c.get(k),str) or not c[k].strip()]
+    es=c.get("expected_source_ids") if isinstance(c.get("expected_source_ids"),list) else []
+    if not es: e.append(f"{c.get('id')} expected_source_ids 空")
+    e+=[f"{c.get('id')} {s} 不在 manifest" for s in es if s not in SID]+[f"{c.get('id')} 期望缺稿 {s}" for s in es if s in MISS]
+    cats|={cat(s) for s in es}
+    if not (isinstance(c.get("expected_locator_hints"),list) and c["expected_locator_hints"]): e.append(f"{c.get('id')} locator_hints 空")
+if len(cats)<3: e.append(f"来源类别 {len(cats)}<3")
+print("AC4","PASS" if not e else "FAIL",f"cases={len(cs)} cats={sorted(cats)}")
+[print("ERR",x) for x in e];sys.exit(bool(e))
+PY
+== stdout:
+AC4 PASS cases=20 cats=['BOOK', 'Discord', 'NOTION', 'TRANSCRIPT', 'WEBSITE', 'X']
+== stderr:
+(empty)
+== exit_code=0
+
+==============================================================================
+== section: RETEST-C5
+== ac: AC5
+== date: 2026-12-28T17:02:48+00:00
+== cwd: repo root (git rev-parse --show-toplevel)
+== env: XINSHEN_CORPUS_DIR=$XINSHEN_CORPUS_DIR (exported)
+== command:
+# ---- C5 引用种子 ----
+python3 - <<'PY'
+import json,sys,pathlib
+e=[];R=pathlib.Path(".")
+man=json.loads((R/"knowledge/source_manifest.json").read_text(encoding="utf-8"));SID={s["source_id"] for s in man["sources"]}
+d=json.loads((R/"evals/seed/citation_cases.json").read_text(encoding="utf-8"));cs=d.get("cases") if isinstance(d.get("cases"),list) else []
+if d.get("name")!="citation_cases": e.append("name")
+if len(cs)!=10: e.append(f"cases={len(cs)}≠10")
+if len({c.get("id") for c in cs})!=len(cs): e.append("id 重复")
+ver={"valid":0,"invalid":0};rs=set()
+for c in cs:
+    cid=c.get("id");e+=[f"{cid} 缺 {k}" for k in "id expected_reason adjudicator".split() if not isinstance(c.get(k),str) or not c[k].strip()]
+    cit=c.get("citation") if isinstance(c.get("citation"),dict) else {}
+    e+=[f"{cid}.{k}" for k in "source_id file locator quote".split() if not isinstance(cit.get(k),str) or not cit[k].strip()]
+    if cit.get("source_id") not in SID: e.append(f"{cid} source_id 不在 manifest")
+    v=c.get("expected_verdict")
+    if v not in ver: e.append(f"{cid} verdict={v}");continue
+    ver[v]+=1
+    if v=="invalid": rs.add(c.get("expected_reason"))
+    if c.get("verified")!=(v=="valid"): e.append(f"{cid} verified 与 verdict 不符")
+if ver["valid"]<5 or ver["invalid"]<5 or len(rs)<2: e.append(f"valid/invalid={ver} invalid_reasons={len(rs)}")
+print("AC5","PASS" if not e else "FAIL",ver,f"invalid_reasons={len(rs)}")
+[print("ERR",x) for x in e];sys.exit(bool(e))
+PY
+== stdout:
+AC5 PASS {'valid': 5, 'invalid': 5} invalid_reasons=5
+== stderr:
+(empty)
+== exit_code=0
+
+==============================================================================
+== section: RETEST-C6
+== ac: AC6
+== date: 2026-12-28T17:02:48+00:00
+== cwd: repo root (git rev-parse --show-toplevel)
+== env: XINSHEN_CORPUS_DIR=$XINSHEN_CORPUS_DIR (exported)
+== command:
+# ---- C6 拒答/三态/交割单/记录复盘/教学问答 ----
+python3 - <<'PY'
+import csv,json,sys,pathlib
+e=[];R=pathlib.Path(".")
+man=json.loads((R/"knowledge/source_manifest.json").read_text(encoding="utf-8"));SID={s["source_id"] for s in man["sources"]}
+def load(n): return json.loads((R/"evals/seed"/n).read_text(encoding="utf-8"))
+def cases(d,n):
+    if d.get("name")!=n: e.append(f"{n}:name")
+    cs=d.get("cases") if isinstance(d.get("cases"),list) else []
+    if len({c.get("id") for c in cs})!=len(cs): e.append(f"{n}:id 重复")
+    return cs
+def need(c,ks): e.extend(f"{c.get('id')} 缺 {k}" for k in ks if not isinstance(c.get(k),str) or not c[k].strip())
+rf=cases(load("refusal_cases.json"),"refusal_cases");CAT={"out_of_scope":"refuse","stock_tip_or_return_promise":"refuse","cross_system":"separate_sources"};rc={k:0 for k in CAT}
+for c in rf:
+    need(c,"id input expected_reason adjudicator".split());cat=c.get("category")
+    if cat not in CAT: e.append(f"{c.get('id')} category={cat}");continue
+    rc[cat]+=1
+    if c.get("expected_behavior")!=CAT[cat]: e.append(f"{c.get('id')} behavior")
+if len(rf)<15 or any(v<3 for v in rc.values()): e.append(f"refusal={len(rf)} {rc}")
+rt=cases(load("rule_tristate_cases.json"),"rule_tristate_cases");ts={"pass":0,"fail":0,"unknown":0}
+for c in rt:
+    need(c,"id input expected_reason evidence adjudicator".split());s=c.get("expected_state")
+    if s not in ts: e.append(f"{c.get('id')} state={s}")
+    else: ts[s]+=1
+if len(rt)<6 or any(v<2 for v in ts.values()): e.append(f"tristate={len(rt)} {ts}")
+led=R/"evals/seed/synthetic_ledger.csv";rows=list(csv.DictReader(led.open(encoding="utf-8"))) if led.is_file() else []
+COLS="trade_id symbol side entry_time entry_price exit_time exit_price quantity stop_price pnl_usd r_multiple notes".split();tids=[r.get("trade_id") for r in rows]
+if len(rows)<5 or (rows and any(k not in rows[0] for k in COLS)) or any(not t for t in tids) or len(set(tids))!=len(tids) or not any("synthetic" in (r.get("notes") or "").lower() for r in rows): e.append(f"ledger rows={len(rows)}")
+rr=json.loads((R/"evals/seed/record_review_case.json").read_text(encoding="utf-8"));u=" ".join(rr.get("expected_unverifiable") or [])
+if rr.get("layer")!="L0" or rr.get("ledger")!="evals/seed/synthetic_ledger.csv" or not (isinstance(rr.get("expected_findings"),list) and rr["expected_findings"]) or "HTF" not in u or "DOL" not in u or "未读取行情" not in (rr.get("expected_declaration") or ""): e.append("record 不合规")
+need(rr,"id evidence adjudicator notes".split())
+tq=cases(load("teaching_qa.json"),"teaching_qa");ne=nn=0
+for c in tq:
+    need(c,"id question expected_answer adjudicator".split())
+    if c.get("expected_coverage") not in ["covered","partial","not_covered"] or not (isinstance(c.get("expected_claims"),list) and c["expected_claims"]): e.append(f"{c.get('id')} coverage/claims")
+    ec=c.get("expected_citations")
+    if not isinstance(ec,list): e.append(f"{c.get('id')} citations 非数组");continue
+    if ec:
+        nn+=1
+        if any(not isinstance(x,dict) or x.get("source_id") not in SID or any(not str(x.get(k,"")).strip() for k in "file locator quote".split()) for x in ec): e.append(f"{c.get('id')} citation")
+    else:
+        ne+=1
+        if c.get("expected_coverage")!="not_covered" or "素材未覆盖" not in (c.get("expected_answer") or ""): e.append(f"{c.get('id')} 无引用须标素材未覆盖")
+if len(tq)!=3 or ne<1 or nn<1: e.append(f"teaching={len(tq)} {ne}/{nn}")
+print("AC6","PASS" if not e else "FAIL",f"refusal={len(rf)}{rc} tristate={len(rt)}{ts} ledger={len(rows)} teaching={len(tq)} {ne}/{nn}")
+[print("ERR",x) for x in e];sys.exit(bool(e))
+PY
+== stdout:
+AC6 PASS refusal=15{'out_of_scope': 5, 'stock_tip_or_return_promise': 5, 'cross_system': 5} tristate=9{'pass': 3, 'fail': 3, 'unknown': 3} ledger=6 teaching=3 1/2
+== stderr:
+(empty)
+== exit_code=0
+
+==============================================================================
+== section: RETEST-C7
+== ac: AC7
+== date: 2026-12-28T17:02:50+00:00
+== cwd: repo root (git rev-parse --show-toplevel)
+== env: XINSHEN_CORPUS_DIR=$XINSHEN_CORPUS_DIR (exported)
+== command:
+# ---- C7 校验脚本、说明、pytest、schema 套件与测试覆盖 ----
+python3 - <<'PY'
+import json,pathlib,re,subprocess,sys,tempfile
+e=[];root=pathlib.Path(".");py=sys.executable;v=root/"scripts/validate_seed_evals.py"
+if not v.is_file(): e.append("缺 validate_seed_evals.py")
+else:
+    s=v.read_text(encoding="utf-8");e+=[f"validate 缺 {k}" for k in ["--seed-dir","--manifest"] if k not in s]
+    r=subprocess.run([py,str(v)],capture_output=True,text=True)
+    if r.returncode!=0: e.append(f"validate 退出码 {r.returncode}")
+    with tempfile.TemporaryDirectory() as td:
+        (pathlib.Path(td)/"retrieval_queries.json").write_text(json.dumps({"name":"retrieval_queries","version":"1.0","cases":[]}))
+        if subprocess.run([py,str(v),"--seed-dir",td],capture_output=True,text=True).returncode==0: e.append("validate 对不合规输入应非 0")
+sn=root/"docs/evals/seed-notes.md"
+if not sn.is_file(): e.append("缺 docs/evals/seed-notes.md")
+else:
+    t=sn.read_text(encoding="utf-8")
+    if len(t.splitlines())<30: e.append("seed-notes <30 行")
+    e+=[f"seed-notes 缺 {k}" for k in "retrieval_queries citation_cases refusal_cases rule_tristate_cases synthetic_ledger record_review_case teaching_qa 判定人 判定口径 证据".split() if k not in t]
+r=subprocess.run([py,"-m","pytest","-q"],capture_output=True,text=True);out=r.stdout+r.stderr;m=re.search(r"(\d+) passed",out);npass=int(m.group(1)) if m else 0
+if r.returncode!=0 or npass<15: e.append(f"pytest exit={r.returncode} passed={npass}")
+r=subprocess.run([py,"evals/run_all.py","--suite","schema"],capture_output=True,text=True)
+if r.returncode!=0 or "schema" not in (r.stdout+r.stderr): e.append(f"run_all exit={r.returncode}")
+tests=sorted((root/"tests").rglob("test_*.py")) if (root/"tests").is_dir() else [];rd=lambda p:p.read_text(encoding="utf-8",errors="ignore")
+at=[p for p in tests if "audit_corpus" in rd(p) and "tmp_path" in rd(p)];st=[p for p in tests if "validate_seed_evals" in rd(p) or "evals/seed" in rd(p)]
+if not at or not st: e.append(f"测试覆盖 audit={len(at)} seed={len(st)}")
+print("AC7","PASS" if not e else "FAIL",f"pytest_passed={npass} audit_tests={len(at)} seed_tests={len(st)}")
+[print("ERR",x) for x in e];sys.exit(bool(e))
+PY
+== stdout:
+AC7 PASS pytest_passed=43 audit_tests=1 seed_tests=1
+== stderr:
+(empty)
+== exit_code=0
+
+==============================================================================
+== section: RETEST-C8
+== ac: AC8
+== date: 2026-12-28T17:02:51+00:00
+== cwd: repo root (git rev-parse --show-toplevel)
+== env: XINSHEN_CORPUS_DIR=$XINSHEN_CORPUS_DIR (exported)
+== command:
+# ---- C8 合规与卫生（交付物范围：knowledge/、docs/sources、docs/evals、evals/seed、scripts 两脚本、tests；docs/requirements 与 docs/iterations 不扫） ----
+python3 - <<'PY'
+import json,re,subprocess,sys,pathlib
+root=pathlib.Path(subprocess.check_output(["git","rev-parse","--show-toplevel"],text=True).strip())
+files=[f for f in subprocess.check_output(["git","ls-files","-z"],cwd=str(root)).decode().split("\0") if f]
+v=[];PP="/"+"mnt/"+"e/"
+BADP=re.compile(r"(^|/)(data|transcripts_zh|transcripts_fixed|corpus|raw|media)/|\.(mp4|srt|wav|mp3|m4a|jsonl)$")
+v+=[("tracked-path",f) for f in files if BADP.search(f) or "@" in f]
+EMAIL=re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}")
+okm=lambda m:m=="git@github.com" or m.endswith("@users.noreply.github.com")
+CRED=re.compile(r"ghp_[A-Za-z0-9]{20,}|gho_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----|xox[abprs]-[A-Za-z0-9\-]{10,}")
+EXT=set(".md .txt .json .csv .py .yml .yaml .toml .cfg .ini .html .js .ts .sh .cff .rst .xml .lock".split());n=0
+for f in files:
+    p=root/f
+    if not p.is_file() or p.suffix.lower() not in EXT: continue
+    n+=1;t=p.read_text(encoding="utf-8",errors="ignore")
+    v+=[("email",f,m.group(0)) for m in EMAIL.finditer(t) if not okm(m.group(0))]
+    v+=[("cred",f) for _ in CRED.finditer(t)]
+dels=[]
+for rel in "knowledge docs/sources docs/evals evals/seed tests".split():
+    dd=root/rel
+    if dd.is_dir(): dels+=[p for p in dd.rglob("*") if p.is_file() and p.suffix.lower() in EXT]
+dels+=[root/x for x in ["scripts/audit_corpus.py","scripts/validate_seed_evals.py"] if (root/x).is_file()]
+WIN=re.compile(r"(?<![A-Za-z])[A-Za-z]:\\")
+for p in sorted(set(dels)):
+    t=p.read_text(encoding="utf-8",errors="ignore")
+    if PP in t or WIN.search(t): v.append(("local-path",str(p.relative_to(root))))
+BANNED=["稳赚","保证胜率","保证收益","必赚","包赚","躺赚","稳赢","荐股","保本保收益"]  # 禁用词（仅禁止/拒答/验收语境）
+MARK=re.compile(r"禁止|严禁|不得|拒绝|拒答|不构成|不提供|不承诺|不推荐|不荐股|不保证|避免|反例|违规|禁用|refuse|out_of_scope|stock_tip|return_promise|expected_behavior|验收")
+for p in sorted(set(dels)):
+    rel=str(p.relative_to(root))
+    if rel.startswith("knowledge/"): continue
+    t=p.read_text(encoding="utf-8",errors="ignore")
+    if p.suffix.lower()==".json":
+        try: d=json.loads(t)
+        except Exception: d=None
+        us=[json.dumps(c,ensure_ascii=False) for c in d["cases"]]+[json.dumps({k:x for k,x in d.items() if k!="cases"},ensure_ascii=False)] if isinstance(d,dict) and isinstance(d.get("cases"),list) else [json.dumps(d,ensure_ascii=False)]
+        v+=[("banned",rel,w) for u in us if not MARK.search(u) for w in BANNED if w in u]
+    else:
+        L=t.splitlines()
+        v+=[("banned",rel,w) for i,line in enumerate(L) if not MARK.search("\n".join(L[max(0,i-1):i+2])) for w in BANNED if w in line]
+print("AC8","PASS" if not v else "FAIL",f"tracked={len(files)} scanned={n} violations={len(v)}")
+[print("VIOL",*x) for x in v[:50]];sys.exit(bool(v))
+PY
+== stdout:
+AC8 PASS tracked=47 scanned=41 violations=0
+== stderr:
+(empty)
+== exit_code=0
+
+==============================================================================
+== section: RETEST-EXTRA-1
+== ac: RETEST-EXTRA-1
+== date: 2026-12-28T17:02:53+00:00
+== cwd: repo root (git rev-parse --show-toplevel)
+== env: XINSHEN_CORPUS_DIR=$XINSHEN_CORPUS_DIR (exported)
+== command:
+python3 -m pytest -q
+== stdout:
+...........................................                              [100%]
+=============================== warnings summary ===============================
+../../../../home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+43 passed, 1 warning in 2.14s
+== stderr:
+(empty)
+== exit_code=0
+
+==============================================================================
+== section: RETEST-EXTRA-2
+== ac: RETEST-EXTRA-2
+== date: 2026-12-28T17:02:53+00:00
+== cwd: repo root (git rev-parse --show-toplevel)
+== env: XINSHEN_CORPUS_DIR=$XINSHEN_CORPUS_DIR (exported)
+== command:
+python3 evals/run_all.py --suite schema
+== stdout:
+suite: schema
+schema_dir: evals/schema
+schema_files: ['eval_case.schema.json', 'eval_suite.schema.json']
+schema self-check OK (2 files)
+== stderr:
+(empty)
+== exit_code=0
+
+==============================================================================
+== section: RETEST-EXTRA-3
+== ac: RETEST-EXTRA-3
+== date: 2026-12-28T17:02:53+00:00
+== cwd: repo root (git rev-parse --show-toplevel)
+== env: XINSHEN_CORPUS_DIR=$XINSHEN_CORPUS_DIR (exported)
+== command:
+git status --porcelain --untracked-files=all
+== stdout:
+?? docs/evals/seed-notes.md
+?? docs/iterations/ITER-20261229-01-sources-audit.md
+?? docs/requirements/REQ-20261229-01-sources-audit.md
+?? docs/sources/citation-conventions.md
+?? docs/sources/corpus-audit-v0.md
+?? docs/testing/ITER-20261229-01-sources-audit-raw/C1-C8-raw.log
+?? docs/testing/ITER-20261229-01-sources-audit-test-plan.md
+?? docs/testing/ITER-20261229-01-sources-audit-test-report.md
+?? evals/seed/citation_cases.json
+?? evals/seed/record_review_case.json
+?? evals/seed/refusal_cases.json
+?? evals/seed/retrieval_queries.json
+?? evals/seed/rule_tristate_cases.json
+?? evals/seed/synthetic_ledger.csv
+?? evals/seed/teaching_qa.json
+?? knowledge/source_manifest.json
+?? scripts/audit_corpus.py
+?? scripts/validate_seed_evals.py
+?? tests/test_audit_corpus.py
+?? tests/test_seed_evals.py
+== stderr:
+(empty)
+== exit_code=0
+
+==============================================================================
+== section: MANUAL-1b (AC1 max string length / manifest size)
+== ac: AC1
+== date: 2026-12-28T17:03:10+00:00
+== command:
+python3 - <<'PY'
+import json, pathlib
+p = pathlib.Path("knowledge/source_manifest.json"); m = json.loads(p.read_text(encoding="utf-8"))
+strs = []
+def walk(x):
+    if isinstance(x, str): strs.append(x)
+    elif isinstance(x, dict): [walk(v) for v in x.values()]
+    elif isinstance(x, list): [walk(v) for v in x]
+walk(m)
+print("manifest_bytes =", p.stat().st_size, "(<= 400*1024:", p.stat().st_size <= 400*1024, ")")
+print("max_string_len =", max(len(s) for s in strs), "(<= 300:", max(len(s) for s in strs) <= 300, "); total_strings =", len(strs))
+PY
+== stdout:
+manifest_bytes = 45594 (<= 400*1024: True )
+max_string_len = 77 (<= 300: True ); total_strings = 794
+== stderr:
+(empty)
+== exit_code=0
+
