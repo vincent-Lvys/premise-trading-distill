@@ -129,4 +129,8 @@
 
 ## 交付后复核（2026-12-29，Leader 提交后）
 
-- 待提交后回填。
+- 提交 `8928234`（`feat(skill): add premise-trading skill packaging and demo [ITER-20261229-08-skill-demo]`，33 文件 / +7,581 行；作者 `vincent-Lvys <42958499+vincent-Lvys@users.noreply.github.com>`）。
+- 提交后在已提交工作区复跑 REQ §5.1：`EXIT=0`，`ALL CHECKS PASS (AC1-AC9)`，AC1–AC9 全 PASS（`AC1 PASS 交付物 21 件齐备；skill 目录精确 7 文件；AST 仅标准库+premise_distill；6 个 CLI --help 正常；依赖未改；待提交集合 0 违规`；`AC2 PASS SKILL.md frontmatter/9 H2/67 关键词/矩阵 6 行/相对引用 6/6；references 3/3；validate_skill PASS checks=11`；`AC3 PASS 3 场景转发与直接 CLI 逐字节一致；S3/R1/R2/R3 路由 4/4；错误转发 2/2；repo_root 降级 3/3`；`AC4 PASS 安装/幂等/冲突/force/dry-run/json/越界/符号链接/home 展示 全部命中；仓库 0 改动`；`AC5 PASS Makefile 4 目标；demo 无原始语料产出 5 文件且与入库逐字节一致；两跑一致；3 报告引用 + 拒答/分列示例齐备；0 repo 写入`；`AC6 PASS 合成 5 行 schema/缺止损/期间过滤；entry 38 findings 引用 100% 属于 rubric；history 引用 100% 属于 rubric；TQ-02 partial+素材未覆盖；无运行时时间戳/路径`；`AC7 PASS 全量 ≥539；原有 16 文件 ≥489；packaging ≥30；demo ≥20；hostile ≥50；0 skipped；关键字覆盖`；`AC8 PASS skill/demo 文档达标；公开合规扫描 116 文件 0 违规；体系隔离 0 违规；21 新交付物禁用词字面量 0`；`AC9 PASS QA 计划/报告/raw 齐备；领域与合规审校最终结论 通过/驳回：0；证据与 21 交付物均在待提交集合`）。
+- 无环境变量 `env -u XINSHEN_CORPUS_DIR PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=src python3 -m pytest -q -p no:cacheprovider`：`586 passed`（0 skipped）。
+- CI 同口径 `git ls-files` 卫生/隐私扫描：`TRACKED 253 SCANNED 252 PROBLEMS 0`，exit 0。
+- 结论：AC1–AC9 9/9 通过，可合并入 main。
