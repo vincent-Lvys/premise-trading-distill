@@ -1,0 +1,32 @@
+# ITER-20261229-06-history-review QA first run (C1-C9 full block)
+# date: 2026-12-29 05:13:50 CST
+# branch: iter/ITER-20261229-06-history-review  HEAD: 90a8ce413da13105e9b500f10e3ffb377aaa4aac
+# script: /tmp/iter6_req_qa.sh lines=1512 sha256=691eb68c0c68f4119420edb86375902dbfa51495b0d21d5019429f1b9b681e3a
+# env: XINSHEN_CORPUS_DIR=<read-only corpus root>; PYTHONPATH=src; cwd=repo root
+# command: bash /tmp/iter6_req_qa.sh
+----- BEGIN OUTPUT -----
+== Iteration 6 历史复盘 v0（ITER-20261229-06-history-review）检查 ==
+AC1 PASS 交付物 6 件齐备；导入与 CLI 正常；依赖未变；待提交集合 0 违规
+AC2 PASS 顶层 20 键/L0 声明/summary/时间线/规则对照/做对·做错·待确认/期间过滤/三输入/错误码/CLI 全部通过
+C3 corpus=set 报告引用 29 条回源通过；rubric 引用 148/148 回源通过
+AC3 PASS Q1–Q8 覆盖 §10.1/§10.2；source_rule_ids REVIEW-2/REVIEW-4；引用四字段为 rubric 既有引用子集
+AC4 PASS rule_comparison 全 unknown；盈亏翻转三类集合一致；禁用行情方向词 0 命中
+AC5 PASS l2_not_supported/bad_context 正确；ohlcv_interface v0.2；visible_bars 未来 bar 0 泄漏；OHLCVAdapter 协议与 stub 断言通过
+AC6 PASS 17 占位符；9+3 标题；首屏 5 关键词；样例逐字节一致；null 渲染 —；确定性两跑一致
+C7 全量: passed=332 skipped=0 failed=0
+C7 原有 14 文件: passed=282 skipped=0 failed=0
+C7 新测试: passed=50 skipped=0 failed=0
+C7 hostile env: passed=50 skipped=0 failed=0
+AC7 PASS 全量 ≥297；原有 ≥282；新测试 ≥15 且 hostile env 通过；0 skipped；关键字覆盖
+AC8 PASS usage/样例 达标；公开合规扫描 83 文件 0 违规；体系隔离 0 违规
+AC9 FAIL QA 与审校证据
+ERR AC9: 缺 QA 测试报告 docs/testing/ITER-20261229-06-history-review-test-report.md
+ERR AC9: 缺审校报告 docs/reviews/ITER-20261229-06-history-review-domain-review.md
+ERR AC9: 缺审校报告 docs/reviews/ITER-20261229-06-history-review-compliance-review.md
+ERR AC9: 不在待提交文件集合: docs/testing/ITER-20261229-06-history-review-test-report.md
+ERR AC9: 不在待提交文件集合: docs/reviews/ITER-20261229-06-history-review-domain-review.md
+ERR AC9: 不在待提交文件集合: docs/reviews/ITER-20261229-06-history-review-compliance-review.md
+== 汇总 ==
+SOME CHECKS FAILED (RC=1)
+----- END OUTPUT -----
+# exit_code=1

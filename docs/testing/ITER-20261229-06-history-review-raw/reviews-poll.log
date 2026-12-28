@@ -1,0 +1,8 @@
+[2026-12-29 05:17:13 CST] poll start (max 560s): waiting for domain & compliance review reports
+[2026-12-29 05:17:13 CST] domain: MISSING
+[2026-12-29 05:17:13 CST] compliance: MISSING
+[2026-12-29 05:18:52 CST] domain: lines=110 bytes=29184 mtime=05:18:47 sha256=236c6dea04dd c9_ok=True errs=[] final_line='- 最终结论：通过（2026-12-29，`domain-review-iter6`，领域审校范围）。'
+[2026-12-29 05:18:52 CST] compliance: MISSING
+[2026-12-29 05:20:13 CST] domain: lines=110 bytes=29184 mtime=05:18:47 sha256=236c6dea04dd c9_ok=True errs=[] final_line='- 最终结论：通过（2026-12-29，`domain-review-iter6`，领域审校范围）。'
+[2026-12-29 05:20:13 CST] compliance: lines=144 bytes=22381 mtime=05:19:55 sha256=bff0f8d25bc0 c9_ok=True errs=[] final_line='- **最终结论：通过**'
+[2026-12-29 05:20:13 CST] BOTH REVIEWS PRESENT AND SATISFY C9 CRITERIA
