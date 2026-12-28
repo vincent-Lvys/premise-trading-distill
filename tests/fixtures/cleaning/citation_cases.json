@@ -1,0 +1,67 @@
+{
+  "name": "cleaning-fixture-citation-cases",
+  "version": "fixture-v1",
+  "description": "合成 fixture 引文样例：5 条 valid 必须在对应 segment 的 canonical text_raw 中匹配；1 条 invalid 用于反向检查。",
+  "cases": [
+    {
+      "id": "FX-01",
+      "citation": {
+        "source_id": "FIX-BOOK-1",
+        "file": "book.md",
+        "locator": "book.md §合成书稿 甲部 > 1.1 合成小节甲 L5-L7",
+        "quote": "合成引用甲：这一段是原创虚构条款，用来检验引文匹配与行号回查。"
+      },
+      "expected_verdict": "valid"
+    },
+    {
+      "id": "FX-02",
+      "citation": {
+        "source_id": "FIX-BOOK-1",
+        "file": "book.md",
+        "locator": "book.md §合成书稿 甲部 > 1.2 合成小节乙 L13-L15",
+        "quote": "合成引用乙：本段同样为自造句子，用作第二条有效引文的占位内容。"
+      },
+      "expected_verdict": "valid"
+    },
+    {
+      "id": "FX-03",
+      "citation": {
+        "source_id": "FIX-T01",
+        "file": "T01.md",
+        "locator": "T01.md [00:00:20–00:00:20] @char:0-45",
+        "quote": "回踩合成位置之后 这里是我们要等的占位点"
+      },
+      "expected_verdict": "valid"
+    },
+    {
+      "id": "FX-04",
+      "citation": {
+        "source_id": "FIX-NOTION-1",
+        "file": "notion.md",
+        "locator": "notion.md §第一节 合成小节 L9-L15",
+        "quote": "合成正文甲：这是一句完全自造的测试句子，用来核对正文是否保留。"
+      },
+      "expected_verdict": "valid"
+    },
+    {
+      "id": "FX-05",
+      "citation": {
+        "source_id": "FIX-DISCORD",
+        "file": "discord.jsonl",
+        "locator": "@100000000000000001",
+        "quote": "合成引用丙：这一句是虚构的社区发言文本，仅用于引文匹配测试。"
+      },
+      "expected_verdict": "valid"
+    },
+    {
+      "id": "FX-06",
+      "citation": {
+        "source_id": "FIX-X",
+        "file": "x.jsonl",
+        "locator": "@200000000000000001",
+        "quote": "这句虚构引文并不存在于任何推文里"
+      },
+      "expected_verdict": "invalid"
+    }
+  ]
+}

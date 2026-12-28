@@ -1,0 +1,133 @@
+# 清洗管线 v0 配置（Iteration 2 / S1 语料清洗）
+# 只含确定性阈值与规则；不含时间戳、随机种子、本机路径或任何语料原文。
+# 字段说明见 docs/sources/cleaning-spec-v0.md。
+
+# 归一化后字符数下限：短于此值的单元不入索引（excluded，reason=too_short）
+min_chars: 5
+
+# 合并规则：仅相邻文字稿片段可合并，且每 chunk 最多 3 个单元
+max_segments_per_chunk: 3
+
+# 单 chunk 的 text_index 正文字符预算上限（不含 context_header）
+max_chunk_chars: 1200
+
+# 相邻文字稿片段的时间码间隔上限（秒）；超过则不合并
+max_time_gap_seconds: 120
+
+# 文字稿里的直播闲聊 / 设备测试片段：text_raw 命中任一子串即 excluded（reason=chitchat）
+chitchat_patterns:
+  - 抽奖
+  - 弹幕
+  - 试音
+  - 能听到
+  - 喂喂
+
+# 低信息量文本（纯符号 / 纯链接）：text_raw 全串匹配即 excluded
+low_info:
+  pure_symbols: '^[\W_]+$'
+  pure_url: '^(?:https?://|www\.)\S+$'
+
+# 页眉 / 模板 / 元数据（仅从 text_index 剔除；text_raw 永远保留原样）
+boilerplate:
+  # 文字稿 md 的固定页眉标记（出现在文件头前 3 行；解析时整行跳过，不产生片段）
+  transcript_header_markers:
+    - 本地 Whisper
+    - 原始音频见
+    - 术语修复版
+  # Notion 页面顶部的元数据行前缀（解析时跳过，不产生单元）
+  notion_header_prefixes:
+    - '- Notion page id:'
+    - '- 链接:'
+    - '- app 链接:'
+  # Notion 页面内的模板行正则（命中行从 text_index 中剔除）
+  notion_line_patterns:
+    - '^!\[.*\]\(.*\)$'
+    - '^\*\*加入「小新神'
+    - '^这里不卖圣杯'
+    - '^💬 Discord 社区'
+    - '^▶️ YouTube 直播'
+    - '^我会在 Discord 和 YouTube 不定期直播'
+    - '^\*本页内容为小新神本人原创'
+    - '^\*学习与案例展示'
+    - '^\*由 @ICT小新神整理'
+    - '^学习与案例展示不保证收益'
+    - '^小新神 · Premise Trading$'
+    - '^> 📄 子页面'
+    - '^> \[数据库视图'
+    - '^\[▶ '
+
+# 检索查询扩展别名表（retrieval_smoke.expand_query 双向展开；键与值扁平化为同组）
+# 口语/书面、英文/中文、缩写/全称互为别名；小新神口语 Micro 与书面 Macro Time 同义。
+term_aliases:
+  NQ:
+    - NQ
+    - 纳指
+    - 纳斯达克100
+    - Nasdaq
+  ES:
+    - ES
+    - 标普
+    - 标普500
+    - 'S&P'
+  OB:
+    - OB
+    - Order Block
+    - 订单块
+  Micro:
+    - Macro Time
+    - 宏观时间
+  'Macro Time':
+    - Micro
+    - 宏观时间
+  SSMT:
+    - SMT
+    - 背离
+  SMT:
+    - SSMT
+    - 背离
+  'Kill Zone':
+    - Killzone
+    - KZ
+    - 关键时段
+  DOL:
+    - Draw on Liquidity
+    - 流动性目标
+  PDA:
+    - PD Array
+    - PD array
+  FVG:
+    - Fair Value Gap
+    - 公允价值缺口
+  IFVG:
+    - Inverse FVG
+    - 反向 FVG
+  CISD:
+    - Change in State of Delivery
+    - 交付状态改变
+  MSS:
+    - Market Structure Shift
+    - 市场结构转变
+  HTF:
+    - Higher Timeframe
+    - 高时间框架
+    - 大周期
+  LTF:
+    - Lower Timeframe
+    - 低时间框架
+    - 小周期
+  BOS:
+    - Break of Structure
+    - 结构突破
+  ERL:
+    - 外部区间流动性
+  IRL:
+    - 内部区间流动性
+  IDM:
+    - Inducement
+    - 诱导
+  PO3:
+    - Power of Three
+    - AMD
+  AMD:
+    - Accumulation Manipulation Distribution
+    - PO3

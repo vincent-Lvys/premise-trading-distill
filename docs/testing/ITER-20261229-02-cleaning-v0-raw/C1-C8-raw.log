@@ -1,0 +1,481 @@
+==============================================================
+== date: 2026-12-29T01:43:35+08:00
+== role: qa-iter2 (independent)
+== section: CLEAN (step 2: 清洗入口，生成 data/cleaned/)
+== cwd: repo root (git rev-parse --show-toplevel)
+== command: XINSHEN_CORPUS_DIR=$XINSHEN_CORPUS_DIR python3 scripts/clean_corpus.py --corpus "$XINSHEN_CORPUS_DIR" --out data/cleaned --config config/cleaning.yaml
+== start: 2026-12-29T01:43:35+08:00
+cleaned: input_units=23530 indexed=17115 excluded=2570 duplicate=204 merged=3641 chunks=18364 out=data/cleaned
+== end: 2026-12-29T01:43:37+08:00
+exit_code=0
+
+==============================================================
+== date: 2026-12-29T01:43:39+08:00
+== role: qa-iter2 (independent)
+== section: FULL-BLOCK (REQ §5.1 bash 代码块原样提取，/tmp/iter2_qa_req.sh；sha256=c2ddc53bbffb6c7c1685f630e59a9c02826b2647c3f2979d48fc423ddcb10951，381 行)
+== command: bash /tmp/iter2_qa_req.sh (cwd=$(git rev-parse --show-toplevel))
+== start: 2026-12-29T01:43:39+08:00
+cleaned: input_units=23530 indexed=17115 excluded=2570 duplicate=204 merged=3641 chunks=18364 out=data/cleaned
+AC1 PASS tree_sha256=61f3d76b0e8a7428d6a19a9626b046ad2085d82860e9aa5a2570cf16d2f4cec2 files=4
+AC2 PASS segments=23530 chunks=18364 valid_quotes=5/5
+AC3 PASS {'excluded': 2570, 'merged': 3641, 'indexed': 17115, 'duplicate': 204} chunks=18364 excluded_rows=2570
+AC4 PASS scanned=48 violations=0
+AC5 PASS raw_hits=19/20 cleaned_hits=20/20
+AC6 PASS tokenizer_passed=5
+AC7 PASS
+AC8 PASS pytest_passed=85 orig_passed=43 cleaning_test_files=2 scanned=48 violations=0
+== end: 2026-12-29T01:44:18+08:00
+exit_code=0
+
+==============================================================
+== date: 2026-12-29T01:44:24+08:00
+== role: qa-iter2 (independent)
+== section: C1 (REQ §5.1 逐段执行；/tmp/iter2_c1.sh = 前置 guard+cd + REQ C1 段原文)
+== command: bash /tmp/iter2_c1.sh (cwd=$(git rev-parse --show-toplevel))
+== start: 2026-12-29T01:44:24+08:00
+AC1 PASS tree_sha256=61f3d76b0e8a7428d6a19a9626b046ad2085d82860e9aa5a2570cf16d2f4cec2 files=4
+== end: 2026-12-29T01:44:33+08:00
+exit_code=0
+
+==============================================================
+== date: 2026-12-29T01:44:33+08:00
+== role: qa-iter2 (independent)
+== section: C2 (REQ §5.1 逐段执行；/tmp/iter2_c2.sh = 前置 guard+cd + REQ C2 段原文)
+== command: bash /tmp/iter2_c2.sh (cwd=$(git rev-parse --show-toplevel))
+== start: 2026-12-29T01:44:33+08:00
+AC2 PASS segments=23530 chunks=18364 valid_quotes=5/5
+== end: 2026-12-29T01:44:35+08:00
+exit_code=0
+
+==============================================================
+== date: 2026-12-29T01:44:35+08:00
+== role: qa-iter2 (independent)
+== section: C3 (REQ §5.1 逐段执行；/tmp/iter2_c3.sh = 前置 guard+cd + REQ C3 段原文)
+== command: bash /tmp/iter2_c3.sh (cwd=$(git rev-parse --show-toplevel))
+== start: 2026-12-29T01:44:35+08:00
+AC3 PASS {'excluded': 2570, 'merged': 3641, 'indexed': 17115, 'duplicate': 204} chunks=18364 excluded_rows=2570
+== end: 2026-12-29T01:44:36+08:00
+exit_code=0
+
+==============================================================
+== date: 2026-12-29T01:44:36+08:00
+== role: qa-iter2 (independent)
+== section: C4 (REQ §5.1 逐段执行；/tmp/iter2_c4.sh = 前置 guard+cd + REQ C4 段原文)
+== command: bash /tmp/iter2_c4.sh (cwd=$(git rev-parse --show-toplevel))
+== start: 2026-12-29T01:44:36+08:00
+AC4 PASS scanned=48 violations=0
+== end: 2026-12-29T01:44:37+08:00
+exit_code=0
+
+==============================================================
+== date: 2026-12-29T01:44:37+08:00
+== role: qa-iter2 (independent)
+== section: C5 (REQ §5.1 逐段执行；/tmp/iter2_c5.sh = 前置 guard+cd + REQ C5 段原文)
+== command: bash /tmp/iter2_c5.sh (cwd=$(git rev-parse --show-toplevel))
+== start: 2026-12-29T01:44:37+08:00
+AC5 PASS raw_hits=19/20 cleaned_hits=20/20
+== end: 2026-12-29T01:44:41+08:00
+exit_code=0
+
+==============================================================
+== date: 2026-12-29T01:44:41+08:00
+== role: qa-iter2 (independent)
+== section: C6 (REQ §5.1 逐段执行；/tmp/iter2_c6.sh = 前置 guard+cd + REQ C6 段原文)
+== command: bash /tmp/iter2_c6.sh (cwd=$(git rev-parse --show-toplevel))
+== start: 2026-12-29T01:44:41+08:00
+AC6 PASS tokenizer_passed=5
+== end: 2026-12-29T01:44:41+08:00
+exit_code=0
+
+==============================================================
+== date: 2026-12-29T01:44:41+08:00
+== role: qa-iter2 (independent)
+== section: C7 (REQ §5.1 逐段执行；/tmp/iter2_c7.sh = 前置 guard+cd + REQ C7 段原文)
+== command: bash /tmp/iter2_c7.sh (cwd=$(git rev-parse --show-toplevel))
+== start: 2026-12-29T01:44:41+08:00
+AC7 PASS
+== end: 2026-12-29T01:44:41+08:00
+exit_code=0
+
+==============================================================
+== date: 2026-12-29T01:44:41+08:00
+== role: qa-iter2 (independent)
+== section: C8 (REQ §5.1 逐段执行；/tmp/iter2_c8.sh = 前置 guard+cd + REQ C8 段原文)
+== command: bash /tmp/iter2_c8.sh (cwd=$(git rev-parse --show-toplevel))
+== start: 2026-12-29T01:44:41+08:00
+AC8 PASS pytest_passed=85 orig_passed=43 cleaning_test_files=2 scanned=48 violations=0
+== end: 2026-12-29T01:45:05+08:00
+exit_code=0
+
+==============================================================
+== date: 2026-12-29T01:45:07+08:00
+== role: qa-iter2 (independent)
+== section: EXTRA-pytest-q
+== command: python3 -m pytest -q
+== start: 2026-12-29T01:45:07+08:00
+........................................................................ [ 84%]
+.............                                                            [100%]
+=============================== warnings summary ===============================
+../../../../home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+85 passed, 1 warning in 4.29s
+== end: 2026-12-29T01:45:12+08:00
+exit_code=0
+
+==============================================================
+== date: 2026-12-29T01:45:12+08:00
+== role: qa-iter2 (independent)
+== section: EXTRA-pytest-tokenizer
+== command: python3 -m pytest tests/test_cleaning.py -k tokenizer -q
+== start: 2026-12-29T01:45:12+08:00
+.....                                                                    [100%]
+=============================== warnings summary ===============================
+../../../../home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+5 passed, 24 deselected, 1 warning in 0.18s
+== end: 2026-12-29T01:45:12+08:00
+exit_code=0
+
+==============================================================
+== date: 2026-12-29T01:45:12+08:00
+== role: qa-iter2 (independent)
+== section: EXTRA-pytest-deterministic
+== command: python3 -m pytest tests/test_cleaning.py -k deterministic -q
+== start: 2026-12-29T01:45:12+08:00
+.....                                                                    [100%]
+=============================== warnings summary ===============================
+../../../../home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+5 passed, 24 deselected, 1 warning in 0.44s
+== end: 2026-12-29T01:45:13+08:00
+exit_code=0
+
+==============================================================
+== date: 2026-12-29T01:45:13+08:00
+== role: qa-iter2 (independent)
+== section: EXTRA-verify-all
+== command: python3 scripts/verify_cleaning.py --all
+== start: 2026-12-29T01:45:13+08:00
+verify determinism: PASS (files=4 tree_sha256=61f3d76b0e8a7428d6a19a9626b046ad2085d82860e9aa5a2570cf16d2f4cec2 corpus_diff=0)
+verify provenance: PASS (segments=23530 chunks=18364 valid_quotes=5/5)
+verify accounting: PASS (input_units=23530 indexed=17115 excluded=2570 duplicate=204 merged=3641 chunks=18364 excluded_rows=2570)
+verify hygiene: PASS (chunks=18364 marker_hits=0 pii_hits=0 corpus_markers_ok=True compliance_scanned=48 fixture_files=13)
+verify gaps: PASS (gaps_len=884)
+== end: 2026-12-29T01:45:18+08:00
+exit_code=0
+
+==============================================================
+== date: 2026-12-29T01:45:18+08:00
+== role: qa-iter2 (independent)
+== section: EXTRA-verify-check-all
+== command: python3 scripts/verify_cleaning.py --check all
+== start: 2026-12-29T01:45:18+08:00
+verify determinism: PASS (files=4 tree_sha256=61f3d76b0e8a7428d6a19a9626b046ad2085d82860e9aa5a2570cf16d2f4cec2 corpus_diff=0)
+verify provenance: PASS (segments=23530 chunks=18364 valid_quotes=5/5)
+verify accounting: PASS (input_units=23530 indexed=17115 excluded=2570 duplicate=204 merged=3641 chunks=18364 excluded_rows=2570)
+verify hygiene: PASS (chunks=18364 marker_hits=0 pii_hits=0 corpus_markers_ok=True compliance_scanned=48 fixture_files=13)
+verify gaps: PASS (gaps_len=884)
+== end: 2026-12-29T01:45:23+08:00
+exit_code=0
+
+==============================================================
+== date: 2026-12-29T01:46:03+08:00
+== role: qa-iter2 (independent)
+== section: EXTRA-pytest-cleaning
+== command: python3 -m pytest -q tests/test_cleaning.py tests/test_cleaning_ablation.py
+== start: 2026-12-29T01:46:03+08:00
+..........................................                               [100%]
+=============================== warnings summary ===============================
+../../../../home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+42 passed, 1 warning in 2.05s
+exit_code=0
+== end: 2026-12-29T01:46:05+08:00
+
+== date: 2026-12-29T01:46:05+08:00
+== role: qa-iter2 (independent)
+== section: MANUAL-crosscheck (AC2/AC3/AC5/AC7 report vs data vs results 数字一致性；不含原文)
+manifest: {'input_units': 23530, 'indexed': 17115, 'excluded': 2570, 'duplicate': 204, 'merged': 3641, 'chunks': 18364}
+manifest values present in report: True
+results queries: 20 raw: 0.95 cleaned: 1.0
+report has 0.95/1.00: True True
+chunk text_index marker hits: {'本地 Whisper': 0, '原始音频见': 0, '术语修复版': 0, 'Notion page id:': 0, 'app 链接:': 0}
+segment source types: {'XS': 23530}
+chunk unit_ids length counts: {3: 1143, 2: 106, 1: 17115}
+flags counts (top): [('doc_origin:author_discord', 18813), ('doc_origin:transcript_fixed_v6', 4137), ('no_punct', 3900), ('filler_heavy', 2433), ('excluded:too_short', 2317), ('asr_risk', 1630), ('doc_origin:textbook_synthesis', 264), ('doc_origin:author_notion', 210), ('duplicate_cut', 204), ('boilerplate_removed', 96), ('excluded:chitchat', 94), ('duplicate_of:L03', 91)]
+segments.jsonl 13241921 fb4a04044741f143
+chunks.jsonl 13056379 aec011074e533b9b
+excluded.jsonl 302997 d2932f461f57c8b7
+manifest.json 124 efbaafecd127000c
+exit_code=0
+== end: 2026-12-29T01:46:06+08:00
+
+==============================================================
+== date: 2026-12-29T01:46:39+08:00
+== role: qa-iter2 (independent)
+== section: MANUAL-2 (报告 accounting/hygiene 数字与 data/语料复核；不含原文)
+excluded reasons: {'chitchat': 94, 'too_short': 2317, 'low_info_url': 54, 'low_info_symbols': 69, 'metadata_only_no_text': 12, 'metadata_only_link_only': 24} sum= 2570
+type bilibili_dynamics {'excluded': 12} total= 12
+type discord_dedup {'indexed': 16380, 'excluded': 2433} total= 18813
+type notion_page {'indexed': 269, 'excluded': 2} total= 271
+type official_website {'indexed': 1} total= 1
+type textbook {'indexed': 262, 'excluded': 2} total= 264
+type video_transcript {'excluded': 97, 'merged': 3641, 'indexed': 195, 'duplicate': 204} total= 4137
+type x_tweets {'indexed': 8} total= 8
+type xiaohongshu_notes {'excluded': 24} total= 24
+chunk unit length counts: {3: 1143, 2: 106, 1: 17115}
+transcripts with marker: 65 / 65 | notion with marker: 26 / 26
+exit_code=0
+== end: 2026-12-29T01:46:40+08:00
+
+==============================================================
+== date: 2026-12-29T01:47:30+08:00
+== role: qa-iter2 (independent)
+== section: RETEST-FULL-BLOCK (写入测试计划/报告/日志后，REQ §5.1 代码块原样复跑)
+== command: bash /tmp/iter2_qa_req.sh
+== start: 2026-12-29T01:47:30+08:00
+cleaned: input_units=23530 indexed=17115 excluded=2570 duplicate=204 merged=3641 chunks=18364 out=data/cleaned
+AC1 PASS tree_sha256=61f3d76b0e8a7428d6a19a9626b046ad2085d82860e9aa5a2570cf16d2f4cec2 files=4
+AC2 PASS segments=23530 chunks=18364 valid_quotes=5/5
+AC3 PASS {'excluded': 2570, 'merged': 3641, 'indexed': 17115, 'duplicate': 204} chunks=18364 excluded_rows=2570
+AC4 PASS scanned=48 violations=0
+AC5 PASS raw_hits=19/20 cleaned_hits=20/20
+AC6 PASS tokenizer_passed=5
+AC7 PASS
+AC8 PASS pytest_passed=85 orig_passed=43 cleaning_test_files=2 scanned=48 violations=0
+== end: 2026-12-29T01:48:08+08:00
+exit_code=0
+
+==============================================================
+== date: 2026-12-29T01:48:08+08:00
+== role: qa-iter2 (independent)
+== section: RETEST-C1 (写完 QA 产物后逐段复跑)
+== command: bash /tmp/iter2_c1.sh
+== start: 2026-12-29T01:48:08+08:00
+AC1 PASS tree_sha256=61f3d76b0e8a7428d6a19a9626b046ad2085d82860e9aa5a2570cf16d2f4cec2 files=4
+== end: 2026-12-29T01:48:15+08:00
+exit_code=0
+
+==============================================================
+== date: 2026-12-29T01:48:15+08:00
+== role: qa-iter2 (independent)
+== section: RETEST-C2 (写完 QA 产物后逐段复跑)
+== command: bash /tmp/iter2_c2.sh
+== start: 2026-12-29T01:48:15+08:00
+AC2 PASS segments=23530 chunks=18364 valid_quotes=5/5
+== end: 2026-12-29T01:48:16+08:00
+exit_code=0
+
+==============================================================
+== date: 2026-12-29T01:48:16+08:00
+== role: qa-iter2 (independent)
+== section: RETEST-C3 (写完 QA 产物后逐段复跑)
+== command: bash /tmp/iter2_c3.sh
+== start: 2026-12-29T01:48:16+08:00
+AC3 PASS {'excluded': 2570, 'merged': 3641, 'indexed': 17115, 'duplicate': 204} chunks=18364 excluded_rows=2570
+== end: 2026-12-29T01:48:17+08:00
+exit_code=0
+
+==============================================================
+== date: 2026-12-29T01:48:17+08:00
+== role: qa-iter2 (independent)
+== section: RETEST-C4 (写完 QA 产物后逐段复跑)
+== command: bash /tmp/iter2_c4.sh
+== start: 2026-12-29T01:48:17+08:00
+AC4 PASS scanned=48 violations=0
+== end: 2026-12-29T01:48:19+08:00
+exit_code=0
+
+==============================================================
+== date: 2026-12-29T01:48:19+08:00
+== role: qa-iter2 (independent)
+== section: RETEST-C5 (写完 QA 产物后逐段复跑)
+== command: bash /tmp/iter2_c5.sh
+== start: 2026-12-29T01:48:19+08:00
+AC5 PASS raw_hits=19/20 cleaned_hits=20/20
+== end: 2026-12-29T01:48:22+08:00
+exit_code=0
+
+==============================================================
+== date: 2026-12-29T01:48:22+08:00
+== role: qa-iter2 (independent)
+== section: RETEST-C6 (写完 QA 产物后逐段复跑)
+== command: bash /tmp/iter2_c6.sh
+== start: 2026-12-29T01:48:22+08:00
+AC6 PASS tokenizer_passed=5
+== end: 2026-12-29T01:48:23+08:00
+exit_code=0
+
+==============================================================
+== date: 2026-12-29T01:48:23+08:00
+== role: qa-iter2 (independent)
+== section: RETEST-C7 (写完 QA 产物后逐段复跑)
+== command: bash /tmp/iter2_c7.sh
+== start: 2026-12-29T01:48:23+08:00
+AC7 PASS
+== end: 2026-12-29T01:48:23+08:00
+exit_code=0
+
+==============================================================
+== date: 2026-12-29T01:48:23+08:00
+== role: qa-iter2 (independent)
+== section: RETEST-C8 (写完 QA 产物后逐段复跑)
+== command: bash /tmp/iter2_c8.sh
+== start: 2026-12-29T01:48:23+08:00
+AC8 PASS pytest_passed=85 orig_passed=43 cleaning_test_files=2 scanned=48 violations=0
+== end: 2026-12-29T01:48:45+08:00
+exit_code=0
+
+==============================================================
+== date: 2026-12-29T01:48:48+08:00
+== role: qa-iter2 (independent)
+== section: RETEST-EXTRA-pytest-q
+== command: python3 -m pytest -q
+== start: 2026-12-29T01:48:48+08:00
+........................................................................ [ 84%]
+.............                                                            [100%]
+=============================== warnings summary ===============================
+../../../../home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+85 passed, 1 warning in 4.30s
+== end: 2026-12-29T01:48:52+08:00
+exit_code=0
+
+==============================================================
+== date: 2026-12-29T01:48:52+08:00
+== role: qa-iter2 (independent)
+== section: RETEST-EXTRA-pytest-tokenizer
+== command: python3 -m pytest tests/test_cleaning.py -k tokenizer -q
+== start: 2026-12-29T01:48:52+08:00
+.....                                                                    [100%]
+=============================== warnings summary ===============================
+../../../../home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+5 passed, 24 deselected, 1 warning in 0.17s
+== end: 2026-12-29T01:48:53+08:00
+exit_code=0
+
+==============================================================
+== date: 2026-12-29T01:48:53+08:00
+== role: qa-iter2 (independent)
+== section: RETEST-EXTRA-pytest-deterministic
+== command: python3 -m pytest tests/test_cleaning.py -k deterministic -q
+== start: 2026-12-29T01:48:53+08:00
+.....                                                                    [100%]
+=============================== warnings summary ===============================
+../../../../home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+5 passed, 24 deselected, 1 warning in 0.41s
+== end: 2026-12-29T01:48:54+08:00
+exit_code=0
+
+==============================================================
+== date: 2026-12-29T01:48:54+08:00
+== role: qa-iter2 (independent)
+== section: RETEST-EXTRA-verify-all
+== command: python3 scripts/verify_cleaning.py --all
+== start: 2026-12-29T01:48:54+08:00
+verify determinism: PASS (files=4 tree_sha256=61f3d76b0e8a7428d6a19a9626b046ad2085d82860e9aa5a2570cf16d2f4cec2 corpus_diff=0)
+verify provenance: PASS (segments=23530 chunks=18364 valid_quotes=5/5)
+verify accounting: PASS (input_units=23530 indexed=17115 excluded=2570 duplicate=204 merged=3641 chunks=18364 excluded_rows=2570)
+verify hygiene: PASS (chunks=18364 marker_hits=0 pii_hits=0 corpus_markers_ok=True compliance_scanned=48 fixture_files=13)
+verify gaps: PASS (gaps_len=884)
+== end: 2026-12-29T01:48:58+08:00
+exit_code=0
+
+==============================================================
+== date: 2026-12-29T01:48:58+08:00
+== role: qa-iter2 (independent)
+== section: RETEST-EXTRA-verify-check-all
+== command: python3 scripts/verify_cleaning.py --check all
+== start: 2026-12-29T01:48:58+08:00
+verify determinism: PASS (files=4 tree_sha256=61f3d76b0e8a7428d6a19a9626b046ad2085d82860e9aa5a2570cf16d2f4cec2 corpus_diff=0)
+verify provenance: PASS (segments=23530 chunks=18364 valid_quotes=5/5)
+verify accounting: PASS (input_units=23530 indexed=17115 excluded=2570 duplicate=204 merged=3641 chunks=18364 excluded_rows=2570)
+verify hygiene: PASS (chunks=18364 marker_hits=0 pii_hits=0 corpus_markers_ok=True compliance_scanned=48 fixture_files=13)
+verify gaps: PASS (gaps_len=884)
+== end: 2026-12-29T01:49:03+08:00
+exit_code=0
+
+==============================================================
+== date: 2026-12-29T01:49:03+08:00
+== role: qa-iter2 (independent)
+== section: RETEST-STATUS (写完 QA 产物后 git 状态与日志/报告统计；不含绝对路径)
+== command: git status --short | wc -l ; git ls-files | wc -l ; wc -l/c docs/testing artifacts
+tracked_files=70
+untracked_or_modified_entries=19
+docs_testing_iter2_files:
+docs/testing/ITER-20261229-02-cleaning-v0-raw 4096 bytes
+docs/testing/ITER-20261229-02-cleaning-v0-test-plan.md 21996 bytes
+docs/testing/ITER-20261229-02-cleaning-v0-test-report.md 32920 bytes
+exit_code=0
+
+==============================================================
+== date: 2026-12-29T01:49:30+08:00
+== role: qa-iter2 (independent)
+== section: FINAL-C4 (测试报告 §9 写入后的终态复核)
+== command: bash /tmp/iter2_c4.sh
+== start: 2026-12-29T01:49:30+08:00
+AC4 PASS scanned=48 violations=0
+== end: 2026-12-29T01:49:32+08:00
+exit_code=0
+
+==============================================================
+== date: 2026-12-29T01:49:32+08:00
+== role: qa-iter2 (independent)
+== section: FINAL-C8 (测试报告 §9 写入后的终态复核)
+== command: bash /tmp/iter2_c8.sh
+== start: 2026-12-29T01:49:32+08:00
+AC8 PASS pytest_passed=85 orig_passed=43 cleaning_test_files=2 scanned=48 violations=0
+== end: 2026-12-29T01:49:54+08:00
+exit_code=0
+
+== date: 2026-12-29T01:49:54+08:00
+== section: FINAL-STATS
+tracked_files=70
+porcelain_entries=19
+raw_log_lines=478
+raw_log_bytes=23240
+exit_code=0
