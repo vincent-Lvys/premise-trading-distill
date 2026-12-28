@@ -1,0 +1,60 @@
+# QA post-write check — Iteration 0 (after QA wrote plan/report/raw logs to docs/testing/)
+# role: qa-iter0 (independent QA; no git add/commit/push/tag performed)
+POST_CHECK_START=2026-12-28T14:29:54Z
+GIT_HEAD=f61a2e39d7eb948b4deb08acd8d672dc22b58623
+
+=== POST-1 worktree status after QA file writes ===
+$ git status --porcelain
+?? docs/testing/ITER-20261228-00-iteration0-raw/
+?? docs/testing/ITER-20261228-00-iteration0-test-plan.md
+?? docs/testing/ITER-20261228-00-iteration0-test-report.md
+[exit=0]
+$ git status --porcelain --untracked-files=all
+?? docs/testing/ITER-20261228-00-iteration0-raw/C1-C11-raw.log
+?? docs/testing/ITER-20261228-00-iteration0-test-plan.md
+?? docs/testing/ITER-20261228-00-iteration0-test-report.md
+[exit=0]
+$ test -z "$(git status --porcelain)" && echo CLEAN || echo DIRTY
+DIRTY
+[exit=0]
+
+=== POST-2 QA artifact listing and sizes ===
+$ find docs/testing -type f -printf "%s %p\n" | sort
+15927 docs/testing/ITER-20261228-00-iteration0-raw/C1-C11-raw.log
+19660 docs/testing/ITER-20261228-00-iteration0-test-report.md
+19668 docs/testing/ITER-20261228-00-iteration0-test-plan.md
+3580 docs/testing/README.md
+[exit=0]
+
+=== POST-3 re-run C11-b (QA artifacts + independent review reports) ===
+$ python3 - <<PY  (same C11-b script as REQ §5.1)
+RAW_LOG_FILES ['docs/testing/ITER-20261228-00-iteration0-raw/C1-C11-raw.log']
+REVIEW_FILES []
+EVIDENCE_ERRORS ['review files 0 < 2', 'reviews missing keyword: 结论', 'reviews missing keyword: 领域', 'reviews missing keyword: 合规']
+[exit=1]
+
+=== POST-4 QA artifact email/credential shape self-scan (files under docs/testing/) ===
+$ python3 - <<PY  (same regexes as C10-2 applied to docs/testing files)
+SCANNED_FILES 4
+HITS 0
+
+[exit=0]
+
+=== POST-5 re-run C10 on currently tracked files (QA artifacts not yet tracked) ===
+$ python3 - <<PY  (same C10-2 script as REQ §5.1)
+SCANNED_FILES 39
+HITS 0
+
+[exit=0]
+
+=== POST-6 re-run C11-a (ITER unchanged; still Leader-owned) ===
+$ python3 - <<PY  (same C11-a script as REQ §5.1)
+SUB_AGENTS ['build-core-iter0', 'build-eval-iter0', 'build-roles-iter0', 'compliance-review-iter0', 'domain-review-iter0', 'qa-iter0', 'req-author-iter0']
+BUILDS ['build-core-iter0', 'build-eval-iter0', 'build-roles-iter0']
+ITER_ERRORS ['placeholder left: 待独立测试', 'placeholder left: 待实现完成后', 'placeholder left: 待验收后据实填写', 'placeholder left: 待 QA 报告']
+[exit=1]
+
+=== POST-7 git write operations check (HEAD unchanged; no tag) ===
+GIT_HEAD=f61a2e39d7eb948b4deb08acd8d672dc22b58623
+TAG_LINES=0
+POST_CHECK_END=2026-12-28T14:29:55Z

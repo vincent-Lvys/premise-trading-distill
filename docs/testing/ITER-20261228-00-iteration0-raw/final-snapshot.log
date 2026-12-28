@@ -1,0 +1,25 @@
+# QA final snapshot after all QA artifacts installed — Iteration 0 (HEAD f61a2e39d7eb948b4deb08acd8d672dc22b58623)
+# role: qa-iter0 (independent QA; no git add/commit/push/tag performed)
+SNAPSHOT_START=2026-12-28T14:30:02Z
+$ git rev-parse HEAD
+f61a2e39d7eb948b4deb08acd8d672dc22b58623
+[exit=0]
+$ git status --porcelain --untracked-files=all
+?? docs/testing/ITER-20261228-00-iteration0-raw/C1-C11-raw.log
+?? docs/testing/ITER-20261228-00-iteration0-raw/post-qa-artifacts-check.log
+?? docs/testing/ITER-20261228-00-iteration0-test-plan.md
+?? docs/testing/ITER-20261228-00-iteration0-test-report.md
+[exit=0]
+$ find docs/testing -type f -printf "%s %p\n" | sort
+15927 docs/testing/ITER-20261228-00-iteration0-raw/C1-C11-raw.log
+19660 docs/testing/ITER-20261228-00-iteration0-test-report.md
+19668 docs/testing/ITER-20261228-00-iteration0-test-plan.md
+2567 docs/testing/ITER-20261228-00-iteration0-raw/post-qa-artifacts-check.log
+3580 docs/testing/README.md
+[exit=0]
+$ python3 - <<PY  (C11-b exact script from REQ §5.1)
+RAW_LOG_FILES ['docs/testing/ITER-20261228-00-iteration0-raw/C1-C11-raw.log', 'docs/testing/ITER-20261228-00-iteration0-raw/post-qa-artifacts-check.log']
+REVIEW_FILES []
+EVIDENCE_ERRORS ['review files 0 < 2', 'reviews missing keyword: 结论', 'reviews missing keyword: 领域', 'reviews missing keyword: 合规']
+[exit=1]
+SNAPSHOT_END=2026-12-28T14:30:02Z
