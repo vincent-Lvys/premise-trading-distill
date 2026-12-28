@@ -1,0 +1,30 @@
+== QA final-after-review run: 2026-12-28T23:40:40Z ==
+== EVIDENCE SNAPSHOT (lines  sha256  path) ==
+1994 lines  f8449af2789f66537a0d9610ac3e4d80997631ac2e0740d5349e972ad7598f73  docs/requirements/REQ-20261229-08-skill-demo.md
+86 lines  6c0790ff2d83e73f3cf767453bc84b7be1d94684a432458cee506b16b2b94f55  docs/testing/ITER-20261229-08-skill-demo-test-plan.md
+103 lines  269206c183abc01f8b188bed4504b52cb9134539d97bddf76f27fc7df7831ba5  docs/testing/ITER-20261229-08-skill-demo-test-report.md
+103 lines  911445d177c7e32dcecdf6faa2c9bd7cc455c2e909480b51759e2d68c74a6bc6  docs/reviews/ITER-20261229-08-skill-demo-domain-review.md
+100 lines  8b340cd69bf06ef9feef5e746c8beab91f549a2c59781661283a5ea07a51d11a  docs/reviews/ITER-20261229-08-skill-demo-compliance-review.md
+SCRIPT_SHA256=7b1019a5a2670046a58766476238b4f086cfa29f4929c2a021b681685562d862 SCRIPT_LINES=1522
+MAKE=absent HEAD=1b34f3c
+== BEGIN CHECK OUTPUT ==
+== Iteration 8 Skill 封装 + 端到端 demo（ITER-20261229-08-skill-demo）检查 ==
+AC1 PASS 交付物 21 件齐备；skill 目录精确 7 文件；AST 仅标准库+premise_distill；6 个 CLI --help 正常；依赖未改；待提交集合 0 违规
+AC2 PASS SKILL.md frontmatter/9 H2/67 关键词/矩阵 6 行/相对引用 6/6；references 3/3；validate_skill PASS checks=11
+AC3 PASS 3 场景转发与直接 CLI 逐字节一致；S3/R1/R2/R3 路由 4/4；错误转发 2/2；repo_root 降级 3/3
+AC4 PASS 安装/幂等/冲突/force/dry-run/json/越界/符号链接/home 展示 全部命中；仓库 0 改动
+C5 注: 本机无 make，已按 Makefile recipe 等价执行 demo
+AC5 PASS Makefile 4 目标；demo 无原始语料产出 5 文件且与入库逐字节一致；两跑一致；3 报告引用 + 拒答/分列示例齐备；0 repo 写入
+AC6 PASS 合成 5 行 schema/缺止损/期间过滤；entry 38 findings 引用 100% 属于 rubric；history 引用 100% 属于 rubric；TQ-02 partial+素材未覆盖；无运行时时间戳/路径
+C7 全量: passed=586 skipped=0 failed=0
+C7 原有 16 文件: passed=489 skipped=0 failed=0
+C7 test_skill_packaging: passed=56 skipped=0 failed=0
+C7 test_demo: passed=41 skipped=0 failed=0
+C7 hostile env: passed=97 skipped=0 failed=0
+AC7 PASS 全量 ≥539；原有 16 文件 ≥489；packaging ≥30；demo ≥20；hostile ≥50；0 skipped；关键字覆盖
+AC8 PASS skill/demo 文档达标；公开合规扫描 116 文件 0 违规；体系隔离 0 违规；21 新交付物禁用词字面量 0
+AC9 PASS QA 计划/报告/raw 齐备；领域与合规审校最终结论 通过/驳回：0；证据与 21 交付物均在待提交集合
+== 汇总 ==
+ALL CHECKS PASS (AC1-AC9)
+== END CHECK OUTPUT ==
+EXIT_CODE=0
