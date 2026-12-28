@@ -1,0 +1,244 @@
+== date: 2026-12-29T02:53:31+08:00
+== role: qa-iter3 (independent QA; non-builder; read-only checks; writes only docs/testing/)
+== iteration: ITER-20261229-03-rules-v0 ; req: REQ-20261229-03-rules-v0.md v1.0 §5.1
+== branch: iter/ITER-20261229-03-rules-v0 ; head: b68beebdc608b8b9fd03da7d260a82be71fdad64
+== python: Python 3.12.3 ; pytest: pytest 9.2.0
+== corpus: $XINSHEN_CORPUS_DIR exported (read-only; not written to this log)
+== req §5.1 bash block extracted verbatim -> /tmp/iter3_qa_req.sh (286 lines, sha256 ea612c00e075a1e26d19482791dd9de36a3ec5fb833433e1ba44d6c85557f9a0); 8 markers C1-C8 verified
+== note: C8 review-file checks (docs/reviews/rule-review-v0.md, docs/reviews/ITER-20261229-03-rules-v0-compliance-review.md) are EXPECTED PENDING at first run; recorded as-is (FAIL for review reasons only), QA does not sign reviews.
+
+===== FULL-BLOCK (REQ §5.1 bash block，原样整体执行) =====
+== command: bash /tmp/iter3_qa_req.sh
+AC1 PASS rules=38 counts={'AF': 7, 'LQ': 7, 'TIER': 3, 'IFVG': 5, 'CISD': 5, 'RISK': 6, 'REVIEW': 5}
+AC2 PASS rules=38 ids=38
+AC3 PASS citations=148 hits=148 max_len=68 chars=3655 verified=36/38
+AC4 PASS scanned=56 violations=0
+AC5 PASS rules=38 old_checked=27 ineligible=2
+AC6 PASS terms=22 citations=37 hits=37 max_len=47
+AC7 PASS new_passed=13 total_passed=98
+AC8 FAIL rules=38 review=0 compliance=0
+ERR 缺 docs/reviews/rule-review-v0.md
+ERR compliance review 缺失或 < 20 行
+ERR compliance review 缺「通过」
+exit_code=1
+
+===== C1 (REQ §5.1 逐段) =====
+== command: bash /tmp/iter3_C1.sh
+AC1 PASS rules=38 counts={'AF': 7, 'LQ': 7, 'TIER': 3, 'IFVG': 5, 'CISD': 5, 'RISK': 6, 'REVIEW': 5}
+exit_code=0
+
+===== C2 (REQ §5.1 逐段) =====
+== command: bash /tmp/iter3_C2.sh
+AC2 PASS rules=38 ids=38
+exit_code=0
+
+===== C3 (REQ §5.1 逐段) =====
+== command: bash /tmp/iter3_C3.sh
+AC3 PASS citations=148 hits=148 max_len=68 chars=3655 verified=36/38
+exit_code=0
+
+===== C4 (REQ §5.1 逐段) =====
+== command: bash /tmp/iter3_C4.sh
+AC4 PASS scanned=56 violations=0
+exit_code=0
+
+===== C5 (REQ §5.1 逐段) =====
+== command: bash /tmp/iter3_C5.sh
+AC5 PASS rules=38 old_checked=27 ineligible=2
+exit_code=0
+
+===== C6 (REQ §5.1 逐段) =====
+== command: bash /tmp/iter3_C6.sh
+AC6 PASS terms=22 citations=37 hits=37 max_len=47
+exit_code=0
+
+===== C7 (REQ §5.1 逐段) =====
+== command: bash /tmp/iter3_C7.sh
+AC7 PASS new_passed=13 total_passed=98
+exit_code=0
+
+===== C8 (REQ §5.1 逐段) =====
+== command: bash /tmp/iter3_C8.sh
+AC8 FAIL rules=38 review=0 compliance=0
+ERR 缺 docs/reviews/rule-review-v0.md
+ERR compliance review 缺失或 < 20 行
+ERR compliance review 缺「通过」
+exit_code=1
+
+===== EXTRA (独立补充命令，非 REQ §5.1) =====
+== note: 以下为 QA 独立补充的 validate_rules.py 变体、负例、pytest（含 env -u 口径）与实测统计
+
+===== EXTRA-E1 validate_rules --corpus =====
+== command: python3 scripts/validate_rules.py --corpus "$XINSHEN_CORPUS_DIR"
+validate_rules: OK rules=38 verified=36 citations=148 hits=148 terms=22 mode=all
+exit_code=0
+
+===== EXTRA-E2 validate_rules --all =====
+== command: python3 scripts/validate_rules.py --corpus "$XINSHEN_CORPUS_DIR" --all
+validate_rules: OK rules=38 verified=36 citations=148 hits=148 terms=22 mode=all
+exit_code=0
+
+===== EXTRA-E3 validate_rules --rules-only =====
+== command: python3 scripts/validate_rules.py --corpus "$XINSHEN_CORPUS_DIR" --rules-only
+validate_rules: OK rules=38 verified=36 citations=148 hits=148 terms=0 mode=rules-only
+exit_code=0
+
+===== EXTRA-E4 validate_rules --help =====
+== command: python3 scripts/validate_rules.py --help
+usage: validate_rules.py [-h] [--corpus CORPUS] [--rules-dir RULES_DIR]
+                         [--manifest MANIFEST] [--terminology TERMINOLOGY]
+                         [--report REPORT] [--rules-only] [--all]
+
+Validate the Iteration 3 rules handbook (A+ rubric JSON, rule Markdown docs,
+terminology glossary, extraction report and public-deliverable compliance).
+Read-only; standard library only.
+
+options:
+  -h, --help            show this help message and exit
+  --corpus CORPUS       语料只读根目录（默认取环境变量 XINSHEN_CORPUS_DIR；缺失或不存在则报错退出）
+  --rules-dir RULES_DIR
+                        规则库目录（默认 knowledge/rules）
+  --manifest MANIFEST   来源清单路径（默认 knowledge/source_manifest.json）
+  --terminology TERMINOLOGY
+                        术语表路径（默认 knowledge/terminology.md）
+  --report REPORT       抽取报告路径（默认 docs/sources/rules-v0-report.md）
+  --rules-only          只校验规则库（JSON + 3 份 MD 交叉引用 + checklist 分区 + 引文回查 +
+                        体系隔离），跳过术语表/报告/公开合规扫描
+  --all                 全量校验（与默认等价）：规则库 + 术语表 + 报告 + 公开合规扫描
+exit_code=0
+
+===== EXTRA-N1 负例：临时规则库改坏一条 quote（--rules-dir tmp --rules-only，应非 0） =====
+== command: bash /tmp/iter3_neg1.sh
+corrupted rule: AF-1 citation#0 quote replaced
+ERROR: AF-1 citation#0: quote 未命中源文件: '__not_in_source_synthetic__'
+validate_rules: FAILED (1 error(s)); mode=rules-only
+exit_code=1
+
+===== EXTRA-N2 负例：未设置 XINSHEN_CORPUS_DIR（应非 0） =====
+== command: env -u XINSHEN_CORPUS_DIR python3 scripts/validate_rules.py
+ERROR: 未提供语料目录（--corpus 或环境变量 XINSHEN_CORPUS_DIR）
+exit_code=1
+
+===== EXTRA-N3 负例：--corpus 指向不存在目录（应非 0） =====
+== command: python3 scripts/validate_rules.py --corpus /tmp/iter3_does_not_exist_dir
+ERROR: 语料目录不存在: /tmp/iter3_does_not_exist_dir
+exit_code=1
+
+===== EXTRA-P1 pytest tests/test_rules_knowledge.py -q =====
+== command: python3 -m pytest tests/test_rules_knowledge.py -q
+.............                                                            [100%]
+=============================== warnings summary ===============================
+../../../../home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+13 passed, 1 warning in 0.13s
+exit_code=0
+
+===== EXTRA-P2 pytest -q =====
+== command: python3 -m pytest -q
+........................................................................ [ 73%]
+..........................                                               [100%]
+=============================== warnings summary ===============================
+../../../../home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+98 passed, 1 warning in 4.40s
+exit_code=0
+
+===== EXTRA-P3 env -u XINSHEN_CORPUS_DIR pytest -q（CI 无 env 口径） =====
+== command: env -u XINSHEN_CORPUS_DIR python3 -m pytest -q
+........................................................................ [ 73%]
+..........................                                               [100%]
+=============================== warnings summary ===============================
+../../../../home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+98 passed, 1 warning in 4.41s
+exit_code=0
+
+===== EXTRA-P4 env -u XINSHEN_CORPUS_DIR pytest tests/test_rules_knowledge.py -q =====
+== command: env -u XINSHEN_CORPUS_DIR python3 -m pytest tests/test_rules_knowledge.py -q
+.............                                                            [100%]
+=============================== warnings summary ===============================
+../../../../home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+13 passed, 1 warning in 0.13s
+exit_code=0
+
+===== EXTRA-STATS (QA 独立实测：规则库/术语表/报告统计/旧稿引语/行数) =====
+== command: python3 /tmp/iter3_stats.py  (read-only; prints counts/ids only, no corpus text)
+manifest_sources: 109
+top_keys: ['schema_version', 'rubric_id', 'version', 'doc_origin', 'disclaimer', 'rules']
+schema_version: 1.0 | rubric_id_nonempty: True | version: 0.1.0 | doc_origin_nonempty: True | disclaimer_has_phrase: True
+rules_total: 38
+rule_prefix_counts: {'AF': 7, 'CISD': 5, 'IFVG': 5, 'LQ': 7, 'REVIEW': 5, 'RISK': 6, 'TIER': 3}
+status_counts: {'verified': 36, 'conflict': 1, 'unverified': 1}
+strength_counts: {'硬性': 17, '建议': 16, '主观': 5}
+decision_eligible_counts: {'true': 36, 'false': 2}
+citations_total: 148 unique_source_ids: 25
+citation_type_counts: {'notion_page': 74, 'video_transcript': 46, 'textbook': 28}
+quote_max_len: 68 quote_min_len: 4 quote_total_chars: 3655
+ineligible_rules: [('AF-6', 'conflict'), ('REVIEW-2', 'unverified')]
+quote_outdated_true_rules: 0 quote_outdated_true_citations: 0
+terminology_lines: 474 terms: 22 citations: 37 types: {'textbook': 20, 'notion_page': 11, 'video_transcript': 5, 'discord_dedup': 1}
+terminology_quote_max_len: 47 terminology_quote_total_chars: 793
+public_quote_total_chars: 4448
+terms_list: FVG, IFVG, CISD, DOL, HTF PDA, Kill Zone, SSMT, SMT, Micro, Macro Time, OB, NQ, ES, MSS, Liquidity Sweep, Displacement, CE, R, BE, Premise, TP1 / TP2, HTF / LTF
+report_lines: 96 report_json_blocks: 1
+report_stats_keys: ['citations_total', 'conflict', 'old_draft_quotes_checked', 'old_draft_quotes_unusable', 'public_quote_total_chars', 'quote_max_len', 'quote_total_chars', 'rules_total', 'strength_counts', 'terminology_citations_total', 'terminology_quote_total_chars', 'terminology_terms', 'unverified', 'verified']
+report_stats_match: {'rules_total': True, 'verified': True, 'unverified': True, 'conflict': True, 'citations_total': True, 'quote_max_len': True, 'quote_total_chars': True, 'terminology_terms': True, 'terminology_citations_total': True, 'terminology_quote_total_chars': True, 'public_quote_total_chars': True}
+old_draft_reported: 27 27
+old_draft_quote_lines_in_textbook_md: 27 {'XS-BOOK-01': 3, 'XS-BOOK-03': 1, 'XS-BOOK-06': 1, 'XS-BOOK-08': 3, 'XS-BOOK-10': 2, 'XS-BOOK-11': 17}
+lines knowledge/rules/a-plus-checklist.md 72
+lines knowledge/rules/entry-models.md 146
+lines knowledge/rules/risk-and-review.md 157
+lines knowledge/terminology.md 474
+lines docs/sources/rules-v0-report.md 96
+checklist_zone_boundary_line: 58 AF-6_in_zone: False REVIEW-2_in_zone: False
+exit_code=0
+
+===== POSTWRITE (QA 写入 docs/testing/ 计划+报告后的 sanity 复核) =====
+== date: 2026-12-29T02:55:53+08:00
+== command: bash /tmp/iter3_C1.sh
+AC1 PASS rules=38 counts={'AF': 7, 'LQ': 7, 'TIER': 3, 'IFVG': 5, 'CISD': 5, 'RISK': 6, 'REVIEW': 5}
+exit_code=0
+== command: bash /tmp/iter3_C4.sh
+AC4 PASS scanned=56 violations=0
+exit_code=0
+== status:
+?? docs/iterations/ITER-20261229-03-rules-v0.md
+?? docs/requirements/REQ-20261229-03-rules-v0.md
+?? docs/sources/rules-v0-report.md
+?? docs/testing/ITER-20261229-03-rules-v0-raw/
+?? docs/testing/ITER-20261229-03-rules-v0-test-plan.md
+?? docs/testing/ITER-20261229-03-rules-v0-test-report.md
+?? knowledge/rules/
+?? knowledge/terminology.md
+?? scripts/validate_rules.py
+?? tests/test_rules_knowledge.py
+== qa artifacts:
+  151 23924 docs/testing/ITER-20261229-03-rules-v0-test-plan.md
+  212 32258 docs/testing/ITER-20261229-03-rules-v0-test-report.md
+  242 12739 docs/testing/ITER-20261229-03-rules-v0-raw/C1-C7-raw.log
+  605 68921 total

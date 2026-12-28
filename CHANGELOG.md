@@ -28,3 +28,9 @@
   - 清洗实测：`input_units=23530` = indexed 17,115 + excluded 2,570 + duplicate 204 + merged 3,641；`chunks=18364`；`valid_quotes=5/5`；报告 `docs/sources/cleaning-report-v0.md` 七节（determinism / provenance / accounting / hygiene / ablation / tokenizer / gaps）、规范 `cleaning-spec-v0.md`、字段契约 `chunk-schema.md`。
   - 测试 `tests/test_cleaning.py`、`tests/test_cleaning_ablation.py`、合成 fixture `tests/fixtures/cleaning/`（13 文件 12,998 字节）；全量 pytest 85 passed（原有 43 无回归）；可选依赖 PyYAML（`pyproject.toml` + CI 安装）。
   - 迭代留痕：`docs/requirements/REQ-20261229-02-cleaning-v0.md`（v1.0）、`docs/iterations/ITER-20261229-02-cleaning-v0.md`（AC1–AC8 8/8 通过）、`docs/testing/`、`docs/reviews/`（领域与合规审校初审各 1 项阻塞，修复后复审通过）。
+
+- **ITER-20261229-03-rules-v0**（Iteration 3 — 规则手册 v0）：
+  - 机读规则库 `knowledge/rules/a-plus-rubric.json`：38 条规则（A+ 7 特征 AF-1..7、低质量 7 条 LQ-1..7、A+/A-/B 分档 TIER 3、IFVG 5、CISD 5、RISK 6、REVIEW 5），每条带 `citations[]`、三态 `verified/unverified/conflict`、强度 `硬性/建议/主观`、`decision_eligible`（verified 36 / unverified 1 / conflict 1）；148 条短引 100% 回查源文件（最大 68 字符、总 3,655 字符）；不造加权总分。
+  - 阅读版手册 `knowledge/rules/a-plus-checklist.md`（72 行，含未核实分区）、`entry-models.md`（146 行）、`risk-and-review.md`（157 行）、术语表 `knowledge/terminology.md`（22 条术语、37 条引用、Micro/Macro Time 同义互指）、抽取报告 `docs/sources/rules-v0-report.md`（含 27 条旧稿引语核查：27 条精确命中 0/27、全部不可用，未进入 verified 引文）。
+  - 校验脚本 `scripts/validate_rules.py`（标准库只读）与 `tests/test_rules_knowledge.py`（13 个合成测试）；全量 pytest 98 passed（原 85 无回归）；公开引文总字符 4,448 ≤ 12,000。
+  - 迭代留痕：`docs/requirements/REQ-20261229-03-rules-v0.md`（v1.0）、`docs/iterations/ITER-20261229-03-rules-v0.md`（AC1–AC8 8/8 通过）、`docs/testing/`、`docs/reviews/rule-review-v0.md`（领域审校逐条 38/38 通过、驳回 0）、`docs/reviews/ITER-20261229-03-rules-v0-compliance-review.md`（合规审校通过）。

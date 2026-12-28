@@ -1,0 +1,1326 @@
+{
+  "schema_version": "1.0",
+  "rubric_id": "premise-trading-a-plus-rubric",
+  "version": "0.1.0",
+  "doc_origin": "小新神trades / Premise Trading 语料（《课本》§5–§6、§10、Notion 书面权威、修复版文字稿 v6）",
+  "disclaimer": "本规则库仅供学习研究，不构成投资建议；不承诺收益，不提供具体买卖指令。",
+  "rules": [
+    {
+      "rule_id": "AF-1",
+      "category": "a_plus_feature",
+      "claim": "A+ 机会要求高时间框架前提清晰：4H 与 1H 方向必须同向（串起来），大周期定方向、小周期找入场。",
+      "rule_strength": "硬性",
+      "status": "verified",
+      "decision_eligible": true,
+      "required_evidence": "4H 与 1H 图表各一张（标注方向与 HTF PDA）；盘前 HTF 偏见记录",
+      "citations": [
+        {
+          "source_id": "XS-NOTION-15",
+          "file": "15 - 开单之前的确认list，帮你减少臭单.md",
+          "locator": "§开单之前的确认list，帮你减少臭单 L59-L59",
+          "quote": "方向是大级别给的,入场是小级别给的。两个不能反。"
+        },
+        {
+          "source_id": "XS-NOTION-15",
+          "file": "15 - 开单之前的确认list，帮你减少臭单.md",
+          "locator": "§开单之前的确认list，帮你减少臭单 L64-L64",
+          "quote": "不要在 LTF 找空"
+        },
+        {
+          "source_id": "XS-V07",
+          "file": "V07.md",
+          "locator": "[00:24:31] @char:70–85",
+          "quote": "就是4小时和1小时完全的串起来"
+        },
+        {
+          "source_id": "XS-BOOK-05",
+          "file": "05_第五章_入场模型与A+分级.md",
+          "locator": "§5.5 L110-L110",
+          "quote": "HTF 前提清晰（4H/1H 同向）"
+        }
+      ],
+      "notes": "课本 §5.5 第 1 条；Notion 15 §2 框架。"
+    },
+    {
+      "rule_id": "AF-2",
+      "category": "a_plus_feature",
+      "claim": "A+ 机会要求目标外部 DOL 明确，且从当前价格到目标仍有足够空间（盈亏比合理）。",
+      "rule_strength": "硬性",
+      "status": "verified",
+      "decision_eligible": true,
+      "required_evidence": "目标 DOL（外部流动性）标注与现价距离；TP1/TP2 或 R 空间测算",
+      "citations": [
+        {
+          "source_id": "XS-V43",
+          "file": "V43.md",
+          "locator": "[00:29:27] @char:65–85",
+          "quote": "然后你还要再想一下就是这一段还剩多少空间"
+        },
+        {
+          "source_id": "XS-V43",
+          "file": "V43.md",
+          "locator": "[00:29:27] @char:124–133",
+          "quote": "还有多少空间给你进"
+        },
+        {
+          "source_id": "XS-NOTION-13",
+          "file": "13 - 交易模型——IFVG入场模型.md",
+          "locator": "§交易模型——IFVG入场模型 L103-L103",
+          "quote": "价格到底想去哪?哪里才是它真正要去拿的流动性(DOL)?"
+        },
+        {
+          "source_id": "XS-BOOK-05",
+          "file": "05_第五章_入场模型与A+分级.md",
+          "locator": "§5.5 L111-L111",
+          "quote": "目标外部 DOL 明确，且距离合理"
+        }
+      ],
+      "notes": "V43 要求先有目标流动性，再算剩余空间与盈亏比。"
+    },
+    {
+      "rule_id": "AF-3",
+      "category": "a_plus_feature",
+      "claim": "A+ 机会要求入场前已发生干净的流动性清扫（扫掉前高/前低、时段高低点或 HTF 高低点）；没有清扫的入场易被后续操纵打掉。",
+      "rule_strength": "硬性",
+      "status": "verified",
+      "decision_eligible": true,
+      "required_evidence": "被清扫的流动性位置（前高/前低、时段高低点）与清扫 K 线",
+      "citations": [
+        {
+          "source_id": "XS-V07",
+          "file": "V07.md",
+          "locator": "[00:05:47] @char:27–42",
+          "quote": "你开单之前必须要发生流动性清扫"
+        },
+        {
+          "source_id": "XS-NOTION-13",
+          "file": "13 - 交易模型——IFVG入场模型.md",
+          "locator": "§交易模型——IFVG入场模型 L55-L55",
+          "quote": "成立之前最好先有一次扫流动性"
+        },
+        {
+          "source_id": "XS-V03",
+          "file": "V03.md",
+          "locator": "[00:04:34] @char:2–45",
+          "quote": "如果说价格并没有发生一段操纵的话然后我去进场往往容易出现的就是我会被当成流动线去清扫掉"
+        },
+        {
+          "source_id": "XS-BOOK-05",
+          "file": "05_第五章_入场模型与A+分级.md",
+          "locator": "§5.5 L112-L112",
+          "quote": "流动性清扫干净"
+        }
+      ],
+      "notes": "课本 §5.5 第 3 条；V03 原话「流动线」为「流动性」的 ASR 写法，照录。"
+    },
+    {
+      "rule_id": "AF-4",
+      "category": "a_plus_feature",
+      "claim": "A+ 机会要求清扫后出现强、快、连续的位移（displacement），留下 FVG；动能不足的磨蹭走势视为假信号。",
+      "rule_strength": "硬性",
+      "status": "verified",
+      "decision_eligible": true,
+      "required_evidence": "位移段 K 线截图；清扫后形成的 FVG 标注",
+      "citations": [
+        {
+          "source_id": "XS-NOTION-13",
+          "file": "13 - 交易模型——IFVG入场模型.md",
+          "locator": "§交易模型——IFVG入场模型 L56-L56",
+          "quote": "穿过缺口那根 K 线要「猛」——吞没式的大实体收盘，而不是磨磨蹭蹭的小阳小阴。"
+        },
+        {
+          "source_id": "XS-V01",
+          "file": "V01.md",
+          "locator": "[00:04:57] @char:124–143",
+          "quote": "价格会立马朝着反方向去进行非常强的位移"
+        },
+        {
+          "source_id": "XS-BOOK-05",
+          "file": "05_第五章_入场模型与A+分级.md",
+          "locator": "§5.5 L113-L113",
+          "quote": "位移强、快、连续"
+        }
+      ]
+    },
+    {
+      "rule_id": "AF-5",
+      "category": "a_plus_feature",
+      "claim": "A+ 机会要求入场模型干净：由 IFVG 或 CISD 给出实体收盘确认后入场，不挂限价单抢跑。",
+      "rule_strength": "硬性",
+      "status": "verified",
+      "decision_eligible": true,
+      "required_evidence": "1m/5m 入场周期 K 线收盘截图；IFVG/CISD 确认位与收盘时间",
+      "citations": [
+        {
+          "source_id": "XS-NOTION-13",
+          "file": "13 - 交易模型——IFVG入场模型.md",
+          "locator": "§交易模型——IFVG入场模型 L42-L42",
+          "quote": "我们只认收盘，不认插针"
+        },
+        {
+          "source_id": "XS-NOTION-14",
+          "file": "14 - 交易模型——CISD入场模型.md",
+          "locator": "§交易模型——CISD入场模型 L20-L20",
+          "quote": "只有价格实体收破第一根 K 线的开盘价，才算有效成立，而不是影线触及就算"
+        },
+        {
+          "source_id": "XS-V01",
+          "file": "V01.md",
+          "locator": "[00:09:01] @char:0–22",
+          "quote": "不喜欢挂单,我也觉得挂单它的胜率是非常的低的"
+        },
+        {
+          "source_id": "XS-BOOK-05",
+          "file": "05_第五章_入场模型与A+分级.md",
+          "locator": "§5.5 L114-L114",
+          "quote": "入场模型干净（IFVG/CISD 收盘确认）"
+        }
+      ]
+    },
+    {
+      "rule_id": "AF-6",
+      "category": "a_plus_feature",
+      "claim": "A+ 机会要求入场前方没有明显的高周期反向 PDA（如上方看跌 PDA / 下方看涨 PDA 阻挡）；存在时即便出现入场 setup 也不做。",
+      "rule_strength": "建议",
+      "status": "conflict",
+      "decision_eligible": false,
+      "required_evidence": "入场前方至目标的 HTF 反向 PDA 标注；出现反例时需人工判断是否影响档位",
+      "citations": [
+        {
+          "source_id": "XS-V04",
+          "file": "V04.md",
+          "locator": "[00:08:13] @char:45–113",
+          "quote": "我们上方有看跌的PDA然后同时它也发生了CISD然后当时ES跟NQ的走势分化很严重所以说这种情况的话就算是有做多的setup也做不了ok"
+        },
+        {
+          "source_id": "XS-V35",
+          "file": "V35.md",
+          "locator": "[00:10:08] @char:25–56",
+          "quote": "它确实是阻力位,但不代表说价格就因为它的阻力,所以说直接不去了"
+        },
+        {
+          "source_id": "XS-V35",
+          "file": "V35.md",
+          "locator": "[00:10:41] @char:19–30",
+          "quote": "这单怎么会不算A+呢?"
+        },
+        {
+          "source_id": "XS-BOOK-05",
+          "file": "05_第五章_入场模型与A+分级.md",
+          "locator": "§5.5 L115-L115",
+          "quote": "前方没有明显的高周期反向 PDA"
+        }
+      ],
+      "notes": "来源口径冲突：课本 §5.5 将「前方没有明显的高周期反向 PDA」列为 A+ 特征，V04 亦支持上方有看跌 PDA 时做多 setup 也不做；但 V35 在上方有日线看跌 FVG 的情况下仍称该单为 A+，并明确阻力位不代表价格不会去。保留双方引文，不取平均，不用于判定。"
+    },
+    {
+      "rule_id": "AF-7",
+      "category": "a_plus_feature",
+      "claim": "A+ 机会要求价格行为流畅、传递快速，不磨蹭；在已具备操纵/清扫/HTF PDA 回踩等条件后仍走得慢，则视为信号不佳、不做。",
+      "rule_strength": "主观",
+      "status": "verified",
+      "decision_eligible": true,
+      "required_evidence": "入场前一段价格行为（K 线节奏、回踩深度）截图；流畅度需人工判断",
+      "citations": [
+        {
+          "source_id": "XS-V07",
+          "file": "V07.md",
+          "locator": "[00:23:30] @char:40–63",
+          "quote": "我们希望看到的是价格传递的非常的快速非常的迅速"
+        },
+        {
+          "source_id": "XS-V27",
+          "file": "V27.md",
+          "locator": "[00:10:50] @char:86–108",
+          "quote": "走的非常的不流畅走的非常的不连贯没有一点力量"
+        },
+        {
+          "source_id": "XS-NOTION-15",
+          "file": "15 - 开单之前的确认list，帮你减少臭单.md",
+          "locator": "§开单之前的确认list，帮你减少臭单 L75-L75",
+          "quote": "拖泥带水的,我降评级,甚至直接不做。"
+        },
+        {
+          "source_id": "XS-BOOK-05",
+          "file": "05_第五章_入场模型与A+分级.md",
+          "locator": "§5.5 L116-L116",
+          "quote": "价格行为流畅，不磨蹭"
+        }
+      ],
+      "notes": "主观项，需人工判断。"
+    },
+    {
+      "rule_id": "LQ-1",
+      "category": "low_quality",
+      "claim": "低质量：CISD 出现在磨蹭、反复的走势里（没有干净位移）；应等连续的强势 K 线完成 CISD，否则不入场。",
+      "rule_strength": "主观",
+      "status": "verified",
+      "decision_eligible": true,
+      "required_evidence": "CISD 前的 K 线序列与位移质量；需人工判断是否磨蹭",
+      "citations": [
+        {
+          "source_id": "XS-V03",
+          "file": "V03.md",
+          "locator": "[00:07:42] @char:18–46",
+          "quote": "像这种价格有点磨蹭的走势所以说当时我在这个位置并没有入场"
+        },
+        {
+          "source_id": "XS-V03",
+          "file": "V03.md",
+          "locator": "[00:07:13] @char:105–119",
+          "quote": "一个微型的反转就不是这个样子"
+        },
+        {
+          "source_id": "XS-NOTION-13",
+          "file": "13 - 交易模型——IFVG入场模型.md",
+          "locator": "§交易模型——IFVG入场模型 L56-L56",
+          "quote": "穿过缺口那根 K 线要「猛」——吞没式的大实体收盘，而不是磨磨蹭蹭的小阳小阴。"
+        },
+        {
+          "source_id": "XS-BOOK-05",
+          "file": "05_第五章_入场模型与A+分级.md",
+          "locator": "§5.6 L140-L140",
+          "quote": "CISD 出现在磨蹭的走势里"
+        }
+      ],
+      "notes": "主观项，需人工判断。"
+    },
+    {
+      "rule_id": "LQ-2",
+      "category": "low_quality",
+      "claim": "低质量：价格在 FVG 内停留太久、磨蹭或接近完全回补（收盘越过 CE）说明缺口不被尊重，逻辑被破坏、概率降低。",
+      "rule_strength": "建议",
+      "status": "verified",
+      "decision_eligible": true,
+      "required_evidence": "FVG 内停留时长与回补比例；收盘是否越过 CE",
+      "citations": [
+        {
+          "source_id": "XS-NOTION-13",
+          "file": "13 - 交易模型——IFVG入场模型.md",
+          "locator": "§交易模型——IFVG入场模型 L78-L78",
+          "quote": "或者在区域里反复盘整、迟迟不位移（没有 V 型），那也是逻辑被破坏的信号"
+        },
+        {
+          "source_id": "XS-V07",
+          "file": "V07.md",
+          "locator": "[00:22:59] @char:0–27",
+          "quote": "价格一般都是最多最多打到他的那个中间的位置就是那个CE"
+        },
+        {
+          "source_id": "XS-BOOK-05",
+          "file": "05_第五章_入场模型与A+分级.md",
+          "locator": "§5.6 L141-L141",
+          "quote": "价格在 FVG 内停留太久"
+        }
+      ]
+    },
+    {
+      "rule_id": "LQ-3",
+      "category": "low_quality",
+      "claim": "低质量/不做：没有流动性清扫就直接进 FVG 或 CISD；无操纵确认时容易被后续操纵打掉，止损也无保护依据。",
+      "rule_strength": "硬性",
+      "status": "verified",
+      "decision_eligible": true,
+      "required_evidence": "清扫是否发生的标注；入场前是否存在操纵腿",
+      "citations": [
+        {
+          "source_id": "XS-NOTION-15",
+          "file": "15 - 开单之前的确认list，帮你减少臭单.md",
+          "locator": "§开单之前的确认list，帮你减少臭单 L51-L51",
+          "quote": "先扫 → 再确认 → 才进"
+        },
+        {
+          "source_id": "XS-V03",
+          "file": "V03.md",
+          "locator": "[00:04:34] @char:2–45",
+          "quote": "如果说价格并没有发生一段操纵的话然后我去进场往往容易出现的就是我会被当成流动线去清扫掉"
+        },
+        {
+          "source_id": "XS-NOTION-13",
+          "file": "13 - 交易模型——IFVG入场模型.md",
+          "locator": "§交易模型——IFVG入场模型 L54-L54",
+          "quote": "一个孤立的 IFVG 是低概率的。"
+        },
+        {
+          "source_id": "XS-BOOK-05",
+          "file": "05_第五章_入场模型与A+分级.md",
+          "locator": "§5.6 L142-L142",
+          "quote": "没有流动性清扫"
+        }
+      ]
+    },
+    {
+      "rule_id": "LQ-4",
+      "category": "low_quality",
+      "claim": "低质量：目标太远（外部 DOL 太远）或太近（只剩内部流动性、目标已在反应段被拿到）；空间不足、盈亏比差时不做。",
+      "rule_strength": "建议",
+      "status": "verified",
+      "decision_eligible": true,
+      "required_evidence": "目标 DOL 距离与剩余空间；TP1/TP2 层级（内部/外部）",
+      "citations": [
+        {
+          "source_id": "XS-V43",
+          "file": "V43.md",
+          "locator": "[00:31:00] @char:35–52",
+          "quote": "你会发现这一段的空间其实很小了已经"
+        },
+        {
+          "source_id": "XS-V07",
+          "file": "V07.md",
+          "locator": "[00:04:22] @char:59–76",
+          "quote": "而不是应该去尝试抱一个非常远的单子"
+        },
+        {
+          "source_id": "XS-V43",
+          "file": "V43.md",
+          "locator": "[00:29:27] @char:65–85",
+          "quote": "然后你还要再想一下就是这一段还剩多少空间"
+        },
+        {
+          "source_id": "XS-BOOK-05",
+          "file": "05_第五章_入场模型与A+分级.md",
+          "locator": "§5.6 L143-L143",
+          "quote": "目标太远/太近"
+        }
+      ]
+    },
+    {
+      "rule_id": "LQ-5",
+      "category": "low_quality",
+      "claim": "低质量/不做：HTF 与 LTF 方向冲突（4H/1H 打架、方向不明）时不做；背景不对，LTF setup 再漂亮也不做。",
+      "rule_strength": "硬性",
+      "status": "verified",
+      "decision_eligible": true,
+      "required_evidence": "4H/1H 方向对照；是否存在 HTF/LTF 反向",
+      "citations": [
+        {
+          "source_id": "XS-NOTION-15",
+          "file": "15 - 开单之前的确认list，帮你减少臭单.md",
+          "locator": "§开单之前的确认list，帮你减少臭单 L65-L65",
+          "quote": "背景不对,LTF set up再漂亮也不做。"
+        },
+        {
+          "source_id": "XS-V07",
+          "file": "V07.md",
+          "locator": "[00:04:22] @char:0–30",
+          "quote": "4小时1小时15分钟他们穿不起来他们不是一起的你看不出来方向"
+        },
+        {
+          "source_id": "XS-NOTION-15",
+          "file": "15 - 开单之前的确认list，帮你减少臭单.md",
+          "locator": "§开单之前的确认list，帮你减少臭单 L64-L64",
+          "quote": "不要在 LTF 找空"
+        },
+        {
+          "source_id": "XS-BOOK-05",
+          "file": "05_第五章_入场模型与A+分级.md",
+          "locator": "§5.6 L144-L144",
+          "quote": "HTF 与 LTF 冲突"
+        }
+      ]
+    },
+    {
+      "rule_id": "LQ-6",
+      "category": "low_quality",
+      "claim": "低质量/不做：新闻数据公布或开盘瞬间影线未稳定、确认不可靠，不在瞬时追单；等 K 线收盘与价格反应确认。",
+      "rule_strength": "硬性",
+      "status": "verified",
+      "decision_eligible": true,
+      "required_evidence": "事件时间表与 K 线是否收盘确认；开盘后 15 分钟内下单记录",
+      "citations": [
+        {
+          "source_id": "XS-L20",
+          "file": "L20.md",
+          "locator": "[01:00:58] @char:41–69",
+          "quote": "你开盘之后你如果说可以耐心的等个15分钟或者最少10分钟"
+        },
+        {
+          "source_id": "XS-L20",
+          "file": "L20.md",
+          "locator": "[01:00:58] @char:71–88",
+          "quote": "你最少等个10分钟你让价格先走一会"
+        },
+        {
+          "source_id": "XS-V14",
+          "file": "V14.md",
+          "locator": "[00:06:12] @char:97–126",
+          "quote": "数据出来的时候数据它的一个意义就是它是去进行一个价格操纵的"
+        },
+        {
+          "source_id": "XS-BOOK-05",
+          "file": "05_第五章_入场模型与A+分级.md",
+          "locator": "§5.6 L145-L145",
+          "quote": "新闻/开盘瞬间"
+        }
+      ]
+    },
+    {
+      "rule_id": "LQ-7",
+      "category": "low_quality",
+      "claim": "低质量/不做：错过 setup 后不要追价入场，也不要为了搬回来临时改计划；错过就记录、等下一次机会。",
+      "rule_strength": "建议",
+      "status": "verified",
+      "decision_eligible": true,
+      "required_evidence": "入场价与计划入场价偏离度；是否属于错过后的追单",
+      "citations": [
+        {
+          "source_id": "XS-V43",
+          "file": "V43.md",
+          "locator": "[00:32:56] @char:101–126",
+          "quote": "你就很想要去做一笔做回来对吧所以说此时就不要再做了"
+        },
+        {
+          "source_id": "XS-NOTION-08",
+          "file": "08 - 04 交易系统、风险管理与验证.md",
+          "locator": "§04 交易系统、风险管理与验证 L18-L18",
+          "quote": "如果价格直接走远，就记录错过，不临时追上去制造机会。"
+        },
+        {
+          "source_id": "XS-BOOK-05",
+          "file": "05_第五章_入场模型与A+分级.md",
+          "locator": "§5.6 L146-L146",
+          "quote": "错过就追"
+        }
+      ]
+    },
+    {
+      "rule_id": "TIER-A+",
+      "category": "tier",
+      "claim": "A+ 档：只做 A+ 机会、按正常仓位执行，目标看向外部 DOL（4H/1H 串起来且走势配合时可抱更大单子拿外部流动性）。",
+      "rule_strength": "主观",
+      "status": "verified",
+      "decision_eligible": true,
+      "required_evidence": "AF 条件核对结果；目标层级（外部 DOL）；仓位计划",
+      "citations": [
+        {
+          "source_id": "XS-NOTION-18",
+          "file": "18 - Prop Firm｜新手篇：从买号到第一笔出金.md",
+          "locator": "§Prop Firm｜新手篇：从买号到第一笔出金 L16-L16",
+          "quote": "靠的是只做你的 A+ 机会，不做 B 级单，而不是靠加仓。"
+        },
+        {
+          "source_id": "XS-V07",
+          "file": "V07.md",
+          "locator": "[00:24:31] @char:70–85",
+          "quote": "就是4小时和1小时完全的串起来"
+        },
+        {
+          "source_id": "XS-V07",
+          "file": "V07.md",
+          "locator": "[00:24:31] @char:94–122",
+          "quote": "你希望的是你可以去抱一个更大的单子去拿到一个外部的流动性"
+        },
+        {
+          "source_id": "XS-BOOK-05",
+          "file": "05_第五章_入场模型与A+分级.md",
+          "locator": "§5.5 L128-L128",
+          "quote": "正常仓位，目标外部 DOL"
+        },
+        {
+          "source_id": "XS-BOOK-05",
+          "file": "05_第五章_入场模型与A+分级.md",
+          "locator": "§5.5 L132-L132",
+          "quote": "分级不是固定公式，而是对条件数量的主观评估；关键是**只做自己最有把握的那一档**。"
+        }
+      ],
+      "notes": "分档为主观评估，需人工判断。"
+    },
+    {
+      "rule_id": "TIER-A-",
+      "category": "tier",
+      "claim": "A- 档：降低仓位，目标只做内部流动性；4H/1H 穿不起来、方向看不出来时，只做快的内部流动性机会。",
+      "rule_strength": "主观",
+      "status": "verified",
+      "decision_eligible": true,
+      "required_evidence": "4H/1H 对齐度；仓位调整记录；目标为内部流动性的依据",
+      "citations": [
+        {
+          "source_id": "XS-V07",
+          "file": "V07.md",
+          "locator": "[00:04:22] @char:0–30",
+          "quote": "4小时1小时15分钟他们穿不起来他们不是一起的你看不出来方向"
+        },
+        {
+          "source_id": "XS-V07",
+          "file": "V07.md",
+          "locator": "[00:04:50] @char:0–27",
+          "quote": "那你希望你的这个目标是在内部流动性而不是放在外部流动性"
+        },
+        {
+          "source_id": "XS-V32",
+          "file": "V32.md",
+          "locator": "[00:20:16] @char:28–59",
+          "quote": "你正常的仓位是5 MNQ那我这个时候我就用一个我就用一张MNQ"
+        },
+        {
+          "source_id": "XS-L02",
+          "file": "L02.md",
+          "locator": "[01:01:40] @char:133–145",
+          "quote": "这种难做的日子你就减仓位"
+        },
+        {
+          "source_id": "XS-BOOK-05",
+          "file": "05_第五章_入场模型与A+分级.md",
+          "locator": "§5.5 L129-L129",
+          "quote": "降低仓位，目标内部流动性"
+        }
+      ],
+      "notes": "分档为主观评估，需人工判断；「降低仓位」由 V32 宽止损降仓、L02 难做日子减仓佐证。"
+    },
+    {
+      "rule_id": "TIER-B",
+      "category": "tier",
+      "claim": "B 及以下：不做；只做 A+ 机会，不做 B 级单。",
+      "rule_strength": "主观",
+      "status": "verified",
+      "decision_eligible": true,
+      "required_evidence": "条件核对结果低于 A- 的记录；是否放弃交易",
+      "citations": [
+        {
+          "source_id": "XS-NOTION-18",
+          "file": "18 - Prop Firm｜新手篇：从买号到第一笔出金.md",
+          "locator": "§Prop Firm｜新手篇：从买号到第一笔出金 L16-L16",
+          "quote": "靠的是只做你的 A+ 机会，不做 B 级单，而不是靠加仓。"
+        },
+        {
+          "source_id": "XS-L04",
+          "file": "L04.md",
+          "locator": "[00:23:44] @char:2–28",
+          "quote": "你只做A+的setup你懂我意思吗只做A+的不要乱做"
+        },
+        {
+          "source_id": "XS-BOOK-05",
+          "file": "05_第五章_入场模型与A+分级.md",
+          "locator": "§5.5 L130-L130",
+          "quote": "**B 及以下**：不做。"
+        }
+      ],
+      "notes": "分档为主观评估，需人工判断。"
+    },
+    {
+      "rule_id": "IFVG-1",
+      "category": "ifvg",
+      "claim": "IFVG 成立条件：一根 K 线以实体完整收盘反向穿过原 FVG（看跌缺口被收上去变支撑，看涨缺口被收下来变阻力）；只认收盘，盘中插针不算。",
+      "rule_strength": "硬性",
+      "status": "verified",
+      "decision_eligible": true,
+      "required_evidence": "原 FVG 边界、反向收盘 K 线与收盘价",
+      "citations": [
+        {
+          "source_id": "XS-NOTION-13",
+          "file": "13 - 交易模型——IFVG入场模型.md",
+          "locator": "§交易模型——IFVG入场模型 L37-L37",
+          "quote": "FVG 被反向收盘穿过之后，角色发生互换"
+        },
+        {
+          "source_id": "XS-NOTION-13",
+          "file": "13 - 交易模型——IFVG入场模型.md",
+          "locator": "§交易模型——IFVG入场模型 L42-L42",
+          "quote": "我们只认收盘，不认插针"
+        },
+        {
+          "source_id": "XS-NOTION-13",
+          "file": "13 - 交易模型——IFVG入场模型.md",
+          "locator": "§交易模型——IFVG入场模型 L39-L39",
+          "quote": "一根独立的扩张 K 线"
+        },
+        {
+          "source_id": "XS-BOOK-05",
+          "file": "05_第五章_入场模型与A+分级.md",
+          "locator": "§5.1 L17-L17",
+          "quote": "FVG 被实体反向突破，收盘变成 IFVG"
+        }
+      ]
+    },
+    {
+      "rule_id": "IFVG-2",
+      "category": "ifvg",
+      "claim": "IFVG 前提条件：孤立的 IFVG 低概率；成立前最好先有一次流动性清扫并进入 HTF PD array，穿过缺口那根 K 线要有力（吞没式大实体），最好伴随 V 型反转。",
+      "rule_strength": "建议",
+      "status": "verified",
+      "decision_eligible": true,
+      "required_evidence": "清扫位置、HTF PDA、位移 K 线实体、是否 V 型",
+      "citations": [
+        {
+          "source_id": "XS-NOTION-13",
+          "file": "13 - 交易模型——IFVG入场模型.md",
+          "locator": "§交易模型——IFVG入场模型 L54-L54",
+          "quote": "一个孤立的 IFVG 是低概率的。"
+        },
+        {
+          "source_id": "XS-NOTION-13",
+          "file": "13 - 交易模型——IFVG入场模型.md",
+          "locator": "§交易模型——IFVG入场模型 L55-L55",
+          "quote": "成立之前最好先有一次扫流动性"
+        },
+        {
+          "source_id": "XS-NOTION-13",
+          "file": "13 - 交易模型——IFVG入场模型.md",
+          "locator": "§交易模型——IFVG入场模型 L56-L56",
+          "quote": "穿过缺口那根 K 线要「猛」——吞没式的大实体收盘，而不是磨磨蹭蹭的小阳小阴。"
+        },
+        {
+          "source_id": "XS-NOTION-13",
+          "file": "13 - 交易模型——IFVG入场模型.md",
+          "locator": "§交易模型——IFVG入场模型 L57-L57",
+          "quote": "好的 inversion 往往伴随一个 V 型反转"
+        }
+      ]
+    },
+    {
+      "rule_id": "IFVG-3",
+      "category": "ifvg",
+      "claim": "IFVG 入场时机：反转收盘当下就进，不等回踩；需要回踩才说明不够强，代价是入场位可能偏差，优点是不错过最强行情。",
+      "rule_strength": "硬性",
+      "status": "verified",
+      "decision_eligible": true,
+      "required_evidence": "IFVG 收盘确认时点与入场价；是否等待回踩",
+      "citations": [
+        {
+          "source_id": "XS-NOTION-13",
+          "file": "13 - 交易模型——IFVG入场模型.md",
+          "locator": "§交易模型——IFVG入场模型 L66-L66",
+          "quote": "反转收盘当下就进"
+        },
+        {
+          "source_id": "XS-NOTION-13",
+          "file": "13 - 交易模型——IFVG入场模型.md",
+          "locator": "§交易模型——IFVG入场模型 L67-L67",
+          "quote": "IFVG的交易模型入场核心就是发生IFVG的时候立马进场，只是有人喜欢等回踩。"
+        },
+        {
+          "source_id": "XS-NOTION-13",
+          "file": "13 - 交易模型——IFVG入场模型.md",
+          "locator": "§交易模型——IFVG入场模型 L66-L66",
+          "quote": "需要回踩,才说明它不够强。"
+        }
+      ]
+    },
+    {
+      "rule_id": "IFVG-4",
+      "category": "ifvg",
+      "claim": "IFVG 止损与失效：止损放在反转前最近的摆动高/低点（结构位）；被触碰即说明信号是假的；收盘越过 CE 或区域反复盘整不位移只是概率降低，不推荐手动止损。",
+      "rule_strength": "硬性",
+      "status": "verified",
+      "decision_eligible": true,
+      "required_evidence": "反转前摆动高/低点；止损价；CE 位置与收盘价",
+      "citations": [
+        {
+          "source_id": "XS-NOTION-13",
+          "file": "13 - 交易模型——IFVG入场模型.md",
+          "locator": "§交易模型——IFVG入场模型 L76-L76",
+          "quote": "放在反转前最近的那个摆动高/低点。"
+        },
+        {
+          "source_id": "XS-NOTION-13",
+          "file": "13 - 交易模型——IFVG入场模型.md",
+          "locator": "§交易模型——IFVG入场模型 L77-L77",
+          "quote": "如果一个换手信号真的是高概率的，那么它造出来的那个低/高点，就**不应该再被触碰**。"
+        },
+        {
+          "source_id": "XS-NOTION-13",
+          "file": "13 - 交易模型——IFVG入场模型.md",
+          "locator": "§交易模型——IFVG入场模型 L78-L78",
+          "quote": "或者在区域里反复盘整、迟迟不位移（没有 V 型），那也是逻辑被破坏的信号"
+        },
+        {
+          "source_id": "XS-NOTION-13",
+          "file": "13 - 交易模型——IFVG入场模型.md",
+          "locator": "§交易模型——IFVG入场模型 L78-L78",
+          "quote": "我非常不推荐手动止损因为这并不符合交易模型的系统"
+        }
+      ]
+    },
+    {
+      "rule_id": "IFVG-5",
+      "category": "ifvg",
+      "claim": "IFVG 目标与持仓：目标从内部流动性走向外部流动性（对面流动性池、下一个反向 FVG，或固定 2R 基准）；可不分批止盈，等待最后目标并随结构提高追踪止损。",
+      "rule_strength": "建议",
+      "status": "verified",
+      "decision_eligible": true,
+      "required_evidence": "目标位（内部/外部流动性）与 2R 基准；是否分批/追踪",
+      "citations": [
+        {
+          "source_id": "XS-NOTION-13",
+          "file": "13 - 交易模型——IFVG入场模型.md",
+          "locator": "§交易模型——IFVG入场模型 L85-L85",
+          "quote": "目标的选择，是从**内部流动性**走向**外部流动性**："
+        },
+        {
+          "source_id": "XS-NOTION-13",
+          "file": "13 - 交易模型——IFVG入场模型.md",
+          "locator": "§交易模型——IFVG入场模型 L86-L86",
+          "quote": "对面的流动性池（BSL / SSL）"
+        },
+        {
+          "source_id": "XS-NOTION-13",
+          "file": "13 - 交易模型——IFVG入场模型.md",
+          "locator": "§交易模型——IFVG入场模型 L88-L88",
+          "quote": "固定 **2R** 作为基准盈亏比"
+        },
+        {
+          "source_id": "XS-NOTION-13",
+          "file": "13 - 交易模型——IFVG入场模型.md",
+          "locator": "§交易模型——IFVG入场模型 L89-L89",
+          "quote": "策略上，我习惯不分批止盈，等待价格到最后的目标位，这个过程中我会根据结构去不停的提高我的追踪止损。"
+        },
+        {
+          "source_id": "XS-BOOK-05",
+          "file": "05_第五章_入场模型与A+分级.md",
+          "locator": "§5.7 L158-L158",
+          "quote": "TP1 内部流动性，TP2 外部 DOL"
+        }
+      ]
+    },
+    {
+      "rule_id": "CISD-1",
+      "category": "cisd",
+      "claim": "CISD 成立条件：价格以实体收盘收在关键 K 线开盘价上方或下方；若参考一串连续同向收盘 K 线，以其中第一根开盘价为标准；只认实体收盘，不是影线触及。",
+      "rule_strength": "硬性",
+      "status": "verified",
+      "decision_eligible": true,
+      "required_evidence": "关键 K 线开盘价、收盘 K 线实体位置",
+      "citations": [
+        {
+          "source_id": "XS-NOTION-14",
+          "file": "14 - 交易模型——CISD入场模型.md",
+          "locator": "§交易模型——CISD入场模型 L18-L18",
+          "quote": "的方式，收在关键 K 线开盘价的上方或下方"
+        },
+        {
+          "source_id": "XS-NOTION-14",
+          "file": "14 - 交易模型——CISD入场模型.md",
+          "locator": "§交易模型——CISD入场模型 L19-L19",
+          "quote": "如果参考的是一串连续收阳或连续收阴的 K 线，那么判断时要以这串 K 线中第一根 K 线的开盘价作为判断标准"
+        },
+        {
+          "source_id": "XS-NOTION-14",
+          "file": "14 - 交易模型——CISD入场模型.md",
+          "locator": "§交易模型——CISD入场模型 L20-L20",
+          "quote": "只有价格实体收破第一根 K 线的开盘价，才算有效成立，而不是影线触及就算"
+        }
+      ]
+    },
+    {
+      "rule_id": "CISD-2",
+      "category": "cisd",
+      "claim": "CISD 方向判定：看空 CISD 要求实体收在最近一段操纵腿下方（那段上冲进入 HTF PDA 的腿）；看多 CISD 要求实体收在最近一段操纵腿上方（那段下探进入 HTF PDA 的腿）。",
+      "rule_strength": "硬性",
+      "status": "verified",
+      "decision_eligible": true,
+      "required_evidence": "操纵腿起点/终点与 HTF PDA；收盘实体位置",
+      "citations": [
+        {
+          "source_id": "XS-NOTION-14",
+          "file": "14 - 交易模型——CISD入场模型.md",
+          "locator": "§交易模型——CISD入场模型 L13-L13",
+          "quote": "对于看空 CISD，我们希望看到价格实体收在最近一段操纵腿下方，也就是那段上冲进入更高时间框架 PD Array 的腿"
+        },
+        {
+          "source_id": "XS-NOTION-14",
+          "file": "14 - 交易模型——CISD入场模型.md",
+          "locator": "§交易模型——CISD入场模型 L14-L14",
+          "quote": "对于看多 CISD，我们希望看到价格实体收在最近一段操纵腿上方，也就是那段下探进入更高时间框架 PD Array 的腿"
+        }
+      ]
+    },
+    {
+      "rule_id": "CISD-3",
+      "category": "cisd",
+      "claim": "CISD 实操框架：流动性清扫 / HTF PDA → LTF SMT → 1m 看多 CISD 入场，止损放低点、目标外部 DOL；也可先等 5m CISD 出现，再等更低时间框架进一步确认。",
+      "rule_strength": "建议",
+      "status": "verified",
+      "decision_eligible": true,
+      "required_evidence": "清扫/HTF PDA、LTF SMT、1m/5m CISD 进场点",
+      "citations": [
+        {
+          "source_id": "XS-NOTION-14",
+          "file": "14 - 交易模型——CISD入场模型.md",
+          "locator": "§交易模型——CISD入场模型 L46-L46",
+          "quote": "流动性清扫+1H PDA → LTF SMT → 1m 看多CISD入场，"
+        },
+        {
+          "source_id": "XS-NOTION-14",
+          "file": "14 - 交易模型——CISD入场模型.md",
+          "locator": "§交易模型——CISD入场模型 L40-L40",
+          "quote": "你可以继续在 5 分钟图上操作，等下一个 5 分钟看多 CISD 出现后进场，止损放在低点，目标看外部 DOL"
+        }
+      ]
+    },
+    {
+      "rule_id": "CISD-4",
+      "category": "cisd",
+      "claim": "CISD 与 MSS 的区别：CISD 比 MSS 出现得更早，因此需要更多确认；反转时 CISD 一定会出现，而 FVG 与 MSS 并非每次反转都会形成。",
+      "rule_strength": "建议",
+      "status": "verified",
+      "decision_eligible": true,
+      "required_evidence": "CISD 与 MSS 的对比标注；额外确认条件",
+      "citations": [
+        {
+          "source_id": "XS-V01",
+          "file": "V01.md",
+          "locator": "[00:06:13] @char:53–82",
+          "quote": "它是比市场结构转换出现的更早。所以说它是需要更多的确认信号"
+        },
+        {
+          "source_id": "XS-NOTION-14",
+          "file": "14 - 交易模型——CISD入场模型.md",
+          "locator": "§交易模型——CISD入场模型 L28-L28",
+          "quote": "CISD 一定会出现"
+        },
+        {
+          "source_id": "XS-NOTION-14",
+          "file": "14 - 交易模型——CISD入场模型.md",
+          "locator": "§交易模型——CISD入场模型 L28-L28",
+          "quote": "而 FVG 和MSS并不是每一次反转都会形成"
+        },
+        {
+          "source_id": "XS-BOOK-05",
+          "file": "05_第五章_入场模型与A+分级.md",
+          "locator": "§5.3 L62-L62",
+          "quote": "CISD 比 MSS（市场结构转变）出现得更早，因此需要更多确认。"
+        }
+      ]
+    },
+    {
+      "rule_id": "CISD-5",
+      "category": "cisd",
+      "claim": "CISD 止损与失效：看多 CISD 止损放在最近低点（发生 CISD 那一串多头 K 线的低点）；高概率 CISD 产生的低/高点不应再被触碰。",
+      "rule_strength": "硬性",
+      "status": "verified",
+      "decision_eligible": true,
+      "required_evidence": "止损位（最近低点/结构位）与失效条件",
+      "citations": [
+        {
+          "source_id": "XS-NOTION-14",
+          "file": "14 - 交易模型——CISD入场模型.md",
+          "locator": "§交易模型——CISD入场模型 L50-L50",
+          "quote": "看多CISD入场止损位：放在最近的低点，也就是发生CISD那一连串的多头k线组成的低点。"
+        },
+        {
+          "source_id": "XS-NOTION-14",
+          "file": "14 - 交易模型——CISD入场模型.md",
+          "locator": "§交易模型——CISD入场模型 L50-L50",
+          "quote": "如果一个CISD真的是高概率，那么它产生的低/高点就不应该再被触碰。"
+        }
+      ]
+    },
+    {
+      "rule_id": "RISK-1",
+      "category": "risk",
+      "claim": "风险前置与仓位：开单前先定可接受的亏损与计划风险；仓位按风险预算 ÷（每单位在计划止损距离上的损失 + 成本）向下取整；最小数量仍超预算就放弃，不为凑仓位缩短失效距离。",
+      "rule_strength": "硬性",
+      "status": "verified",
+      "decision_eligible": true,
+      "required_evidence": "账户风险预算、止损距离、每点价值、成本与计算出的合约数",
+      "citations": [
+        {
+          "source_id": "XS-V01",
+          "file": "V01.md",
+          "locator": "[00:00:26] @char:95–119",
+          "quote": "进场之前我定好了亏多少,这就是我可以接受的亏损。"
+        },
+        {
+          "source_id": "XS-NOTION-08",
+          "file": "08 - 04 交易系统、风险管理与验证.md",
+          "locator": "§04 交易系统、风险管理与验证 L95-L95",
+          "quote": "可用数量 ≈ 风险预算 ÷（每单位在计划止损距离上的损失 + 每单位预计成本）"
+        },
+        {
+          "source_id": "XS-NOTION-08",
+          "file": "08 - 04 交易系统、风险管理与验证.md",
+          "locator": "§04 交易系统、风险管理与验证 L22-L22",
+          "quote": "即使出现 A，也要检查入场到失效位置的距离、计划风险、交易成本和允许的数量。如果最小数量仍超出预算，放弃。"
+        },
+        {
+          "source_id": "XS-NOTION-08",
+          "file": "08 - 04 交易系统、风险管理与验证.md",
+          "locator": "§04 交易系统、风险管理与验证 L96-L96",
+          "quote": "数量需要按产品允许的最小单位向下取整"
+        },
+        {
+          "source_id": "XS-NOTION-08",
+          "file": "08 - 04 交易系统、风险管理与验证.md",
+          "locator": "§04 交易系统、风险管理与验证 L98-L98",
+          "quote": "不能仅为了把数量塞进预算而随意缩短逻辑上的失效距离。"
+        }
+      ]
+    },
+    {
+      "rule_id": "RISK-2",
+      "category": "risk",
+      "claim": "止损位置：放在前提失效的结构位（最近结构高低点/摆动点，或 OB）；基于结构而非金额、固定点数或随便的位置；大止损不等于坏交易。",
+      "rule_strength": "硬性",
+      "status": "verified",
+      "decision_eligible": true,
+      "required_evidence": "结构高低点/OB、止损价与失效逻辑",
+      "citations": [
+        {
+          "source_id": "XS-NOTION-13",
+          "file": "13 - 交易模型——IFVG入场模型.md",
+          "locator": "§交易模型——IFVG入场模型 L75-L75",
+          "quote": "那个「价格一旦打到这,我整套反转/延续的逻辑就被违反了」的地方。"
+        },
+        {
+          "source_id": "XS-NOTION-13",
+          "file": "13 - 交易模型——IFVG入场模型.md",
+          "locator": "§交易模型——IFVG入场模型 L76-L76",
+          "quote": "放在反转前最近的那个摆动高/低点。"
+        },
+        {
+          "source_id": "XS-BOOK-06",
+          "file": "06_第六章_风险管理与持仓管理.md",
+          "locator": "§6.2 L40-L40",
+          "quote": "有时他会用 OB 代替极点作为止损"
+        },
+        {
+          "source_id": "XS-V23",
+          "file": "V23.md",
+          "locator": "[00:09:00] @char:10–53",
+          "quote": "你的止损不应该是基于金额它也不应该是一个随便的止损或者固定的点数它应该是基于结构去定损"
+        },
+        {
+          "source_id": "XS-V01",
+          "file": "V01.md",
+          "locator": "[00:09:27] @char:66–87",
+          "quote": "大止损并不代表说是你这个单子的进场进场不好"
+        },
+        {
+          "source_id": "XS-NOTION-14",
+          "file": "14 - 交易模型——CISD入场模型.md",
+          "locator": "§交易模型——CISD入场模型 L50-L50",
+          "quote": "如果一个CISD真的是高概率，那么它产生的低/高点就不应该再被触碰。"
+        }
+      ]
+    },
+    {
+      "rule_id": "RISK-3",
+      "category": "risk",
+      "claim": "保本与移动止损时机：只有出现新的被保护摆动高/低点并支持调整时，才移动止损；不能仅因价格朝有利方向运行就把止损移到保本位，也不能每次回撤一点就移动。",
+      "rule_strength": "硬性",
+      "status": "verified",
+      "decision_eligible": true,
+      "required_evidence": "新形成的被保护摆动高/低点、止损调整记录",
+      "citations": [
+        {
+          "source_id": "XS-NOTION-16",
+          "file": "16 - 如何正确的使用Trailing Stop Loss（追踪止损）.md",
+          "locator": "§如何正确的使用Trailing Stop Loss（追踪止损） L32-L32",
+          "quote": "每一次看到价格回撤一点点就开始移动止损是绝对不行的。"
+        },
+        {
+          "source_id": "XS-NOTION-16",
+          "file": "16 - 如何正确的使用Trailing Stop Loss（追踪止损）.md",
+          "locator": "§如何正确的使用Trailing Stop Loss（追踪止损） L53-L53",
+          "quote": "不能仅仅因为价格已经朝有利于持仓的方向运行，就把止损移到保本位。"
+        },
+        {
+          "source_id": "XS-NOTION-16",
+          "file": "16 - 如何正确的使用Trailing Stop Loss（追踪止损）.md",
+          "locator": "§如何正确的使用Trailing Stop Loss（追踪止损） L53-L53",
+          "quote": "只有当价格形成了一个新的被保护摆动点，并且该摆动点支持你调整止损时，才应该移动止损。"
+        }
+      ]
+    },
+    {
+      "rule_id": "RISK-4",
+      "category": "risk",
+      "claim": "追踪止损 vs 直接止盈：先看当日波动已走了多少、距离流动性目标还有多少空间；行情早期且空间充足时随被保护摆动点逐步移动，已走很多、目标在附近或临近收盘则直接止盈。",
+      "rule_strength": "建议",
+      "status": "verified",
+      "decision_eligible": true,
+      "required_evidence": "当日已走波幅、距 DOL 剩余空间、当前时间",
+      "citations": [
+        {
+          "source_id": "XS-NOTION-16",
+          "file": "16 - 如何正确的使用Trailing Stop Loss（追踪止损）.md",
+          "locator": "§如何正确的使用Trailing Stop Loss（追踪止损） L41-L41",
+          "quote": "距离流动性目标还有多少空间？"
+        },
+        {
+          "source_id": "XS-NOTION-16",
+          "file": "16 - 如何正确的使用Trailing Stop Loss（追踪止损）.md",
+          "locator": "§如何正确的使用Trailing Stop Loss（追踪止损） L42-L42",
+          "quote": "如果进场发生在行情早期，而且当天仍有充足的波动空间，那么随着新的被保护摆动点形成而逐步移动止损是合理的"
+        },
+        {
+          "source_id": "XS-NOTION-16",
+          "file": "16 - 如何正确的使用Trailing Stop Loss（追踪止损）.md",
+          "locator": "§如何正确的使用Trailing Stop Loss（追踪止损） L43-L43",
+          "quote": "相反，如果价格已经走了很多、目标就在价格附近或者在即将收盘的时候就不应该使用追踪止损而应该直接止盈。"
+        }
+      ]
+    },
+    {
+      "rule_id": "RISK-5",
+      "category": "risk",
+      "claim": "目标与止盈管理：目标从内部流动性走向外部 DOL，固定 2R 作为基准盈亏比；CISD 建议 1R 推保本、剩余等目标 DOL，不推荐分批止盈。",
+      "rule_strength": "建议",
+      "status": "verified",
+      "decision_eligible": true,
+      "required_evidence": "TP1/TP2、2R 基准、保本触发位、是否分批",
+      "citations": [
+        {
+          "source_id": "XS-NOTION-13",
+          "file": "13 - 交易模型——IFVG入场模型.md",
+          "locator": "§交易模型——IFVG入场模型 L85-L85",
+          "quote": "目标的选择，是从**内部流动性**走向**外部流动性**："
+        },
+        {
+          "source_id": "XS-NOTION-13",
+          "file": "13 - 交易模型——IFVG入场模型.md",
+          "locator": "§交易模型——IFVG入场模型 L88-L88",
+          "quote": "固定 **2R** 作为基准盈亏比"
+        },
+        {
+          "source_id": "XS-NOTION-13",
+          "file": "13 - 交易模型——IFVG入场模型.md",
+          "locator": "§交易模型——IFVG入场模型 L89-L89",
+          "quote": "策略上，我习惯不分批止盈，等待价格到最后的目标位，这个过程中我会根据结构去不停的提高我的追踪止损。"
+        },
+        {
+          "source_id": "XS-NOTION-14",
+          "file": "14 - 交易模型——CISD入场模型.md",
+          "locator": "§交易模型——CISD入场模型 L51-L51",
+          "quote": "我自己是推荐在1R推保本，剩下的等价格到目标DOL，这样利润最大化。"
+        },
+        {
+          "source_id": "XS-NOTION-14",
+          "file": "14 - 交易模型——CISD入场模型.md",
+          "locator": "§交易模型——CISD入场模型 L51-L51",
+          "quote": "分批止盈我个人是真的非常不推荐"
+        },
+        {
+          "source_id": "XS-BOOK-05",
+          "file": "05_第五章_入场模型与A+分级.md",
+          "locator": "§5.7 L158-L158",
+          "quote": "TP1 内部流动性，TP2 外部 DOL"
+        }
+      ]
+    },
+    {
+      "rule_id": "RISK-6",
+      "category": "risk",
+      "claim": "高波动与失效处理：波动大、止损宽时降低仓位；失效后不因为「再等一下可能回来」扩大允许损失。",
+      "rule_strength": "建议",
+      "status": "verified",
+      "decision_eligible": true,
+      "required_evidence": "波动/止损点数、仓位调整记录、失效后的处理",
+      "citations": [
+        {
+          "source_id": "XS-V03",
+          "file": "V03.md",
+          "locator": "[00:06:21] @char:34–90",
+          "quote": "这几天的波动其实都很大很容易就是几分钟就是100多点所以说就是止损会很大大家就是需要去降低仓位去管理好自己的风险"
+        },
+        {
+          "source_id": "XS-V32",
+          "file": "V32.md",
+          "locator": "[00:20:16] @char:28–59",
+          "quote": "你正常的仓位是5 MNQ那我这个时候我就用一个我就用一张MNQ"
+        },
+        {
+          "source_id": "XS-NOTION-08",
+          "file": "08 - 04 交易系统、风险管理与验证.md",
+          "locator": "§04 交易系统、风险管理与验证 L26-L26",
+          "quote": "若失效，不因为“再等一下可能回来”扩大允许损失。"
+        }
+      ],
+      "notes": "V03 指高波动日；V32 说明宽止损时降到最小仓位。"
+    },
+    {
+      "rule_id": "REVIEW-1",
+      "category": "review",
+      "claim": "每日复盘按五步框架：流动性地图（上方 BSL / 下方 SSL 两边都标、最近未使用 HTF FVG）→ 开盘操纵 → 反转与进场模型（CISD/IFVG）→ 假想交易管理（进场位/止损位/保本触发位）→ 结果与 Delivery 评分（好/坏）。",
+      "rule_strength": "建议",
+      "status": "verified",
+      "decision_eligible": true,
+      "required_evidence": "当日 9:30 图、BSL/SSL 与 HTF FVG 标注、操纵与模型记录、假想交易进场/止损/保本位、Delivery 评分",
+      "citations": [
+        {
+          "source_id": "XS-NOTION-20",
+          "file": "20 - 复盘学习框架.md",
+          "locator": "§复盘学习框架 L7-L7",
+          "quote": "第 1 步 · 流动性地图（回到 9:30 那一刻的图）"
+        },
+        {
+          "source_id": "XS-NOTION-20",
+          "file": "20 - 复盘学习框架.md",
+          "locator": "§复盘学习框架 L10-L10",
+          "quote": "最近未使用的 HTF FVG（1H / 4H）"
+        },
+        {
+          "source_id": "XS-NOTION-20",
+          "file": "20 - 复盘学习框架.md",
+          "locator": "§复盘学习框架 L11-L11",
+          "quote": "两边都必须标。这一步的意义就是不带偏见进入美盘，做日内交易我们要保持中立的思维"
+        },
+        {
+          "source_id": "XS-NOTION-20",
+          "file": "20 - 复盘学习框架.md",
+          "locator": "§复盘学习框架 L13-L13",
+          "quote": "9:30–11:00 的主方向：上？ 下？ 震荡？"
+        },
+        {
+          "source_id": "XS-NOTION-20",
+          "file": "20 - 复盘学习框架.md",
+          "locator": "§复盘学习框架 L18-L18",
+          "quote": "出现的进场模型：CISD？IFVG？都没有"
+        },
+        {
+          "source_id": "XS-NOTION-20",
+          "file": "20 - 复盘学习框架.md",
+          "locator": "§复盘学习框架 L20-L20",
+          "quote": "价格走到哪里你会推保本以及为什么"
+        },
+        {
+          "source_id": "XS-NOTION-20",
+          "file": "20 - 复盘学习框架.md",
+          "locator": "§复盘学习框架 L23-L23",
+          "quote": "Delivery 评分：好（顺畅清晰、回踩浅）还是坏（反复震荡 / 深回踩 / 大 K 突破失败）"
+        }
+      ]
+    },
+    {
+      "rule_id": "REVIEW-2",
+      "category": "review",
+      "claim": "周复盘回答三个问题：上周的高周期前提是什么、价格最终走了哪条路径；哪些交易是系统内、哪些是系统外、系统外为何发生；下周的三种情景是什么、先扫上/先扫下各自怎么做。",
+      "rule_strength": "建议",
+      "status": "unverified",
+      "decision_eligible": false,
+      "required_evidence": "一周交易日志、周复盘记录、下周情景计划",
+      "citations": [
+        {
+          "source_id": "XS-BOOK-10",
+          "file": "10_第十章_复盘与一致性.md",
+          "locator": "§10.1 L15-L15",
+          "quote": "上周的高周期前提是什么？"
+        },
+        {
+          "source_id": "XS-BOOK-10",
+          "file": "10_第十章_复盘与一致性.md",
+          "locator": "§10.1 L16-L16",
+          "quote": "哪些交易是系统内？哪些是系统外？"
+        },
+        {
+          "source_id": "XS-BOOK-10",
+          "file": "10_第十章_复盘与一致性.md",
+          "locator": "§10.1 L17-L17",
+          "quote": "下周的三种情景是什么？"
+        }
+      ],
+      "notes": "仅《课本》§10.1 编者归纳（引 XS-V34/V01/V02），修复版文字稿回源未见逐字「三问」表述；按未回源处理，不用于判定。"
+    },
+    {
+      "rule_id": "REVIEW-3",
+      "category": "review",
+      "claim": "复盘观看价格展示的剧本，而不是给价格写剧本并期待它照做；要看价格想做什么，而不是你认为价格想做什么。",
+      "rule_strength": "建议",
+      "status": "verified",
+      "decision_eligible": true,
+      "required_evidence": "复盘记录是否基于价格实际反应而非主观剧本",
+      "citations": [
+        {
+          "source_id": "XS-V34",
+          "file": "V34.md",
+          "locator": "[00:00:27] @char:105–129",
+          "quote": "你要看的是价格想做什么 而不是你认为价格想做什么"
+        },
+        {
+          "source_id": "XS-V02",
+          "file": "V02.md",
+          "locator": "[00:10:09] @char:135–160",
+          "quote": "你需要去看价格在做什么,而不是你去给价格写一个剧本"
+        }
+      ]
+    },
+    {
+      "rule_id": "REVIEW-4",
+      "category": "review",
+      "claim": "合格复盘的最低要求：写清大周期分析如何建立偏见、如何应用到小周期、为何在此位置入场、止损理由与问题出在哪里、持仓过程中的情绪、有没有可以改进的地方；不能只写一两句入场与止损。",
+      "rule_strength": "建议",
+      "status": "verified",
+      "decision_eligible": true,
+      "required_evidence": "复盘文本含大周期偏见、小周期应用、入场理由、止损理由、情绪、改进项",
+      "citations": [
+        {
+          "source_id": "XS-V14",
+          "file": "V14.md",
+          "locator": "[00:46:31] @char:23–46",
+          "quote": "你需要包含进去自己的大周期的分析如何建立的偏见"
+        },
+        {
+          "source_id": "XS-V14",
+          "file": "V14.md",
+          "locator": "[00:46:31] @char:59–75",
+          "quote": "你是如何把它运用到小周期里面去的"
+        },
+        {
+          "source_id": "XS-V14",
+          "file": "V14.md",
+          "locator": "[00:46:31] @char:7–23",
+          "quote": "你都不可能只是只是写着一两句话的"
+        },
+        {
+          "source_id": "XS-V14",
+          "file": "V14.md",
+          "locator": "[00:46:58] @char:49–59",
+          "quote": "有没有可以改进的地方"
+        },
+        {
+          "source_id": "XS-V14",
+          "file": "V14.md",
+          "locator": "[00:46:58] @char:36–47",
+          "quote": "然后记录一下自己的情绪"
+        },
+        {
+          "source_id": "XS-V14",
+          "file": "V14.md",
+          "locator": "[00:46:58] @char:90–102",
+          "quote": "赚钱的单子不代表你做的好"
+        },
+        {
+          "source_id": "XS-BOOK-10",
+          "file": "10_第十章_复盘与一致性.md",
+          "locator": "§10.2 L63-L63",
+          "quote": "大周期分析：偏见是怎么建立的？"
+        },
+        {
+          "source_id": "XS-BOOK-10",
+          "file": "10_第十章_复盘与一致性.md",
+          "locator": "§10.2 L65-L65",
+          "quote": "为什么在这个位置入场？"
+        }
+      ]
+    },
+    {
+      "rule_id": "REVIEW-5",
+      "category": "review",
+      "claim": "过程与结果分开评价：按规则止损的亏损进入样本，不必马上给模型增加过滤条件；违规后碰巧盈利也应记录偏离。",
+      "rule_strength": "建议",
+      "status": "verified",
+      "decision_eligible": true,
+      "required_evidence": "交易日志、违规/偏离记录、规则内亏损样本",
+      "citations": [
+        {
+          "source_id": "XS-NOTION-08",
+          "file": "08 - 04 交易系统、风险管理与验证.md",
+          "locator": "§04 交易系统、风险管理与验证 L30-L30",
+          "quote": "如果按规则止损，这次损失应进入样本，不必马上给模型增加一个过滤条件。"
+        },
+        {
+          "source_id": "XS-NOTION-08",
+          "file": "08 - 04 交易系统、风险管理与验证.md",
+          "locator": "§04 交易系统、风险管理与验证 L30-L30",
+          "quote": "如果违规后碰巧盈利，也应记录偏离。"
+        },
+        {
+          "source_id": "XS-V01",
+          "file": "V01.md",
+          "locator": "[00:11:22] @char:99–117",
+          "quote": "好单从来不等于赚钱,赚钱只是一个结果"
+        }
+      ]
+    }
+  ]
+}
