@@ -1,0 +1,6 @@
+trade_id,symbol,side,entry_time,entry_price,exit_time,exit_price,quantity,stop_price,fees,notes
+SYN-DEMO-0001,NQZ30,LONG,2030-01-15T14:30:00Z,21500.25,2030-01-15T14:48:00Z,21520.25,1,21490.25,2.10,synthetic demo row - long after sweep and IFVG close
+SYN-DEMO-0002,NQZ30,SHORT,2030-01-16T15:10:00Z,21540.00,2030-01-16T15:42:00Z,21550.00,1,21550.00,2.10,synthetic demo row - stopped at planned stop
+SYN-DEMO-0003,ESZ30,LONG,2030-02-03T14:45:00Z,5420.50,2030-02-03T15:20:00Z,5432.50,2,5416.50,4.20,synthetic demo row - target hit at external DOL
+SYN-DEMO-0004,MNQZ30,LONG,2030-02-11T14:35:00Z,21800.00,2030-02-11T15:05:00Z,21815.00,1,,2.10,synthetic demo row - stop price missing in source record
+SYN-DEMO-0005,ESZ30,SHORT,2030-02-18T15:00:00Z,5440.00,2030-02-18T15:25:00Z,5432.00,1,5446.00,2.10,synthetic demo row - short with recorded stop

@@ -1,0 +1,15 @@
+== QA EXTRA checks E1-E13: cwd=<REPO> make_available=False XINSHEN_CORPUS_DIR=unset ==
+E1 PASS full pytest passed=586 skipped=0 failed=0 errors=0 rc=0 (baseline expectation 584; actual 586)
+E2 PASS hostile env new tests passed=97 skipped=0 failed=0 rc=0
+E3 PASS evals/run_all.py --suite schema rc=0 tail='schema self-check OK (2 files)'
+E4 PASS 6 CLI --help rc=0 with frozen flags; validate_skill text/json PASS (11 checks); 6 mutants rc=1 with expected [FAIL] ids
+E5 PASS entry/history/teach wrapper == direct CLI byte-for-byte + stdout; S3/R1/R2/R3 routes 4/4; errors 2/2; repo_root degradation 5/5; no network/LLM tokens
+E6 PASS install: INSTALLED/UNCHANGED(mtime kept)/target_conflict/force-only-replaces/DRY_RUN x3/json x4/missing_target/bad_target(repo+file+symlink)/HOME~ display/repo unchanged
+E7 PASS demo unset+hostile: 5 files == repo examples/demo (3-way byte-equal); --check PASS; DEMO_OUT honored; errors bad_out_dir x3/bad_argument/demo_failed/repo_root_not_found; 0 repo/data changes
+E8 PASS matrix rows present; S3/R1/R2/R3 routed via SKILL.md sample questions 4/4 match; S1/S2 matrix rows + scripts present
+E9 PASS parse_ledger 5/5 open=[] fees=12.60 net=1817.4; entry 38 findings rubric-members 100%; history 3 trades rubric-members 100%; TQ-02 partial+unsupported+素材未覆盖; 5 demo md == direct API renders; CitationValidator instances=117 unique=83 valid=83 invalid=0 ratio=1.0000 bad_reasons={}
+E10 PASS pending union files=248 scanned=247 skipped_binary=1 problems=0; data_pending=0; data/index.sqlite tracked=False
+E11 PASS skill.md lines=264 h2=10/10 kw=42/42; demo.md lines=165 h2=9/9 kw=41/41; 21 files banned_literals=0 iso_violations=0 local_path_email_cred=0; 2026- hits={'tests/test_demo.py': 2} (test negative-assertion only); demo+usage disclaimers ok
+E12 PASS validate_skill text/json 2x identical; run_teach 2x identical; run_entry_review 2x identical; demo --check 2x identical PASS
+E13 PASS QA evidence self-check scanned=2 violations=0 report_present=False excluded_current_log=True
+== EXTRA SUMMARY: total=13 passed=13 failed=0 ==
