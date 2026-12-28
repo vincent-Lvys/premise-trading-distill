@@ -135,3 +135,10 @@ cases=10 matched=10/10
 == /tmp/qa_cit_final.json summary:
 schema_version=1.0 total=10 matched=10 all_match=True
 == EXIT: 0
+
+===== POSTWRITE-C9-2: sanity re-check after test-report edits for EXTRA-E3 (final) (C9 only, same C9 block from REQ §5.1) =====
+== date: 2026-12-29T03:54:52+0800
+== command: bash /tmp/iter4_c9_only.sh  (preamble + C9 block extracted verbatim from /tmp/iter4_req_qa.sh; XINSHEN_CORPUS_DIR exported, not printed)
+AC9 PASS scanned=72 violations=0
+== EXIT: 0
+== note: test-report.md 252 lines; raw dir files: C1-C8-raw.log C1-C9-final.log
