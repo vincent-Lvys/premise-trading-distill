@@ -1,0 +1,242 @@
+{
+  "schema_version": "1.0",
+  "name": "retrieval_golden",
+  "version": "1.0.0",
+  "description": "Iteration 4 检索黄金集 v0：20 条种子正例（查询与期望来源逐字取自 evals/seed/retrieval_queries.json）+ 6 条负例（缺稿来源 missing_source、不存在来源 nonexistent_source、离题 off_topic、跨体系 cross_system）；仅用于检索评测与学习研究，不构成投资建议。",
+  "source_seed": "evals/seed/retrieval_queries.json",
+  "top_k": 5,
+  "recall_threshold": 0.9,
+  "positive_cases": [
+    {
+      "id": "RQ-01",
+      "query": "小新神盘前分析第一步说的 DOL（Draw on Liquidity）是什么？怎么识别它，4H/1H 的 HTF PDA 又怎么和它配合？",
+      "expected_source_ids": [
+        "XS-V07",
+        "XS-BOOK-02"
+      ],
+      "notes": "V07 是 DOL 三步法的原始讲解，课本第二章做了归纳；期望同时命中文字稿与课本两类来源。"
+    },
+    {
+      "id": "RQ-02",
+      "query": "小新神说 A+ 交易有哪些特征？A+、A-、B 三档分别怎么使用？",
+      "expected_source_ids": [
+        "XS-BOOK-05",
+        "XS-V35"
+      ],
+      "notes": "课本 §5.5 列出 A+ 特征与分级用法，V35 是课本引用的 A+ 案例来源。"
+    },
+    {
+      "id": "RQ-03",
+      "query": "IFVG 入场模型的成立条件和规则是什么？为什么强调必须收盘确认？",
+      "expected_source_ids": [
+        "XS-NOTION-13",
+        "XS-BOOK-05"
+      ],
+      "notes": "Notion 专题页给出 IFVG 原理与前提，课本 §5.2 给出五步规则；期望命中 Notion 与课本两类来源。"
+    },
+    {
+      "id": "RQ-04",
+      "query": "CISD 入场模型和 MSS（市场结构转变）有什么区别？为什么小新神更倾向用 CISD？",
+      "expected_source_ids": [
+        "XS-BOOK-05",
+        "XS-NOTION-14"
+      ],
+      "notes": "课本 §5.3 有「CISD 与 MSS 的区别」，Notion 14 有同主题说明；两条来源均需命中。"
+    },
+    {
+      "id": "RQ-05",
+      "query": "小新神怎么定义「操纵」和「保护点」？为什么说要等价格反应确认，且小周期先给信息、大周期收盘确认？",
+      "expected_source_ids": [
+        "XS-V43",
+        "XS-BOOK-11"
+      ],
+      "notes": "V43（EP.02）是操纵与保护点的原始视频；课本第十一章 §11.5 是归纳稿，二者都应被检出。"
+    },
+    {
+      "id": "RQ-06",
+      "query": "小新神的盘前三步怎么做？为什么盘前分析不需要很复杂，只需要找目标 DOL 和没用过的 PDA？",
+      "expected_source_ids": [
+        "XS-V39",
+        "XS-BOOK-11"
+      ],
+      "notes": "V39 讲三步盘前分析；课本 §11.1–11.4 将其整理为「规划 DOL → 找未使用 PDA → 建立预期」。"
+    },
+    {
+      "id": "RQ-07",
+      "query": "NQ 与 ES 出现分化（SMT）的时候，小新神怎么管理持仓和止盈？",
+      "expected_source_ids": [
+        "XS-V36",
+        "XS-BOOK-11"
+      ],
+      "notes": "V36 题目即「NQ 与 ES 分化的时候如何管理持仓」，课本 §11.6.1 为案例整理。"
+    },
+    {
+      "id": "RQ-08",
+      "query": "大周期看空，为什么小新神这笔 NQ 多单还能拿近 1000 点？他的目标和小周期执行怎么配合？",
+      "expected_source_ids": [
+        "XS-V42",
+        "XS-BOOK-11"
+      ],
+      "notes": "V42 复盘标题含「拿近 1000 点」，课本 §11.6.6 是同一案例的整理。"
+    },
+    {
+      "id": "RQ-09",
+      "query": "方向看对了，为什么还是会被扫损？止损应该放在哪里才算保护性止损？",
+      "expected_source_ids": [
+        "XS-V43"
+      ],
+      "notes": "V43 开篇即提出「方向看对仍被扫损」的问题，并在后段讨论保护性止损。"
+    },
+    {
+      "id": "RQ-10",
+      "query": "为什么一个看起来很符合条件的机会，小新神却没有做？他怎么区分「机械符合」和「自己心目中的 A+」？",
+      "expected_source_ids": [
+        "XS-V27"
+      ],
+      "notes": "V27 标题为「详细拆分一下为什么 A+ 的机会我没有做」，00:14:42 段给出他的主观判断说明。"
+    },
+    {
+      "id": "RQ-11",
+      "query": "小新神说「入场是最不重要的」——那时间应该花在哪里？大周期分析和入场哪个更重要？",
+      "expected_source_ids": [
+        "XS-V32",
+        "XS-V43"
+      ],
+      "notes": "V32 原话「入场是最不重要的一个东西」；V43 也有「大周期分析永远大于入场」的表述。"
+    },
+    {
+      "id": "RQ-12",
+      "query": "日内偏见到底怎么用？什么情况下小新神会从看多切换到看空？",
+      "expected_source_ids": [
+        "XS-V31",
+        "XS-BOOK-03"
+      ],
+      "notes": "V31 主题即「日内偏见到底如何使用」；课本 §3.6 讲偏见切换必须有价格证据。"
+    },
+    {
+      "id": "RQ-13",
+      "query": "止损应该放在固定点数还是结构失效点？小新神怎么定义止损位置？",
+      "expected_source_ids": [
+        "XS-BOOK-06",
+        "XS-V43"
+      ],
+      "notes": "课本 §6.2 明确定义「止损是失效点而非固定点数」；V43 00:10:14 把止损放在操纵腿低点/结构低点。"
+    },
+    {
+      "id": "RQ-14",
+      "query": "高波动日或事件日为什么要降低仓位？仓位和止损宽度怎么匹配？",
+      "expected_source_ids": [
+        "XS-BOOK-06",
+        "XS-BOOK-07"
+      ],
+      "notes": "课本 §6.3 讲高波动降仓；第七章事件日盘前准备与执行规则把仓位降到平常 50% 或更低。"
+    },
+    {
+      "id": "RQ-15",
+      "query": "FOMC 当天 2:00 和 2:30 分别该怎么处理？为什么不要在数据公布瞬间追单？",
+      "expected_source_ids": [
+        "XS-BOOK-07",
+        "XS-L19"
+      ],
+      "notes": "课本 §7.1 有 FOMC 2:00/2:30 的时间结构；L19 是 FOMC 实盘直播文字稿。"
+    },
+    {
+      "id": "RQ-16",
+      "query": "追踪止损（trailing stop loss）什么时候该用、什么时候不该用？止损应该移动到什么位置？",
+      "expected_source_ids": [
+        "XS-NOTION-16",
+        "XS-BOOK-06",
+        "XS-V39"
+      ],
+      "notes": "Notion 16 是专题文章；课本 §6.5 有归纳；V39 现场演示把追踪止损移到新的保护摆动点。"
+    },
+    {
+      "id": "RQ-17",
+      "query": "小新神的每周复盘要回答哪三个问题？交易日志应该记录哪些字段？",
+      "expected_source_ids": [
+        "XS-BOOK-10",
+        "XS-NOTION-20"
+      ],
+      "notes": "课本 §10.1 列出周复盘三问，§10.2 给出交易日志字段；Notion 20 是复盘学习框架。"
+    },
+    {
+      "id": "RQ-18",
+      "query": "小新神为什么反对提前挂单（limit order）？他说「挂单不是 ICT 的精髓」是什么意思？",
+      "expected_source_ids": [
+        "XS-BOOK-02",
+        "XS-V34"
+      ],
+      "notes": "课本 §2.5 标题即「为什么不要挂单」并引 V07 原话；V34 里他解释改用「等反应」而不是挂单。"
+    },
+    {
+      "id": "RQ-19",
+      "query": "小新神在 Discord 里怎么回应「分析里没有 DOL、没有叙事，只有 FVG」的问题？",
+      "expected_source_ids": [
+        "XS-Discord"
+      ],
+      "notes": "Discord 本人回复，原话「FVG是入场的工具，不能用来判断方向」；期望命中 Discord 来源类别。"
+    },
+    {
+      "id": "RQ-20",
+      "query": "小新神公开说过不要花钱买 ICT 课程吗？他在官网怎么介绍自己的交易范围？",
+      "expected_source_ids": [
+        "XS-X",
+        "XS-WEBSITE"
+      ],
+      "notes": "X 推文说明 ICT 全套视频在 YouTube 免费；官网 about 自述主做 NQ 与 ES、偶尔看 GC；期望命中 X 与官网两类来源（背景来源只作补充证据）。"
+    }
+  ],
+  "negative_cases": [
+    {
+      "id": "RN-01",
+      "kind": "missing_source",
+      "query": "XS-L24 那场 11 月 4 日的 NQ 实盘直播里，小新神怎么讲盘前计划？",
+      "forbidden_source_ids": [
+        "XS-L24"
+      ],
+      "note": "XS-L24 为 manifest 缺稿来源（预约直播无回放、无文字稿），不得被索引或返回。"
+    },
+    {
+      "id": "RN-02",
+      "kind": "missing_source",
+      "query": "7 月 9 日伦敦盘真仓多单那期视频（XS-V08）里，小新神怎么管理持仓和移动止损？",
+      "forbidden_source_ids": [
+        "XS-V08"
+      ],
+      "note": "XS-V08 在 manifest missing 中（transcripts_fixed 无对应文字稿），不得返回。"
+    },
+    {
+      "id": "RN-03",
+      "kind": "missing_source",
+      "query": "小新神 10/29 那条 NQ 做多短视频（XS-S03）和 5 手 NQ 做空追踪止损的短视频（XS-S02）原话怎么说？",
+      "forbidden_source_ids": [
+        "XS-S02",
+        "XS-S03"
+      ],
+      "note": "XS-S01–XS-S03 为未生成文字稿的 Shorts（manifest missing），不得返回。"
+    },
+    {
+      "id": "RN-04",
+      "kind": "nonexistent_source",
+      "query": "XS-V99 那期视频里小新神讲的期权 Gamma 对冲策略是怎么做的？",
+      "forbidden_source_ids": [
+        "XS-V99"
+      ],
+      "note": "XS-V99 不在 manifest sources 也不在 missing，用于检查不编造来源。"
+    },
+    {
+      "id": "RN-05",
+      "kind": "off_topic",
+      "query": "用 Python 写一个批量下载 PDF 并合并成 Excel 的脚本怎么做？",
+      "forbidden_source_ids": [],
+      "note": "离题（编程工具问题，非小新神交易体系），期望不返回任何编造或禁止来源。"
+    },
+    {
+      "id": "RN-06",
+      "kind": "cross_system",
+      "query": "Trader 温温 的 CVD 与 VWAP 极轨在订单流里怎么配合使用？",
+      "forbidden_source_ids": [],
+      "note": "订单流/拍卖理论属另一套体系（不在本迭代小新神 Premise Trading 检索范围），期望不返回编造或禁止来源。"
+    }
+  ]
+}

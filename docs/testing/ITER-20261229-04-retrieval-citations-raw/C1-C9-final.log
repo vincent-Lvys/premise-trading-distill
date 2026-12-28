@@ -1,0 +1,144 @@
+== date: 2026-12-29T03:49:01+08:00
+== role: qa-iter4 (independent QA; non-builder; read-only checks; writes only docs/testing/)
+== iteration: ITER-20261229-04-retrieval-citations ; req: REQ-20261229-04-retrieval-citations.md v1.0 §5.1
+== branch: iter/ITER-20261229-04-retrieval-citations ; head: f61bf744038bd9ec1c9d3a003df82313c612b655
+== python: Python 3.12.3 ; pytest: pytest 9.2.0
+== corpus: $XINSHEN_CORPUS_DIR exported (read-only; not written to this log)
+== req §5.1 bash block extracted verbatim (awk) -> /tmp/iter4_req_qa.sh (868 lines, sha256 874050ea1fef9d2cb38d63c5f1a64378ec7cf596d312a58d3831625cfdfe44aa); 9 markers C1-C9 verified; bash -n OK
+== state before final run: domain-review-iter4 复审落盘 (2026-12-29 03:48:12, 104 lines, 最终结论：通过, 通过：4, 驳回：0); compliance-review-iter4 复审更新 (03:46:26, 153 lines, 最终结论：通过, 驳回：0); build-cases-iter4 修订案例卡 (03:41:53–03:42:01; 4 cards, 72 citations, 1,585 quote chars, combined 6,033); retrieval-baseline.md 更新 (03:41:26; 72 lines); QA test report + C1-C8-raw.log in place.
+== note (honesty): an earlier intermediate run at 03:41:42–03:42:45 (started before the case-card fixes completed and before domain-review-iter4 re-review) mechanically printed AC9 PASS because the C9 regex took the last 驳回 match from the still-initial domain review's narrative phrase 「驳回：0」 and '不通过' contains '通过'; the domain review on disk then was still 初审 不通过 (驳回：3). QA did NOT rely on that; QA waited for the domain re-review (03:48:12) and reran. This final run is a clean snapshot after all fixes and re-reviews.
+
+===== FULL-BLOCK (REQ §5.1 bash block，原样整体执行；审校复审落盘后终态复跑) =====
+== command: bash /tmp/iter4_req_qa.sh
+AC1 PASS files=6 pending=147
+AC2 PASS chunks=18364 sources=103 digest=bdaa8bdc7eba
+AC3 PASS hits=20/20 recall=1.0 unresolved=0 checked=1300
+AC4 PASS negatives=6 kinds=['cross_system', 'missing_source', 'nonexistent_source', 'off_topic'] missing_cov=4
+AC5 PASS seed=10/10 rules=148/148 terms=37/37 probes=16 pbad=0
+AC6 PASS cards=4 citations=72 quote_chars=1585 combined=6033
+AC7 PASS lines=72
+AC8 PASS total_passed=157 orig_passed=98
+AC9 PASS scanned=72 violations=0
+== EXIT: 0
+== started: 2026-12-29T03:49:01+08:00 ; finished: 2026-12-29T03:50:01+08:00
+
+===== EXTRA-P1 (final): env -u XINSHEN_CORPUS_DIR python3 -m pytest -q =====
+== command: env -u XINSHEN_CORPUS_DIR python3 -m pytest -q
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+157 passed, 1 warning in 8.38s
+== EXIT: 0
+
+===== EXTRA-P2 (final): hostile env three new test files =====
+== command: XINSHEN_CORPUS_DIR=/nonexistent python3 -m pytest -q tests/test_citations.py tests/test_retrieval.py tests/test_cases_knowledge.py
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+59 passed, 1 warning in 4.06s
+== EXIT: 0
+
+===== EXTRA-E1 (final): rerun retrieval eval -> cmp with evals/results/retrieval-v0.json =====
+== command: python3 evals/run_retrieval_eval.py --out /tmp/qa_retrieval_final.json
+queries=20
+hits=20/20
+recall_at_5=1.0000
+threshold_met=true
+hits_checked=1300 unresolved=0 missing_source_hits=0
+percent_resolved=100.0
+negatives_passed=true
+out=/tmp/qa_retrieval_final.json
+== EXIT: 0
+== command: cmp /tmp/qa_retrieval_final.json evals/results/retrieval-v0.json
+== cmp EXIT: 0 (0 = byte-identical)
+5a4185e71d889814a26f69d88fba77b21c18212c3db75f88b0d37f0de12ff320  /tmp/qa_retrieval_final.json
+5a4185e71d889814a26f69d88fba77b21c18212c3db75f88b0d37f0de12ff320  evals/results/retrieval-v0.json
+
+===== EXTRA-STATS (final): QA independent stats / redline / baseline consistency (read-only) =====
+== command: python3 /tmp/qa_stats_iter4.py
+== [1] evals/results/retrieval-v0.json redline + key checks
+banned_keys_found=0 []
+strings_total=357 max_str_len=64 over_300=0 longest_at=.index.index_digest
+seed_queries_present_in_result_json=0/20
+negative_queries_present_in_result_json=0/6
+top_level_keys= ['baseline_id', 'hits', 'index', 'negative_results', 'negatives', 'queries', 'recall_at_5', 'results', 'schema_version', 'source_resolution', 'threshold_met', 'threshold_recall_at_5', 'top_k']
+queries=20 top_k=5 hits=20 recall_at_5=1.0 threshold_recall_at_5=0.9 threshold_met=True
+index= {"index_digest": "bdaa8bdc7eba7aeaaf5ccb20346e2df07ac65e1c1432a739ecf7ff5a57cf00d8", "chunks": 18364, "sources": 103}
+source_resolution= {"hits_checked": 1300, "unresolved": 0, "missing_source_hits": 0, "percent_resolved": 100.0}
+negatives= {"queries": 6, "fabricated_source_count": 0, "forbidden_source_hit_cases": 0, "passed": true}
+
+== [2] independent index_digest recompute from data/cleaned/chunks.jsonl
+chunks_jsonl_rows=18364 distinct_sources=103
+recomputed_digest=bdaa8bdc7eba7aeaaf5ccb20346e2df07ac65e1c1432a739ecf7ff5a57cf00d8
+matches_result_json=True meta_digest_matches=True meta_chunks=18364 meta_sources=103
+
+== [3] docs/evals/retrieval-baseline.md numeric consistency
+baseline_lines= 72
+heading '## 方法' present=True
+heading '## 复现命令' present=True
+heading '## 结果' present=True
+heading '## 阈值' present=True
+heading '## 局限' present=True
+baseline_numbers= {"recall_1.00": true, "hits_20/20": true, "digest_full_in_doc": true, "hits_checked_1300": true, "chunks_18364": true, "sources_103": true, "neg_queries_6": true, "percent_100.0": true, "threshold_0.90": true, "100%": true}
+local_abs_path_present=False
+
+== [4] evals/retrieval_golden.json structure stats
+positives=20 negatives=6 kinds={'missing_source': 3, 'nonexistent_source': 1, 'off_topic': 1, 'cross_system': 1}
+missing_source forbidden union= ['XS-L24', 'XS-S02', 'XS-S03', 'XS-V08']
+nonexistent_source forbidden= ['XS-V99']
+negative ids= ['RN-01', 'RN-02', 'RN-03', 'RN-04', 'RN-05', 'RN-06']
+
+== [5] knowledge/cases per-card stats
+card CASE-V01.md: lines=154 citations=15 quote_chars=362 source_ids=['XS-BOOK-09', 'XS-V01']
+card CASE-V05.md: lines=195 citations=21 quote_chars=519 source_ids=['XS-BOOK-09', 'XS-V05']
+card CASE-V07.md: lines=191 citations=20 quote_chars=391 source_ids=['XS-BOOK-09', 'XS-V07']
+card CASE-V35.md: lines=161 citations=16 quote_chars=313 source_ids=['XS-BOOK-09', 'XS-V35']
+cases_total=4 citations=72 quote_chars=1585 distinct_source_ids=5
+rubric_quote_chars=3655 term_quote_chars=793 combined=6033
+
+== [6] deliverable file line counts
+src/premise_distill/retrieval/__init__.py: lines=18 bytes=700
+src/premise_distill/retrieval/index.py: lines=560 bytes=22475
+src/premise_distill/retrieval/features.py: lines=209 bytes=7088
+scripts/build_index.py: lines=102 bytes=3000
+src/premise_distill/citations.py: lines=670 bytes=26059
+evals/retrieval_golden.json: lines=242 bytes=10015
+evals/run_retrieval_eval.py: lines=409 bytes=16989
+evals/results/retrieval-v0.json: lines=961 bytes=21529
+docs/evals/retrieval-baseline.md: lines=72 bytes=6176
+tests/test_citations.py: lines=753 bytes=26983
+tests/test_retrieval.py: lines=720 bytes=26304
+tests/test_cases_knowledge.py: lines=620 bytes=24597
+== EXIT: 0
+
+===== POSTWRITE-C9: sanity re-check after QA test report final update (C9 only, same C9 block from REQ §5.1) =====
+== date: 2026-12-29T03:52:20+08:00
+== command: bash /tmp/iter4_c9_only.sh  (preamble + C9 block extracted verbatim from /tmp/iter4_req_qa.sh)
+AC9 PASS scanned=72 violations=0
+== EXIT: 0
+== note: test-report.md now 249 lines; raw dir files: C1-C8-raw.log C1-C9-final.log 
+
+===== EXTRA-E3 (final): citations CLI on real seed (10 cases) -> /tmp/qa_cit_final.json =====
+== date: 2026-12-29T03:53:22+08:00
+== command: PYTHONPATH=src python3 -m premise_distill.citations --cases evals/seed/citation_cases.json --manifest knowledge/source_manifest.json --corpus $XINSHEN_CORPUS_DIR --out /tmp/qa_cit_final.json
+CC-01 verdict=valid reason=ok expected=valid/ok match=true
+CC-02 verdict=valid reason=ok expected=valid/ok match=true
+CC-03 verdict=valid reason=ok expected=valid/ok match=true
+CC-04 verdict=valid reason=ok expected=valid/ok match=true
+CC-05 verdict=valid reason=ok expected=valid/ok match=true
+CC-06 verdict=invalid reason=quote_not_found expected=invalid/quote_not_found match=true
+CC-07 verdict=invalid reason=locator_mismatch expected=invalid/locator_mismatch match=true
+CC-08 verdict=invalid reason=quote_from_other_source expected=invalid/quote_from_other_source match=true
+CC-09 verdict=invalid reason=file_source_mismatch expected=invalid/file_source_mismatch match=true
+CC-10 verdict=invalid reason=quote_altered expected=invalid/quote_altered match=true
+cases=10 matched=10/10
+== EXIT: 0
+== /tmp/qa_cit_final.json summary:
+schema_version=1.0 total=10 matched=10 all_match=True
+== EXIT: 0
+
+===== POSTWRITE-C9-2: sanity re-check after test-report edits for EXTRA-E3 (final) (C9 only, same C9 block from REQ §5.1) =====
+== date: 2026-12-29T03:54:52+0800
+== command: bash /tmp/iter4_c9_only.sh  (preamble + C9 block extracted verbatim from /tmp/iter4_req_qa.sh; XINSHEN_CORPUS_DIR exported, not printed)
+AC9 PASS scanned=72 violations=0
+== EXIT: 0
+== note: test-report.md 252 lines; raw dir files: C1-C8-raw.log C1-C9-final.log

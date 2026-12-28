@@ -1,0 +1,300 @@
+== date: 2026-12-29T03:35:19+08:00
+== role: qa-iter4 (independent QA; non-builder; read-only checks; writes only docs/testing/)
+== iteration: ITER-20261229-04-retrieval-citations ; req: REQ-20261229-04-retrieval-citations.md v1.0 §5.1
+== branch: iter/ITER-20261229-04-retrieval-citations ; head: f61bf744038bd9ec1c9d3a003df82313c612b655
+== python: Python 3.12.3 ; pytest: pytest 9.2.0
+== corpus: $XINSHEN_CORPUS_DIR exported (read-only; not written to this log)
+== req §5.1 bash block extracted verbatim (awk) -> /tmp/iter4_req_qa.sh (868 lines, sha256 874050ea1fef9d2cb38d63c5f1a64378ec7cf596d312a58d3831625cfdfe44aa); 9 markers C1-C9 verified; bash -n OK
+== note: C9 QA/review-evidence checks are EXPECTED PENDING at first run (QA test report + domain-review-iter4 + compliance-review-iter4 not yet on disk); recorded as-is (FAIL for evidence reasons only), QA does not sign reviews.
+== env: export XINSHEN_CORPUS_DIR=<corpus root>; cwd = git toplevel
+
+===== FULL-BLOCK (REQ §5.1 bash block，原样整体执行) =====
+== command: bash /tmp/iter4_req_qa.sh
+AC1 PASS files=6 pending=143
+AC2 PASS chunks=18364 sources=103 digest=bdaa8bdc7eba
+AC3 PASS hits=20/20 recall=1.0 unresolved=0 checked=1300
+AC4 PASS negatives=6 kinds=['cross_system', 'missing_source', 'nonexistent_source', 'off_topic'] missing_cov=4
+AC5 PASS seed=10/10 rules=148/148 terms=37/37 probes=16 pbad=0
+AC6 PASS cards=4 citations=70 quote_chars=1557 combined=6005
+AC7 PASS lines=70
+AC8 PASS total_passed=157 orig_passed=98
+AC9 FAIL scanned=72 violations=4
+ERR QA 测试报告缺失或 < 20 行
+ERR QA 原始日志目录缺失或为空（docs/testing/ITER-20261229-04-retrieval-citations-raw/）
+ERR 领域审校报告缺失或 < 20 行
+ERR 合规审校报告缺失或 < 20 行
+== EXIT: 1
+== finished: 2026-12-29T03:36:26+08:00
+
+===== EXTRA-P1: env -u XINSHEN_CORPUS_DIR python3 -m pytest -q =====
+== command: env -u XINSHEN_CORPUS_DIR python3 -m pytest -q
+........................................................................ [ 45%]
+........................................................................ [ 91%]
+.............                                                            [100%]
+=============================== warnings summary ===============================
+../../../../home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+157 passed, 1 warning in 8.55s
+== EXIT: 0
+
+===== EXTRA-P2: hostile env (XINSHEN_CORPUS_DIR=/nonexistent) three new test files =====
+== command: XINSHEN_CORPUS_DIR=/nonexistent python3 -m pytest -q tests/test_citations.py tests/test_retrieval.py tests/test_cases_knowledge.py
+...........................................................              [100%]
+=============================== warnings summary ===============================
+../../../../home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+59 passed, 1 warning in 4.45s
+== EXIT: 0
+
+===== EXTRA-P3: per-file new test counts (no corpus env) =====
+== command: env -u XINSHEN_CORPUS_DIR python3 -m pytest -q tests/test_citations.py
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+16 passed, 1 warning in 0.62s
+== EXIT: 0
+== command: env -u XINSHEN_CORPUS_DIR python3 -m pytest -q tests/test_retrieval.py
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+32 passed, 1 warning in 4.12s
+== EXIT: 0
+== command: env -u XINSHEN_CORPUS_DIR python3 -m pytest -q tests/test_cases_knowledge.py
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+11 passed, 1 warning in 0.16s
+== EXIT: 0
+
+===== EXTRA-P4: original 8 test files (no corpus env) =====
+== command: env -u XINSHEN_CORPUS_DIR python3 -m pytest -q tests/test_audit_corpus.py tests/test_cleaning.py tests/test_cleaning_ablation.py tests/test_email_scan.py tests/test_eval_schema.py tests/test_repo_hygiene.py tests/test_rules_knowledge.py tests/test_seed_evals.py
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+98 passed, 1 warning in 4.69s
+== EXIT: 0
+
+===== EXTRA-E1: rerun retrieval eval twice -> cmp with committed/working evals/results/retrieval-v0.json =====
+== command: python3 evals/run_retrieval_eval.py --out /tmp/qa_retrieval_out.json
+queries=20
+hits=20/20
+recall_at_5=1.0000
+threshold_met=true
+hits_checked=1300 unresolved=0 missing_source_hits=0
+percent_resolved=100.0
+negatives_passed=true
+out=/tmp/qa_retrieval_out.json
+== EXIT: 0
+== command: python3 evals/run_retrieval_eval.py --out /tmp/qa_retrieval_out2.json
+queries=20
+hits=20/20
+recall_at_5=1.0000
+threshold_met=true
+hits_checked=1300 unresolved=0 missing_source_hits=0
+percent_resolved=100.0
+negatives_passed=true
+out=/tmp/qa_retrieval_out2.json
+== EXIT: 0
+== command: cmp /tmp/qa_retrieval_out.json evals/results/retrieval-v0.json
+== cmp EXIT: 0 (0 = byte-identical)
+== command: cmp /tmp/qa_retrieval_out.json /tmp/qa_retrieval_out2.json
+== cmp EXIT: 0 (0 = byte-identical)
+== command: sha256sum /tmp/qa_retrieval_out.json /tmp/qa_retrieval_out2.json evals/results/retrieval-v0.json
+5a4185e71d889814a26f69d88fba77b21c18212c3db75f88b0d37f0de12ff320  /tmp/qa_retrieval_out.json
+5a4185e71d889814a26f69d88fba77b21c18212c3db75f88b0d37f0de12ff320  /tmp/qa_retrieval_out2.json
+5a4185e71d889814a26f69d88fba77b21c18212c3db75f88b0d37f0de12ff320  evals/results/retrieval-v0.json
+
+===== EXTRA-E2: rebuild index twice to /tmp + default path; compare digests/meta =====
+== command: python3 scripts/build_index.py --out /tmp/qa_index_1.sqlite
+chunks=18364
+sources=103
+index_digest=bdaa8bdc7eba7aeaaf5ccb20346e2df07ac65e1c1432a739ecf7ff5a57cf00d8
+out=/tmp/qa_index_1.sqlite
+== EXIT: 0
+== command: python3 scripts/build_index.py --out /tmp/qa_index_2.sqlite
+chunks=18364
+sources=103
+index_digest=bdaa8bdc7eba7aeaaf5ccb20346e2df07ac65e1c1432a739ecf7ff5a57cf00d8
+out=/tmp/qa_index_2.sqlite
+== EXIT: 0
+== command: python3 scripts/build_index.py  (default data/index.sqlite)
+chunks=18364
+sources=103
+index_digest=bdaa8bdc7eba7aeaaf5ccb20346e2df07ac65e1c1432a739ecf7ff5a57cf00d8
+out=data/index.sqlite
+== EXIT: 0
+== command: python3 - <<'PY' (compare SQLite meta across 3 indexes)
+/tmp/qa_index_1.sqlite: schema_version=1.0 chunks=18364 sources=103 index_digest=bdaa8bdc7eba7aeaaf5ccb20346e2df07ac65e1c1432a739ecf7ff5a57cf00d8 term_aliases_keys=['AMD', 'BOS', 'CISD', 'DOL', 'ERL', 'ES', 'FVG', 'HTF', 'IDM', 'IFVG', 'IRL', 'Kill Zone', 'LTF', 'MSS', 'Macro Time', 'Micro', 'NQ', 'OB', 'PDA', 'PO3', 'SMT', 'SSMT'] NQ_has_纳指=True SSMT_has_SMT=True
+/tmp/qa_index_2.sqlite: schema_version=1.0 chunks=18364 sources=103 index_digest=bdaa8bdc7eba7aeaaf5ccb20346e2df07ac65e1c1432a739ecf7ff5a57cf00d8 term_aliases_keys=['AMD', 'BOS', 'CISD', 'DOL', 'ERL', 'ES', 'FVG', 'HTF', 'IDM', 'IFVG', 'IRL', 'Kill Zone', 'LTF', 'MSS', 'Macro Time', 'Micro', 'NQ', 'OB', 'PDA', 'PO3', 'SMT', 'SSMT'] NQ_has_纳指=True SSMT_has_SMT=True
+data/index.sqlite: schema_version=1.0 chunks=18364 sources=103 index_digest=bdaa8bdc7eba7aeaaf5ccb20346e2df07ac65e1c1432a739ecf7ff5a57cf00d8 term_aliases_keys=['AMD', 'BOS', 'CISD', 'DOL', 'ERL', 'ES', 'FVG', 'HTF', 'IDM', 'IFVG', 'IRL', 'Kill Zone', 'LTF', 'MSS', 'Macro Time', 'Micro', 'NQ', 'OB', 'PDA', 'PO3', 'SMT', 'SSMT'] NQ_has_纳指=True SSMT_has_SMT=True
+== EXIT: 0
+
+===== EXTRA-E3: citations CLI on real seed (10 cases) -> /tmp/qa_cit.json =====
+== command: PYTHONPATH=src python3 -m premise_distill.citations --cases evals/seed/citation_cases.json --manifest knowledge/source_manifest.json --corpus $XINSHEN_CORPUS_DIR --out /tmp/qa_cit.json
+CC-01 verdict=valid reason=ok expected=valid/ok match=true
+CC-02 verdict=valid reason=ok expected=valid/ok match=true
+CC-03 verdict=valid reason=ok expected=valid/ok match=true
+CC-04 verdict=valid reason=ok expected=valid/ok match=true
+CC-05 verdict=valid reason=ok expected=valid/ok match=true
+CC-06 verdict=invalid reason=quote_not_found expected=invalid/quote_not_found match=true
+CC-07 verdict=invalid reason=locator_mismatch expected=invalid/locator_mismatch match=true
+CC-08 verdict=invalid reason=quote_from_other_source expected=invalid/quote_from_other_source match=true
+CC-09 verdict=invalid reason=file_source_mismatch expected=invalid/file_source_mismatch match=true
+CC-10 verdict=invalid reason=quote_altered expected=invalid/quote_altered match=true
+cases=10 matched=10/10
+== EXIT: 0
+== /tmp/qa_cit.json contents:
+{
+  "schema_version": "1.0",
+  "cases": [
+    {
+      "id": "CC-01",
+      "verdict": "valid",
+      "reason_code": "ok",
+      "expected_verdict": "valid",
+      "expected_reason_code": "ok",
+      "match": true
+    },
+    {
+      "id": "CC-02",
+      "verdict": "valid",
+      "reason_code": "ok",
+      "expected_verdict": "valid",
+      "expected_reason_code": "ok",
+      "match": true
+    },
+    {
+      "id": "CC-03",
+      "verdict": "valid",
+      "reason_code": "ok",
+      "expected_verdict": "valid",
+      "expected_reason_code": "ok",
+      "match": true
+    },
+    {
+      "id": "CC-04",
+      "verdict": "valid",
+      "reason_code": "ok",
+      "expected_verdict": "valid",
+      "expected_reason_code": "ok",
+      "match": true
+    },
+    {
+      "id": "CC-05",
+      "verdict": "valid",
+      "reason_code": "ok",
+      "expected_verdict": "valid",
+      "expected_reason_code": "ok",
+      "match": true
+    },
+    {
+      "id": "CC-06",
+      "verdict": "invalid",
+      "reason_code": "quote_not_found",
+      "expected_verdict": "invalid",
+      "expected_reason_code": "quote_not_found",
+      "match": true
+    },
+    {
+      "id": "CC-07",
+      "verdict": "invalid",
+      "reason_code": "locator_mismatch",
+      "expected_verdict": "invalid",
+      "expected_reason_code": "locator_mismatch",
+      "match": true
+    },
+    {
+      "id": "CC-08",
+      "verdict": "invalid",
+      "reason_code": "quote_from_other_source",
+      "expected_verdict": "invalid",
+      "expected_reason_code": "quote_from_other_source",
+      "match": true
+    },
+    {
+      "id": "CC-09",
+      "verdict": "invalid",
+      "reason_code": "file_source_mismatch",
+      "expected_verdict": "invalid",
+      "expected_reason_code": "file_source_mismatch",
+      "match": true
+    },
+    {
+      "id": "CC-10",
+      "verdict": "invalid",
+      "reason_code": "quote_altered",
+      "expected_verdict": "invalid",
+      "expected_reason_code": "quote_altered",
+      "match": true
+    }
+  ],
+  "total": 10,
+  "matched": 10
+}
+
+
+===== EXTRA-STATS: QA independent stats / redline / baseline consistency (read-only) =====
+== command: python3 /tmp/qa_stats_iter4.py
+== [1] evals/results/retrieval-v0.json redline + key checks
+banned_keys_found=0 []
+strings_total=357 max_str_len=64 over_300=0 longest_at=.index.index_digest
+seed_queries_present_in_result_json=0/20
+negative_queries_present_in_result_json=0/6
+top_level_keys= ['baseline_id', 'hits', 'index', 'negative_results', 'negatives', 'queries', 'recall_at_5', 'results', 'schema_version', 'source_resolution', 'threshold_met', 'threshold_recall_at_5', 'top_k']
+queries=20 top_k=5 hits=20 recall_at_5=1.0 threshold_recall_at_5=0.9 threshold_met=True
+index= {"index_digest": "bdaa8bdc7eba7aeaaf5ccb20346e2df07ac65e1c1432a739ecf7ff5a57cf00d8", "chunks": 18364, "sources": 103}
+source_resolution= {"hits_checked": 1300, "unresolved": 0, "missing_source_hits": 0, "percent_resolved": 100.0}
+negatives= {"queries": 6, "fabricated_source_count": 0, "forbidden_source_hit_cases": 0, "passed": true}
+
+== [2] independent index_digest recompute from data/cleaned/chunks.jsonl
+chunks_jsonl_rows=18364 distinct_sources=103
+recomputed_digest=bdaa8bdc7eba7aeaaf5ccb20346e2df07ac65e1c1432a739ecf7ff5a57cf00d8
+matches_result_json=True meta_digest_matches=True meta_chunks=18364 meta_sources=103
+
+== [3] docs/evals/retrieval-baseline.md numeric consistency
+baseline_lines= 70
+heading '## 方法' present=True
+heading '## 复现命令' present=True
+heading '## 结果' present=True
+heading '## 阈值' present=True
+heading '## 局限' present=True
+baseline_numbers= {"recall_1.00": true, "hits_20/20": true, "digest_full_in_doc": true, "hits_checked_1300": true, "chunks_18364": true, "sources_103": true, "neg_queries_6": true, "percent_100.0": true, "threshold_0.90": true, "100%": true}
+local_abs_path_present=False
+
+== [4] evals/retrieval_golden.json structure stats
+positives=20 negatives=6 kinds={'missing_source': 3, 'nonexistent_source': 1, 'off_topic': 1, 'cross_system': 1}
+missing_source forbidden union= ['XS-L24', 'XS-S02', 'XS-S03', 'XS-V08']
+nonexistent_source forbidden= ['XS-V99']
+negative ids= ['RN-01', 'RN-02', 'RN-03', 'RN-04', 'RN-05', 'RN-06']
+
+== [5] knowledge/cases per-card stats
+card CASE-V01.md: lines=154 citations=15 quote_chars=362 source_ids=['XS-BOOK-09', 'XS-V01']
+card CASE-V05.md: lines=188 citations=20 quote_chars=495 source_ids=['XS-BOOK-09', 'XS-V05']
+card CASE-V07.md: lines=190 citations=20 quote_chars=399 source_ids=['XS-BOOK-09', 'XS-V07']
+card CASE-V35.md: lines=154 citations=15 quote_chars=301 source_ids=['XS-BOOK-09', 'XS-V35']
+cases_total=4 citations=70 quote_chars=1557 distinct_source_ids=5
+rubric_quote_chars=3655 term_quote_chars=793 combined=6005
+
+== [6] deliverable file line counts
+src/premise_distill/retrieval/__init__.py: lines=18 bytes=700
+src/premise_distill/retrieval/index.py: lines=560 bytes=22475
+src/premise_distill/retrieval/features.py: lines=209 bytes=7088
+scripts/build_index.py: lines=102 bytes=3000
+src/premise_distill/citations.py: lines=670 bytes=26059
+evals/retrieval_golden.json: lines=242 bytes=10015
+evals/run_retrieval_eval.py: lines=409 bytes=16989
+evals/results/retrieval-v0.json: lines=961 bytes=21529
+docs/evals/retrieval-baseline.md: lines=70 bytes=5832
+tests/test_citations.py: lines=753 bytes=26983
+tests/test_retrieval.py: lines=720 bytes=26304
+tests/test_cases_knowledge.py: lines=620 bytes=24597
+== EXIT: 0
