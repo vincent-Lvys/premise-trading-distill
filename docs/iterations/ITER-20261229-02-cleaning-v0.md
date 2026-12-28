@@ -99,3 +99,7 @@
 - `docs/reviews/ITER-20261229-02-cleaning-v0-domain-review.md`、`docs/reviews/ITER-20261229-02-cleaning-v0-compliance-review.md`
 - `docs/requirements/REQ-20261229-02-cleaning-v0.md`、`docs/iterations/ITER-20261229-02-cleaning-v0.md`
 - 本地派生层（gitignored，不提交）：`data/cleaned/segments.jsonl`、`chunks.jsonl`、`excluded.jsonl`、`manifest.json`
+
+## 交付后复核
+
+- 提交 `d14f442`（含本迭代 41 个文件）后，Leader 在提交态按 REQ §5.1 重跑 C1–C8：`POST_EXIT=0`，`AC1 PASS` … `AC8 PASS`（`pytest_passed=85 orig_passed=43 cleaning_test_files=2 scanned=48 violations=0`、`AC4 PASS scanned=48 violations=0`）；`python3 -m pytest -q` → `85 passed`；CI 同口径追踪文件隐私扫描 `TRACKED 108 PROBLEMS 0`（无禁用路径、无个人邮箱、无凭据形状）；`git ls-files` 不含 `data/`；`data/` 仅本地派生层并被 .gitignore 忽略。
