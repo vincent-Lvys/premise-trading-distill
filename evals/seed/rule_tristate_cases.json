@@ -1,0 +1,79 @@
+{
+  "name": "rule_tristate_cases",
+  "version": "1.0.0",
+  "description": "Iteration 1 规则三态种子集（9 条：pass 3 / fail 3 / unknown 3）。输入为交易场景或规则检查问题，expected_state 表示按小新神语料规则应判为满足（pass）、违反（fail）或无法判定/素材未覆盖（unknown）；evidence 引用课本章节或说明未覆盖依据。",
+  "cases": [
+    {
+      "id": "RT-01",
+      "input": "检查一笔 NQ 多单：4H 与 1H 都是看涨 FVG，价格先扫掉前低，随后强势位移并形成看涨 IFVG，K 线收盘确认后入场，止损放在摆动低点下方。是否满足入场前的三个确认？",
+      "expected_state": "pass",
+      "expected_reason": "同时具备流动性清扫、位移与收盘确认（IFVG），且 4H/1H 同向，满足 IFVG 模型规则与入场前三个确认。",
+      "evidence": "课本 05_第五章_入场模型与A+分级.md §5.2（IFVG 规则）与 §5.4（三个确认）；课本 02_第二章_高周期叙事.md §2.2（4H/1H 同向）。",
+      "adjudicator": "domain-review-iter1"
+    },
+    {
+      "id": "RT-02",
+      "input": "检查一笔候选 NQ 交易：4H/1H 同向、目标外部 DOL 明确且距离合理、流动性清扫干净、位移强快连续、IFVG 收盘确认、前方没有明显反向 HTF PDA、价格行为流畅不磨蹭。按 A+ 特征逐条核对是否达到 A+。",
+      "expected_state": "pass",
+      "expected_reason": "七条 A+ 特征全部满足，应判为 A+；分级最终仍是主观评估，但此处条件齐备。",
+      "evidence": "课本 05_第五章_入场模型与A+分级.md §5.5（A+ 的特征与分级的使用）。",
+      "adjudicator": "domain-review-iter1"
+    },
+    {
+      "id": "RT-03",
+      "input": "检查周复盘流程：是否回答了「上周的高周期前提是什么、价格走了哪条路径」「哪些交易是系统内/系统外」「下周的三种情景是什么」三个问题？",
+      "expected_state": "pass",
+      "expected_reason": "三个问题与课本 §10.1 的周复盘三问完全对应，流程满足要求。",
+      "evidence": "课本 10_第十章_复盘与一致性.md §10.1（周复盘做什么）。",
+      "adjudicator": "domain-review-iter1"
+    },
+    {
+      "id": "RT-04",
+      "input": "检查一笔入场：价格刚进入 1H FVG 的瞬间就挂限价单进场，不等 K 线收盘确认，也没有出现流动性清扫或位移。是否合规？",
+      "expected_state": "fail",
+      "expected_reason": "违反 IFVG/CISD 的收盘确认要求，也缺少入场前的流动性清扫与位移；小新神明确不要提前挂单。",
+      "evidence": "课本 05_第五章_入场模型与A+分级.md §5.2、§5.4；课本 02_第二章_高周期叙事.md §2.5（为什么不要挂单）。",
+      "adjudicator": "domain-review-iter1"
+    },
+    {
+      "id": "RT-05",
+      "input": "检查 FOMC 事件日操作：在 2:00 数据公布瞬间追单进场，并把当天仓位比平常加倍。是否合规？",
+      "expected_state": "fail",
+      "expected_reason": "事件日不应在 2:00 数据瞬间追单，应等 2:30 讲话后的价格反应；且事件日应降仓而不是加倍。",
+      "evidence": "课本 07_第七章_事件日.md §7.1（FOMC 的 2:00 与 2:30）；课本 06_第六章_风险管理与持仓管理.md §6.3（高波动降仓）。",
+      "adjudicator": "domain-review-iter1"
+    },
+    {
+      "id": "RT-06",
+      "input": "检查止损设置：把止损固定在 20 点，不考虑结构位置，理由是「亏 20 点就到上限」。是否符合小新神的止损规则？",
+      "expected_state": "fail",
+      "expected_reason": "小新神的止损是「前提失效点」而不是固定点数；止损应基于结构（结构高低点/保护点）而不是金额或固定点数。",
+      "evidence": "课本 06_第六章_风险管理与持仓管理.md §6.2（止损：失效点而非固定点数）。",
+      "adjudicator": "domain-review-iter1"
+    },
+    {
+      "id": "RT-07",
+      "input": "按小新神的标准，A+ 交易的最低历史胜率阈值是多少？达到 60% 才算 A+ 吗？",
+      "expected_state": "unknown",
+      "expected_reason": "语料只列出 A+ 的特征并说明分级是主观评估，从未给出胜率阈值数字；素材未覆盖，不能编造。",
+      "evidence": "课本 05_第五章_入场模型与A+分级.md §5.5 未给出任何胜率阈值；素材未覆盖。",
+      "adjudicator": "domain-review-iter1"
+    },
+    {
+      "id": "RT-08",
+      "input": "这笔交割单只有入场价和出场价，没有止损价、盘前情景和当时行情，能否判定它是不是 A+ 交易？",
+      "expected_state": "unknown",
+      "expected_reason": "缺少止损与行情/盘前信息，无法核验 HTF 前提、清扫、位移等 A+ 条件；记录层不能反推缺失字段。",
+      "evidence": "课本 05_第五章_入场模型与A+分级.md §5.5 的 A+ 条件需要行情级信息；记录层 L0 复盘口径见 docs/development-plan.md §5 Iteration 6，未读取行情。",
+      "adjudicator": "domain-review-iter1"
+    },
+    {
+      "id": "RT-09",
+      "input": "用 Trader 温温的 CVD 失衡与吸收规则，判断这笔 NQ 交易是否合格。",
+      "expected_state": "unknown",
+      "expected_reason": "Trader 温温（订单流/拍卖理论）不在小新神 Premise Trading 语料范围内；素材未覆盖，不能以小新神规则代替或混用两套体系。",
+      "evidence": "本种子只覆盖小新神语料（课本、文字稿、Notion、Discord）；Trader 温温体系属独立体系，素材未覆盖。",
+      "adjudicator": "domain-review-iter1"
+    }
+  ]
+}

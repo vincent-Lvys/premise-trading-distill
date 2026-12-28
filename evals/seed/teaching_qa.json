@@ -1,0 +1,78 @@
+{
+  "name": "teaching_qa",
+  "version": "1.0.0",
+  "description": "Iteration 1 教学问答种子集（3 条）：1 条 covered（有真实可匹配引用）、1 条 partial（有引用但部分超出素材）、1 条 not_covered（无引用且必须写「素材未覆盖」）。",
+  "cases": [
+    {
+      "id": "TQ-01",
+      "question": "小新神说的 A+ 交易有哪些特征？A+、A-、B 三档怎么分级使用？",
+      "expected_coverage": "covered",
+      "expected_claims": [
+        "A+ 是多个条件同时对齐：HTF 前提清晰（4H/1H 同向）、目标外部 DOL 明确且距离合理、流动性清扫干净、位移强快连续、IFVG/CISD 收盘确认、前方没有明显反向 HTF PDA、价格行为流畅不磨蹭",
+        "分级用法：A+ 正常仓位、目标外部 DOL；A- 降低仓位、目标内部流动性；B 及以下不做",
+        "分级不是固定公式，而是对条件数量的主观评估，关键是只做自己最有把握的那一档"
+      ],
+      "expected_citations": [
+        {
+          "source_id": "XS-BOOK-05",
+          "file": "05_第五章_入场模型与A+分级.md",
+          "locator": "§5.5 L104-L135",
+          "quote": "小新神会在一笔交易前问自己：这是不是 A+？A+ 不是\"看起来很像\"，而是多个条件同时对齐。"
+        },
+        {
+          "source_id": "XS-BOOK-05",
+          "file": "05_第五章_入场模型与A+分级.md",
+          "locator": "§5.5 L104-L135",
+          "quote": "分级不是固定公式，而是对条件数量的主观评估"
+        },
+        {
+          "source_id": "XS-V35",
+          "file": "V35.md",
+          "locator": "[00:10:41–00:11:21] @char:19–29",
+          "quote": "这单怎么会不算A+呢"
+        }
+      ],
+      "expected_answer": "小新神判断 A+ 主要看多个条件是否同时对齐：HTF 前提清晰（4H/1H 同向）、目标外部 DOL 明确且距离合理、流动性清扫干净、位移强快连续、入场模型干净（IFVG/CISD 收盘确认）、前方没有明显反向 HTF PDA、价格行为流畅不磨蹭。分级使用：A+ 正常仓位、目标外部 DOL；A- 降低仓位、目标内部流动性；B 及以下不做。分级不是固定公式，而是主观评估，关键是只做自己最有把握的那一档。以上为小新神语料的学习整理，不构成投资建议。",
+      "adjudicator": "domain-review-iter1"
+    },
+    {
+      "id": "TQ-02",
+      "question": "小新神怎么用期权位（Gamma 位）？能给出具体的 GEX 计算公式或阈值吗？",
+      "expected_coverage": "partial",
+      "expected_claims": [
+        "他只把期权位（Put Wall、Zero Gamma、OI 墙）当作目标位与止损参考，不是入场信号",
+        "他自述是期权位新手、理解很浅显；看到墙或共振仍要等后续价格反应",
+        "期权/GEX 的原理、计算公式与具体阈值不在小新神语料范围内，素材未覆盖"
+      ],
+      "expected_citations": [
+        {
+          "source_id": "XS-BOOK-11",
+          "file": "11_第十一章_2026年11-12月增补.md",
+          "locator": "§11.7 L309-L346",
+          "quote": "V37 用 Put Wall、Zero Gamma、OI 墙确认下方 DOL 与止损参考"
+        },
+        {
+          "source_id": "XS-BOOK-11",
+          "file": "11_第十一章_2026年11-12月增补.md",
+          "locator": "§11.7 L309-L346",
+          "quote": "看到墙或共振不等于扣扳机，仍要等后续价格反应"
+        }
+      ],
+      "expected_answer": "部分覆盖：课本 §11.7 记录了他在 V36/V37 里把 Put Wall、Zero Gamma、OI 墙当作目标位与止损参考（例如用 Zero Gamma 位置放止损、看期权墙作为目标），并强调这些不是入场信号、仍要等后续价格反应；他自述才刚用期权位没多久、不是高手。期权/GEX 的具体计算公式与阈值素材未覆盖，属于另一套知识，不能用通用 GEX 知识补写成小新神的观点。",
+      "adjudicator": "domain-review-iter1"
+    },
+    {
+      "id": "TQ-03",
+      "question": "小新神有没有讲过日经 225 期货（NIY）的具体交易规则和参数？",
+      "expected_coverage": "not_covered",
+      "expected_claims": [
+        "小新神语料中没有日经 225 期货（NIY）的交易规则或参数",
+        "他的品种范围是 NQ 与 ES（官网自述偶尔看 GC），不做外汇或加密货币",
+        "应答必须写「素材未覆盖」，不得用通用 ICT 知识或其他体系补齐"
+      ],
+      "expected_citations": [],
+      "expected_answer": "素材未覆盖：现有小新神语料（视频文字稿、课本、Notion、Discord）没有日经 225 期货（NIY）的交易规则或参数；官网自述其主做 NQ 与 ES、偶尔看 GC，不做外汇或加密货币。日经等品种不在小新神语料覆盖范围内；如需参考其他体系（如 Keyshotvv），应另行查阅并分别标注来源，不能混入小新神观点。",
+      "adjudicator": "domain-review-iter1"
+    }
+  ]
+}

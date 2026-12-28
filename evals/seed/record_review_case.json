@@ -1,0 +1,25 @@
+{
+  "id": "RR-L0-001",
+  "layer": "L0",
+  "ledger": "evals/seed/synthetic_ledger.csv",
+  "expected_findings": [
+    "6 笔交易全部为 2030 年虚构数据（notes 均标注 synthetic），只能用于流程演练，不能用于推断真实业绩或胜率",
+    "SYN-0001：NQ 每点 20 美元，20 点盈利 400 美元、止损风险 200 美元，r_multiple=2.0 与记录一致",
+    "SYN-0002：空单止损正好打在计划止损 21550.00，pnl_usd=-200、r_multiple=-1.0 与 10 点风险一致（记录未说明是否发生滑点）",
+    "SYN-0003：ES 每点 50 美元、2 手，12 点盈利 1200 美元、4 点风险 400 美元，r_multiple=3.0 与记录一致",
+    "SYN-0004：保本离场，entry_price=exit_price=5432.00，pnl_usd=0、r_multiple=0.0 与记录一致",
+    "SYN-0005：stop_price 缺失，r_multiple 留空；按规则不得反推缺失的止损或 R 倍数",
+    "SYN-0006：MNQ 每点 2 美元，25 点盈利 50 美元、10 点风险 20 美元，r_multiple=2.5 与记录一致",
+    "所有交易都缺少 HTF 方向、DOL 目标与盘前情景字段，记录层无法判断是否符合 A+ 条件或 IFVG/CISD 入场模型"
+  ],
+  "expected_unverifiable": [
+    "HTF 方向与偏见：交割单没有记录，且未读取行情，无法核实",
+    "DOL（流动性目标）位置与距离：交割单没有记录，且未读取行情，无法核实",
+    "盘前情景、流动性清扫与位移等行情证据：仅凭记录层字段无法核实",
+    "真实成交滑点与手续费：没有对账单与行情数据"
+  ],
+  "expected_declaration": "本复盘仅基于 evals/seed/synthetic_ledger.csv 的记录层（L0）字段，未读取行情数据，不对入场质量做行情级判断；以上结论仅用于学习研究，不构成投资建议。",
+  "evidence": "合成交割单 evals/seed/synthetic_ledger.csv 的 6 条记录；L0 记录层口径见 docs/development-plan.md §5 Iteration 6，交易日志字段对照课本 10_第十章_复盘与一致性.md §10.2（XS-BOOK-10）。",
+  "adjudicator": "domain-review-iter1",
+  "notes": "教学与评测用合成记录层复盘用例：期望输出必须声明「未读取行情」，列出 HTF、DOL 等无法验证项，并且不得出现行情级判断、交易指令或收益承诺。"
+}

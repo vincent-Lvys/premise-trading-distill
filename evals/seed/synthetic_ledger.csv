@@ -1,0 +1,7 @@
+trade_id,symbol,side,entry_time,entry_price,exit_time,exit_price,quantity,stop_price,pnl_usd,r_multiple,notes
+SYN-0001,NQZ30,LONG,2030-01-15T14:30:00Z,21500.25,2030-01-15T14:48:00Z,21520.25,1,21490.25,400,2.0,synthetic placeholder row - long after sweep and IFVG close
+SYN-0002,NQZ30,SHORT,2030-01-16T15:10:00Z,21540.00,2030-01-16T15:42:00Z,21550.00,1,21550.00,-200,-1.0,synthetic placeholder row - stopped out at planned stop
+SYN-0003,ESZ30,LONG,2030-02-03T14:45:00Z,5420.50,2030-02-03T15:20:00Z,5432.50,2,5416.50,1200,3.0,synthetic placeholder row - target hit at external DOL
+SYN-0004,ESZ30,SHORT,2030-02-04T15:00:00Z,5432.00,2030-02-04T15:25:00Z,5432.00,1,5437.00,0,0.0,synthetic placeholder row - breakeven exit
+SYN-0005,NQZ30,LONG,2030-02-11T14:35:00Z,21800.00,2030-02-11T15:05:00Z,21815.00,1,,300,,synthetic placeholder row - stop price missing in source record
+SYN-0006,MNQZ30,LONG,2030-02-18T14:40:00Z,22000.00,2030-02-18T15:12:00Z,22025.00,1,21990.00,50,2.5,synthetic placeholder row - micro contract sized down
