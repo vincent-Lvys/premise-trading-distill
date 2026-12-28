@@ -1,0 +1,38 @@
+# Iteration 7 QA — post-fix full run of REQ v1.2 §5.1 C1–C9 (after domain review B-1 fixes)
+# date_utc: 2026-12-28T22:26:36Z
+# branch: iter/ITER-20261229-07-tutor-v0
+# head: b447b8bc242a417c52cf8c3edf828814abf07bbe
+# command: XINSHEN_CORPUS_DIR="$XINSHEN_CORPUS_DIR" bash /tmp/iter7_req_qa.sh  (cwd: repo root)
+# REQ: docs/requirements/REQ-20261229-07-tutor-v0.md v1.2 lines=2305 sha256=b47333b8c9d4a04c61aa1ec2105c34d5bf7cc512fa3068fffe5d779ce07594bf
+# extracted script: /tmp/iter7_req_qa.sh lines=1705 sha256=4c04bf39da6171a1c361185f00243a0de9373226fd5887e3d3f3f3b1fe27cee1
+# corpus env: XINSHEN_CORPUS_DIR=<read-only corpus dir> (value not echoed)
+--- BEGIN OUTPUT ---
+== Iteration 7 ICT 教学 v0（ITER-20261229-07-tutor-v0）检查 ==
+AC1 PASS 交付物 12 件齐备；导入与 CLI 正常；依赖未变；待提交集合 0 违规
+C2 回源校验 citations=25 (corpus=on)
+AC2 PASS TQ-01/02/03 覆盖命中；expected 引用子集齐全；无公式/阈值补写；确定性 2/2
+C3 既有池 257 条/6033 字符；教学卡 61 条/1340 字符；新引文 10 条/259 字符；总量 7373/12000
+C3 corpus=on 教学卡回源 61/61 valid/ok；rubric 148/148 valid/ok
+AC3 PASS 5 张卡结构与元数据通过；预算 ≤5967/≤12000；层规则通过
+C4 RF 15/15；分列/拒答/额外探针已检查
+AC4 PASS RF 15/15 命中；0 伪造 Keyshotvv/温温引用；分列/拒答结构 100%
+AC5 PASS claim 分层与外部知识强规则通过；validate_answer 变异探针全命中；错误码/TutorError 探针通过
+C6 模板/样例/CLI/确定性已检查
+AC6 PASS 14 占位符；6 H2；样例逐字节一致；两跑字节一致；0 日期/路径
+C7 全量: passed=489 skipped=0 failed=0
+C7 原有 15 文件: passed=332 skipped=0 failed=0
+C7 新测试: passed=157 skipped=0 failed=0
+C7 hostile env: passed=157 skipped=0 failed=0
+AC7 PASS 全量 ≥357；原有 ≥332；新测试 ≥25 且 hostile env 通过；0 skipped；关键字覆盖
+AC8 PASS usage/样例 达标；公开合规扫描 95 文件 0 违规；体系隔离 0 违规；新文件禁用词字面量 0
+AC9 FAIL QA 与审校证据
+ERR AC9: 缺 QA 测试报告 docs/testing/ITER-20261229-07-tutor-v0-test-report.md
+ERR AC9: 领域 最终结论段出现「不通过」
+ERR AC9: 领域 最终结论段缺 驳回：0
+ERR AC9: 领域 全文出现 最终结论：不通过
+ERR AC9: 领域 全文出现非零 驳回：N
+ERR AC9: 不在待提交文件集合: docs/testing/ITER-20261229-07-tutor-v0-test-report.md
+== 汇总 ==
+SOME CHECKS FAILED (RC=1)
+--- END OUTPUT ---
+# EXIT_CODE: 1
