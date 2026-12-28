@@ -1,0 +1,143 @@
+===== EXTRA (final) 2026-12-29 05:21:11 CST =====
+branch=iter/ITER-20261229-06-history-review HEAD=90a8ce413da13105e9b500f10e3ffb377aaa4aac
+
+----- EXTRA-E1: env -u XINSHEN_CORPUS_DIR python3 -m pytest -q -----
+........................................................................ [ 21%]
+........................................................................ [ 43%]
+........................................................................ [ 65%]
+........................................................................ [ 86%]
+............................................                             [100%]
+=============================== warnings summary ===============================
+../../../../home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+332 passed, 1 warning in 13.84s
+E1_EXIT=0
+
+----- EXTRA-E2: hostile env tests/test_history_review.py -----
+..................................................                       [100%]
+=============================== warnings summary ===============================
+../../../../home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+50 passed, 1 warning in 1.70s
+E2_EXIT=0
+
+----- EXTRA-E3: C3 segment under unset XINSHEN_CORPUS_DIR -----
+c3_only_lines=163 c3_only_sha256=52335f3f52e4e8e6b95f83a7fa6d0ae400a31295981bff69841767033ac8736a
+C3 corpus=unset（以结构+子集校验判定）
+AC3 PASS Q1–Q8 覆盖 §10.1/§10.2；source_rule_ids REVIEW-2/REVIEW-4；引用四字段为 rubric 既有引用子集
+E3_EXIT=0
+
+----- EXTRA-E4: two CLI runs, cmp/sha256 json & md -----
+run1_exit=0 stdout=info_level=L0 trades=6 open_positions=0 did_right=5 did_wrong=1 to_confirm=18 rule_comparison=5 review_questions=8 unverifiable=9 next_checklist=17 stderr=
+run2_exit=0 stdout=info_level=L0 trades=6 open_positions=0 did_right=5 did_wrong=1 to_confirm=18 rule_comparison=5 review_questions=8 unverifiable=9 next_checklist=17 stderr=
+cmp_json_exit=0
+cmp_md_exit=0
+59e0d7ed77cba5d442b901616c49d6f178a3a580457fbf0b21d033cff8108a75  /tmp/qa6_run1.json
+59e0d7ed77cba5d442b901616c49d6f178a3a580457fbf0b21d033cff8108a75  /tmp/qa6_run2.json
+8ed907f208a2678e09463ff9bee71b786edb924b6d5535a5cd7e7e0c1d7f7605  /tmp/qa6_run1.md
+8ed907f208a2678e09463ff9bee71b786edb924b6d5535a5cd7e7e0c1d7f7605  /tmp/qa6_run2.md
+
+----- EXTRA-E5: render_history_markdown(review_history(seed)) vs sample -----
+rendered_bytes=15802 lines=158
+render_exit=0
+cmp_sample_exit=0
+8ed907f208a2678e09463ff9bee71b786edb924b6d5535a5cd7e7e0c1d7f7605  /tmp/qa6_render.md
+8ed907f208a2678e09463ff9bee71b786edb924b6d5535a5cd7e7e0c1d7f7605  examples/reports/history-review-sample.md
+
+----- EXTRA-E6: git status / hygiene / regression -----
+[git status --porcelain]
+ M src/premise_distill/review/__init__.py
+?? docs/iterations/ITER-20261229-06-history-review.md
+?? docs/requirements/REQ-20261229-06-history-review.md
+?? docs/reviews/ITER-20261229-06-history-review-compliance-review.md
+?? docs/reviews/ITER-20261229-06-history-review-domain-review.md
+?? docs/testing/ITER-20261229-06-history-review-raw/
+?? docs/testing/ITER-20261229-06-history-review-test-plan.md
+?? docs/testing/ITER-20261229-06-history-review-test-report.md
+?? docs/usage/history-review.md
+?? examples/reports/history-review-sample.md
+?? src/premise_distill/review/history_review.py
+?? templates/history-review.md
+?? tests/test_history_review.py
+[git diff --stat]
+ src/premise_distill/review/__init__.py | 31 +++++++++++++++++++++++++------
+ 1 file changed, 25 insertions(+), 6 deletions(-)
+[git diff --cached --stat]
+[pending paths: data/ or personal ledger or corpus]
+tests/fixtures/synthetic/ledger_aliases.csv
+tests/fixtures/synthetic/ledger_bad_missing_column.csv
+tests/fixtures/synthetic/ledger_fill_level.csv
+tests/fixtures/synthetic/ledger_fill_level.xlsx
+[pytest tests/test_repo_hygiene.py]
+....                                                                     [100%]
+=============================== warnings summary ===============================
+../../../../home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+4 passed, 1 warning in 0.12s
+hygiene_exit=0
+[pytest existing review/ledger tests]
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+125 passed, 1 warning in 2.82s
+[per-file counts]
+45 passed, 1 warning in 1.72s
+67 passed, 1 warning in 1.13s
+13 passed, 1 warning in 0.14s
+
+----- EXTRA-E7: independent seed/summary/record_review_case probe + fingerprints + self-check -----
+csv_math: {"trades": 6, "net_pnl_usd": 1750.0, "r_defined": 5, "r_undefined": 1, "stop_missing": ["SYN-0005"]}
+top_keys: 20 True
+summary: {"did_right": 5, "did_wrong": 1, "fail": 0, "fees_usd": 0.0, "na": 0, "net_pnl_usd": 1750.0, "next_checklist": 17, "open_positions": 0, "pass": 0, "r_defined": 5, "r_undefined": 1, "review_questions": 8, "rule_comparison": 5, "timeline_events": 12, "to_confirm": 18, "trades": 6, "unknown": 5, "unverifiable": 9}
+period: {"end": null, "filter_field": "entry_time", "inclusive": true, "matched_open_positions": 0, "matched_trades": 6, "start": null, "total_open_positions": 0, "total_trades": 6}
+flags: {'info_level': 'L0', 'market_data_read': False, 'schema_version': '1.0', 'report_type': 'history-review'}
+did_right_ids: ['SYN-0001', 'SYN-0002', 'SYN-0003', 'SYN-0004', 'SYN-0006']
+did_wrong_ids: ['SYN-0005']
+did_wrong_items: ['trade SYN-0005：缺少初始止损价，r_multiple 为 null（不得反推止损或 R）']
+trades_r: [('SYN-0001', 2.0, 21490.25), ('SYN-0002', -1.0, 21550.0), ('SYN-0003', 3.0, 5416.5), ('SYN-0004', 0.0, 5437.0), ('SYN-0005', None, None), ('SYN-0006', 2.5, 21990.0)]
+rule_status: [('REVIEW-1', 'unknown', 'unverifiable', 2), ('REVIEW-2', 'unknown', 'unverifiable', 2), ('REVIEW-3', 'unknown', 'unverifiable', 2), ('REVIEW-4', 'unknown', 'unverifiable', 2), ('REVIEW-5', 'unknown', 'unverifiable', 2)]
+review_questions_ids: [('Q1', '§10.1', ['REVIEW-2']), ('Q2', '§10.1', ['REVIEW-2']), ('Q3', '§10.1', ['REVIEW-2']), ('Q4', '§10.2', ['REVIEW-4']), ('Q5', '§10.2', ['REVIEW-4']), ('Q6', '§10.2', ['REVIEW-4']), ('Q7', '§10.2', ['REVIEW-4']), ('Q8', '§10.2', ['REVIEW-4'])]
+unverifiable_items: ['HTF 方向与偏见（4H/1H 同向）', 'DOL（流动性目标）位置与距离', '流动性清扫', '位移（displacement）', '入场模型（IFVG/CISD）与实体收盘确认', 'SMT（ES/NQ 相对强弱）', 'HTF PDA / 前方反向 PDA', '盘前情景与计划执行', '真实成交滑点与对账单级费用']
+next_checklist_len: 17 all_why_ok: True
+ohlcv_interface_keys: ['adapter_protocol', 'no_lookahead_required', 'notice', 'supported', 'version', 'visible_bars_function']
+citations_total: 29
+case_semantics: {"declares_no_market_data": true, "disclaimer_not_investment_advice": true, "unverifiable_htf_dol_sweep_disp": true, "syn0005_no_backfill_r": true, "no_trade_instruction_verbs": true, "seed_rows_synthetic_only": true, "report_trades_match_seed_ids": true}
+probe_exit=0
+[deliverable fingerprints]
+  1716 src/premise_distill/review/history_review.py
+    41 src/premise_distill/review/__init__.py
+    58 templates/history-review.md
+  1354 tests/test_history_review.py
+   214 docs/usage/history-review.md
+   158 examples/reports/history-review-sample.md
+  3541 total
+58677d8ea7d7d41054c3a1d43e3f7639adfa8537e759f553d461cba84c8877b6  src/premise_distill/review/history_review.py
+a2254d811d66f1948ff37e35501145a2ff15b2ab774273c0b2a219acbc7440f1  src/premise_distill/review/__init__.py
+a32476c8c9198ea05e0f31d75e97f07a9de501ae24c2bf1365c075e64351c065  templates/history-review.md
+4be8f897d508c654651008ee74177663b82b39bc057bcfe74bad812ea164707b  tests/test_history_review.py
+718708854f7a05e58c7593bde9c8bdc58e1c6c9cace5d587bbdcb8a7f1634999  docs/usage/history-review.md
+8ed907f208a2678e09463ff9bee71b786edb924b6d5535a5cd7e7e0c1d7f7605  examples/reports/history-review-sample.md
+[QA docs self-check]
+check ITER-20261229-06-history-review-test-plan.md: lines=186 bytes=33873 issues=none
+check ITER-20261229-06-history-review-test-report.md: lines=235 bytes=43319 issues=none
+selfcheck_exit=0
+===== EXTRA DONE (final) =====

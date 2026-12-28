@@ -1,0 +1,62 @@
+# ITER-20261229-06-history-review QA final run (C1-C9 full block, after both review reports landed)
+# date: 2026-12-29 05:20:29 CST
+# branch: iter/ITER-20261229-06-history-review  HEAD: 90a8ce413da13105e9b500f10e3ffb377aaa4aac
+# script: /tmp/iter6_req_qa.sh lines=1512 sha256=691eb68c0c68f4119420edb86375902dbfa51495b0d21d5019429f1b9b681e3a
+# review_fingerprints: 236c6dea04ddba0b019d7399cdba4c0badf110aec8e520f66cf36485ae0ed9b3  docs/reviews/ITER-20261229-06-history-review-domain-review.md;bff0f8d25bc03c84c5003e315ed2b7b119472ee0e259eb39b3d09a68ba468f1c  docs/reviews/ITER-20261229-06-history-review-compliance-review.md;
+# review_lines: domain=110 compliance=144
+# env: XINSHEN_CORPUS_DIR=<read-only corpus root>; PYTHONPATH=src; cwd=repo root
+# command: bash /tmp/iter6_req_qa.sh
+----- BEGIN OUTPUT -----
+== Iteration 6 历史复盘 v0（ITER-20261229-06-history-review）检查 ==
+AC1 PASS 交付物 6 件齐备；导入与 CLI 正常；依赖未变；待提交集合 0 违规
+AC2 PASS 顶层 20 键/L0 声明/summary/时间线/规则对照/做对·做错·待确认/期间过滤/三输入/错误码/CLI 全部通过
+C3 corpus=set 报告引用 29 条回源通过；rubric 引用 148/148 回源通过
+AC3 PASS Q1–Q8 覆盖 §10.1/§10.2；source_rule_ids REVIEW-2/REVIEW-4；引用四字段为 rubric 既有引用子集
+AC4 PASS rule_comparison 全 unknown；盈亏翻转三类集合一致；禁用行情方向词 0 命中
+AC5 PASS l2_not_supported/bad_context 正确；ohlcv_interface v0.2；visible_bars 未来 bar 0 泄漏；OHLCVAdapter 协议与 stub 断言通过
+AC6 PASS 17 占位符；9+3 标题；首屏 5 关键词；样例逐字节一致；null 渲染 —；确定性两跑一致
+C7 全量: passed=332 skipped=0 failed=0
+C7 原有 14 文件: passed=282 skipped=0 failed=0
+C7 新测试: passed=50 skipped=0 failed=0
+C7 hostile env: passed=50 skipped=0 failed=0
+AC7 PASS 全量 ≥297；原有 ≥282；新测试 ≥15 且 hostile env 通过；0 skipped；关键字覆盖
+AC8 PASS usage/样例 达标；公开合规扫描 83 文件 0 违规；体系隔离 0 违规
+AC9 PASS QA 计划/报告/raw 齐备；领域与合规审校最终结论 通过/驳回：0；证据均在待提交集合
+== 汇总 ==
+ALL CHECKS PASS (AC1-AC9)
+----- END OUTPUT -----
+# exit_code=0
+
+# ----- POSTWRITE-C9 sanity rerun (C9 segment only, after final test report was written) -----
+# date: 2026-12-29 05:24:02 CST
+# report_fingerprint: 279 lines; sha256 5f1c9eee3eba2c47e44e30c05a4e2253261d79ed88820d2924fffc886ecaf807
+# script: /tmp/iter6_c9_only.sh lines=107 sha256=999a02f569b62061234c3ba3ce16b62f3fca49b148c93a432abd6b5980e4c50a
+# command: bash /tmp/iter6_c9_only.sh
+----- BEGIN POSTWRITE-C9 OUTPUT -----
+AC9 PASS QA 计划/报告/raw 齐备；领域与合规审校最终结论 通过/驳回：0；证据均在待提交集合
+== 汇总 ==
+ALL CHECKS PASS (AC1-AC9)
+----- END POSTWRITE-C9 OUTPUT -----
+# POSTWRITE-C9 exit_code=0
+
+# ----- POSTWRITE-C9-2 sanity rerun (after §9 wording update in test report) -----
+# date: 2026-12-29 05:24:13 CST
+# report_fingerprint: 279 lines; sha256 1dacae48340b6c70aacad7aa1f96fe505a66e08840560dcce5f8823e324bd70f
+# command: bash /tmp/iter6_c9_only.sh
+----- BEGIN POSTWRITE-C9-2 OUTPUT -----
+AC9 PASS QA 计划/报告/raw 齐备；领域与合规审校最终结论 通过/驳回：0；证据均在待提交集合
+== 汇总 ==
+ALL CHECKS PASS (AC1-AC9)
+----- END POSTWRITE-C9-2 OUTPUT -----
+# POSTWRITE-C9-2 exit_code=0
+
+# ----- POSTWRITE-C9-3 sanity rerun (after clock/poll-line accuracy fixes in test report) -----
+# date: 2026-12-29 05:24:34 CST
+# report_fingerprint: 279 lines; sha256 f4058212ca4530a731016da6b90ef49ba96b6f67261b71ead541438f12167236
+# command: bash /tmp/iter6_c9_only.sh
+----- BEGIN POSTWRITE-C9-3 OUTPUT -----
+AC9 PASS QA 计划/报告/raw 齐备；领域与合规审校最终结论 通过/驳回：0；证据均在待提交集合
+== 汇总 ==
+ALL CHECKS PASS (AC1-AC9)
+----- END POSTWRITE-C9-3 OUTPUT -----
+# POSTWRITE-C9-3 exit_code=0
