@@ -124,4 +124,8 @@
 
 ## 交付后复核（2026-12-29，Leader 提交后）
 
-- 待提交后实填。
+- 提交 `173648b`（`feat(review): add history review v0 record-layer workflow [ITER-20261229-06-history-review]`，18 文件 / +6,821 行 / −6 行；作者 `vincent-Lvys <42958499+vincent-Lvys@users.noreply.github.com>`）。
+- 提交后在已提交工作区复跑 REQ §5.1：`REQ_EXIT=0`，AC1–AC9 全 PASS（`AC1 PASS 交付物 6 件齐备；导入与 CLI 正常；依赖未变；待提交集合 0 违规`；`AC2 PASS 顶层 20 键/L0 声明/summary/时间线/规则对照/做对·做错·待确认/期间过滤/三输入/错误码/CLI 全部通过`；`AC3 PASS Q1–Q8 覆盖 §10.1/§10.2；source_rule_ids REVIEW-2/REVIEW-4；引用四字段为 rubric 既有引用子集`；`AC4 PASS rule_comparison 全 unknown；盈亏翻转三类集合一致；禁用行情方向词 0 命中`；`AC5 PASS l2_not_supported/bad_context 正确；ohlcv_interface v0.2；visible_bars 未来 bar 0 泄漏；OHLCVAdapter 协议与 stub 断言通过`；`AC6 PASS 17 占位符；9+3 标题；首屏 5 关键词；样例逐字节一致；null 渲染 —；确定性两跑一致`；`AC7 PASS 全量 ≥297；原有 ≥282；新测试 ≥15 且 hostile env 通过；0 skipped；关键字覆盖`；`AC8 PASS usage/样例 达标；公开合规扫描 83 文件 0 违规；体系隔离 0 违规`；`AC9 PASS QA 计划/报告/raw 齐备；领域与合规审校最终结论 通过/驳回：0；证据均在待提交集合`）。
+- 无环境变量 `env -u XINSHEN_CORPUS_DIR python3 -m pytest -q`：`332 passed`（0 skipped）。
+- CI 同口径 `git ls-files` 卫生/隐私扫描：`TRACKED 196 SCANNED 195 PROBLEMS 0`，exit 0。
+- 结论：AC1–AC9 9/9 通过，可合并入 main。
