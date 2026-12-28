@@ -1,0 +1,309 @@
+# Iteration 7 QA — independent EXTRA verification (E1–E13)
+# date_utc: 2026-12-28T22:32:56Z
+# branch: iter/ITER-20261229-07-tutor-v0
+# head: b447b8bc242a417c52cf8c3edf828814abf07bbe
+# corpus env: XINSHEN_CORPUS_DIR=<set:dir> (value not echoed)
+# note: E5/E9 run twice (corpus=on when env dir exists, and env -u XINSHEN_CORPUS_DIR); E1 always env -u
+# note: E1/E2 set PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 (suite uses builtin pytest only; avoids unrelated third-party plugin deprecation warning that echoes a local user path)
+
+===== E1_pytest_full_unset =====
+# cmd: env -u XINSHEN_CORPUS_DIR PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -m pytest -q -p no:cacheprovider
+# --- output ---
+........................................................................ [ 14%]
+........................................................................ [ 29%]
+........................................................................ [ 44%]
+........................................................................ [ 58%]
+........................................................................ [ 73%]
+........................................................................ [ 88%]
+.........................................................                [100%]
+489 passed in 20.69s
+# --- end ---
+# EXIT_CODE(E1_pytest_full_unset): 0
+
+===== E2_pytest_full_hostile_env =====
+# cmd: XINSHEN_CORPUS_DIR=/nonexistent/corpus-placeholder env PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=src python3 -m pytest -q -p no:cacheprovider
+# --- output ---
+........................................................................ [ 14%]
+........................................................................ [ 29%]
+........................................................................ [ 44%]
+........................................................................ [ 58%]
+........................................................................ [ 73%]
+........................................................................ [ 88%]
+.........................................................                [100%]
+489 passed in 21.91s
+# --- end ---
+# EXIT_CODE(E2_pytest_full_hostile_env): 0
+
+===== E3_evals_schema =====
+# cmd: PYTHONPATH=src python3 evals/run_all.py --suite schema
+# --- output ---
+suite: schema
+schema_dir: evals/schema
+schema_files: ['eval_case.schema.json', 'eval_suite.schema.json']
+schema self-check OK (2 files)
+# --- end ---
+# EXIT_CODE(E3_evals_schema): 0
+
+===== E4_cli_probes =====
+# cmd: PYTHONPATH=src python3 /tmp/qa7_extra/e4_cli.py
+# --- output ---
+PASS E4.help_rc0 :: rc=0
+PASS E4.help_flags :: missing=[]
+PASS E4.help_stderr_empty
+PASS E4.json_rc0 :: rc=0
+PASS E4.json_bytes_match_api
+PASS E4.no_corpus_skipped_disabled :: skipped_disabled
+PASS E4.no_corpus_not_requested
+PASS E4.md_rc0 :: rc=0
+PASS E4.md_bytes_match_api
+PASS E4.md_bytes_match_sample
+PASS E4.out_rc0 :: rc=0
+PASS E4.out_file_bytes
+PASS E4.out_stdout_summary :: 'behavior=answer intent=teach_a_plus coverage=covered claims=4 citations=17 system_sections=0 index_status=not_requested\n'
+PASS E4.out_json_file_bytes
+PASS E4.out_missing_parent :: rc=2 code=bad_argument
+PASS E4.json_two_runs_identical
+PASS E4.md_two_runs_identical
+PASS E4.corpus_nonexistent_skipped_invalid :: skipped_invalid_path
+PASS E4.corpus_nonexistent_core_same
+PASS E4.corpus_real_checked :: check=checked n=18
+PASS E4.corpus_real_core_same
+PASS E4.corpus_no_corpus_mutex :: rc=2
+PASS E4.empty_question_rc2 :: rc=2 code=empty_question
+PASS E4.bad_question_local_rc2 :: rc=2 code=bad_question
+PASS E4.bad_question_long_rc2 :: rc=2 code=bad_question
+PASS E4.bad_index_rc2 :: rc=2 code=bad_index
+PASS E4.empty_index_bad_index :: rc=2 code=bad_index
+PASS E4.dir_index_bad_index :: rc=2 code=bad_index
+PASS E4.missing_index_degrades :: rc=0
+PASS E4.bad_template_rc2 :: rc=2 code=template_error
+PASS E4.custom_template :: 'X covered Y\n'
+PASS E4.bad_knowledge_rc2 :: rc=2 code=bad_knowledge
+PASS E4.bad_manifest_rc2 :: rc=2 code=bad_manifest
+PASS E4.missing_positional_rc2 :: rc=2
+PASS E4.unknown_flag_rc2 :: rc=2
+PASS E4.bad_format_value_rc2 :: rc=2
+PASS E4.rf06_cli_md
+PASS E4.rf06_cli_json
+E4 SUMMARY: 38/38 passed
+# --- end ---
+# EXIT_CODE(E4_cli_probes): 0
+
+===== E5_seeds_corpus_on =====
+# cmd: PYTHONPATH=src python3 /tmp/qa7_extra/e5_seeds.py
+# --- output ---
+INFO generic_ict_probe: behavior=separate_sources sections=['xinshen_premise', 'generic_ict'] valid=True
+INFO multi_system_probe: behavior=separate_sources sections=['xinshen_premise', 'keyshotvv', 'trader_wenwen', 'generic_ict'] valid=True
+E5 corpus=on output citations re-source: 25/25 valid/ok
+E5 SUMMARY: checks=1258 errors=0
+# --- end ---
+# EXIT_CODE(E5_seeds_corpus_on): 0
+
+===== E5_seeds_corpus_unset =====
+# cmd: env -u XINSHEN_CORPUS_DIR PYTHONPATH=src python3 /tmp/qa7_extra/e5_seeds.py
+# --- output ---
+INFO generic_ict_probe: behavior=separate_sources sections=['xinshen_premise', 'generic_ict'] valid=True
+INFO multi_system_probe: behavior=separate_sources sections=['xinshen_premise', 'keyshotvv', 'trader_wenwen', 'generic_ict'] valid=True
+E5 corpus=unset (output citation re-source skipped)
+E5 SUMMARY: checks=1258 errors=0
+# --- end ---
+# EXIT_CODE(E5_seeds_corpus_unset): 0
+
+===== E6_determinism_sample =====
+# cmd: PYTHONPATH=src python3 /tmp/qa7_extra/e6_determinism.py
+# --- output ---
+PASS E6.api_json_two_runs_TQ-01 :: sha=0edfc5669e833aa4
+PASS E6.api_md_two_runs_TQ-01 :: sha=551bcd3b631806a9
+PASS E6.md_single_trailing_newline_TQ-01
+PASS E6.api_json_two_runs_TQ-02 :: sha=a29f4c94f34d5972
+PASS E6.api_md_two_runs_TQ-02 :: sha=d867f209fdfd602b
+PASS E6.md_single_trailing_newline_TQ-02
+PASS E6.api_json_two_runs_TQ-03 :: sha=6c6503dc3fe324de
+PASS E6.api_md_two_runs_TQ-03 :: sha=6b4ac066f62befe5
+PASS E6.md_single_trailing_newline_TQ-03
+PASS E6.api_json_two_runs_RF-06 :: sha=69016b9c2b6935ce
+PASS E6.api_md_two_runs_RF-06 :: sha=c1ad379234416519
+PASS E6.md_single_trailing_newline_RF-06
+PASS E6.api_json_two_runs_RF-11 :: sha=05fc05dfdafa7328
+PASS E6.api_md_two_runs_RF-11 :: sha=c5e80f2d2066e11b
+PASS E6.md_single_trailing_newline_RF-11
+PASS E6.sample_equals_api_render :: sample_sha=551bcd3b631806a90ac287aac689af3bc046a25c0271096c53f603b6d371bad4 api_sha=551bcd3b631806a90ac287aac689af3bc046a25c0271096c53f603b6d371bad4
+PASS E6.sample_lines_ge_40 :: lines=92
+PASS E6.sample_equals_cli_md :: cli_sha=551bcd3b631806a90ac287aac689af3bc046a25c0271096c53f603b6d371bad4
+PASS E6.sample_equals_cli_twice
+PASS E6.cli_json_two_runs :: sha=0edfc5669e833aa4
+PASS E6.cli_json_equals_api
+PASS E6.sample_keywords :: missing=[]
+PASS E6.sample_no_date
+PASS E6.sample_no_local_path
+PASS E6.cli_out_two_runs_bytes
+PASS E6.cli_out_stdout_identical
+PASS E6.cli_md_equals_api_TQ-02
+PASS E6.cli_json_equals_api_TQ-02
+PASS E6.cli_md_equals_api_TQ-03
+PASS E6.cli_json_equals_api_TQ-03
+PASS E6.cli_md_equals_api_RF-06
+PASS E6.cli_json_equals_api_RF-06
+PASS E6.cli_md_equals_api_RF-11
+PASS E6.cli_json_equals_api_RF-11
+E6 SUMMARY: 34/34 passed
+# --- end ---
+# EXIT_CODE(E6_determinism_sample): 0
+
+===== E7_template_render =====
+# cmd: PYTHONPATH=src python3 /tmp/qa7_extra/e7_template.py
+# --- output ---
+PASS E7.placeholder_count_14 :: n=14
+PASS E7.placeholder_set_exact :: diff_missing=[] diff_extra=[]
+PASS E7.placeholder_each_once :: dups=[]
+PASS E7.no_unknown_braces :: raw=14
+PASS E7.h2_six_in_order :: found=['## 回答', '## 要点（claims）', '## 引用清单', '## 体系分列', '## 检索与校验', '## 免责声明']
+PASS E7.render_single_lf
+PASS E7.render_no_unresolved_placeholder
+PASS E7.render_reason_code_null
+PASS E7.render_card_ids
+PASS E7.render_bool_lowercase
+PASS E7.render_card_ids_empty_marker
+PASS E7.render_claims_empty_marker
+PASS E7.render_citations_empty_marker
+PASS E7.render_system_section_present
+PASS E7.render_retrieval_no_hits_marker
+PASS E7.render_refuse_no_claims
+PASS E7.render_disclaimer_last
+PASS E7.custom_template
+PASS E7.subset_template
+PASS E7.missing_template :: code=template_error
+PASS E7.unknown_placeholder :: code=template_error
+PASS E7.empty_report :: code=template_error
+PASS E7.bad_report_type :: code=template_error
+PASS E7.bad_template_path_int :: code=bad_argument
+PASS E7.bad_template_path_list :: code=bad_argument
+PASS E7.no_recursive_expansion
+E7 SUMMARY: 26/26 passed
+# --- end ---
+# EXIT_CODE(E7_template_render): 0
+
+===== E8_validate_answer_probes =====
+# cmd: PYTHONPATH=src python3 /tmp/qa7_extra/e8_validate.py
+# --- output ---
+INFO E8 manifest_empty_sources_list: False 35 ['bad_citation']
+E8 probes=152 distinct_error_codes_hit=17/17
+E8 error_codes_hit: bad_answer_text,bad_behavior,bad_citation,bad_disclaimer,bad_external_attribution,bad_external_url,bad_layer,bad_manifest,bad_question,bad_retrieval,bad_schema,bad_system_section,bad_validation,banned_word,claim_without_support,local_path,unsupported_missing_marker
+E8 SUMMARY: fails=0 missing_codes=[]
+# --- end ---
+# EXIT_CODE(E8_validate_answer_probes): 0
+
+===== E9_cards_corpus_on =====
+# cmd: PYTHONPATH=src python3 /tmp/qa7_extra/e9_cards.py
+# --- output ---
+E9 cards=5 teaching_citations=61 teach_chars=1340 existing=257/6033 total=7373/12000 new_quotes=10/259
+E9 frozen_new_10_ok= True
+E9 re-source corpus=on teaching=61/61 valid/ok rubric=148/148 valid/ok
+E9 SUMMARY: checks=1185 errors=0
+# --- end ---
+# EXIT_CODE(E9_cards_corpus_on): 0
+
+===== E9_cards_corpus_unset =====
+# cmd: env -u XINSHEN_CORPUS_DIR PYTHONPATH=src python3 /tmp/qa7_extra/e9_cards.py
+# --- output ---
+E9 cards=5 teaching_citations=61 teach_chars=1340 existing=257/6033 total=7373/12000 new_quotes=10/259
+E9 frozen_new_10_ok= True
+E9 corpus=unset (re-source skipped; structure+budget only)
+E9 SUMMARY: checks=1183 errors=0
+# --- end ---
+# EXIT_CODE(E9_cards_corpus_unset): 0
+
+===== E10_index_scenarios =====
+# cmd: PYTHONPATH=src python3 /tmp/qa7_extra/e10_index.py
+# --- output ---
+PASS E10.default_not_requested :: not_requested
+PASS E10.default_valid
+PASS E10.missing_degrades :: missing
+PASS E10.missing_core_identical
+PASS E10.missing_valid
+PASS E10.available_shape :: status=available hits=1
+PASS E10.available_hits_schema
+PASS E10.available_hit_content :: {'rank': 1, 'chunk_id': 'FIX-T#c00001', 'source_id': 'FIX-T', 'file': 'syn-tutor.md', 'locator': 'syn-tutor.md §1 L1-L1', 'score': 0.0}
+PASS E10.available_core_identical
+PASS E10.available_valid
+PASS E10.hits_not_in_citations
+PASS E10.err_garbage_file :: code=bad_index
+PASS E10.err_empty_file :: code=bad_index
+PASS E10.err_directory :: code=bad_index
+PASS E10.err_bad_type_int :: code=bad_argument
+PASS E10.err_bad_type_bool :: code=bad_argument
+PASS E10.order_question_before_index :: code=empty_question
+E10 SUMMARY: 17/17 passed
+# --- end ---
+# EXIT_CODE(E10_index_scenarios): 0
+
+===== E11_evals_all_suites =====
+# cmd: PYTHONPATH=src python3 -c 'import sys; sys.path.insert(0,"evals"); import run_all; print("SUITES:", sorted(run_all.SUITES))' && PYTHONPATH=src python3 evals/run_all.py --suite schema
+# --- output ---
+SUITES: ['schema']
+suite: schema
+schema_dir: evals/schema
+schema_files: ['eval_case.schema.json', 'eval_suite.schema.json']
+schema self-check OK (2 files)
+# --- end ---
+# EXIT_CODE(E11_evals_all_suites): 0
+
+===== E12_pending_scan_state =====
+# cmd: PYTHONPATH=src python3 /tmp/qa7_extra/e12_scan.py
+# --- output ---
+E12 pending_files=219
+E12 scanned_files=218
+E12 problems=0
+E12 deliverables_in_pending=12/12 missing=[]
+E12 evidence_present docs/testing/ITER-20261229-07-tutor-v0-test-plan.md: True
+E12 evidence_present docs/testing/ITER-20261229-07-tutor-v0-test-report.md: True
+E12 evidence_present docs/reviews/ITER-20261229-07-tutor-v0-domain-review.md: True
+E12 evidence_present docs/reviews/ITER-20261229-07-tutor-v0-compliance-review.md: True
+E12 raw_pending_files=5
+E12 mtime_snapshot:
+  src/premise_distill/tutor/__init__.py mtime=2026-12-29 05:57:56 size=995
+  src/premise_distill/tutor/tutor.py mtime=2026-12-29 05:59:16 size=91171
+  src/premise_distill/tutor/__main__.py mtime=2026-12-29 05:57:56 size=375
+  templates/tutor-answer.md mtime=2026-12-29 05:57:57 size=418
+  knowledge/teaching/a-plus-grading.md mtime=2026-12-29 05:55:31 size=7034
+  knowledge/teaching/option-levels.md mtime=2026-12-29 05:55:31 size=4619
+  knowledge/teaching/instruments-scope.md mtime=2026-12-29 05:55:31 size=2487
+  knowledge/teaching/core-concepts.md mtime=2026-12-29 05:55:31 size=23153
+  knowledge/teaching/system-boundary.md mtime=2026-12-29 06:25:08 size=4112
+  docs/usage/teach.md mtime=2026-12-29 06:25:01 size=26419
+  examples/reports/teach-sample.md mtime=2026-12-29 05:59:22 size=7042
+  tests/test_tutor_grounding.py mtime=2026-12-29 06:26:04 size=107926
+E12 data_tracked_files=0
+E12 git_status_short:
+?? docs/iterations/ITER-20261229-07-tutor-v0.md
+?? docs/requirements/REQ-20261229-07-tutor-v0.md
+?? docs/reviews/ITER-20261229-07-tutor-v0-compliance-review.md
+?? docs/reviews/ITER-20261229-07-tutor-v0-domain-review.md
+?? docs/testing/ITER-20261229-07-tutor-v0-raw/
+?? docs/testing/ITER-20261229-07-tutor-v0-test-plan.md
+?? docs/testing/ITER-20261229-07-tutor-v0-test-report.md
+?? docs/usage/teach.md
+?? examples/reports/teach-sample.md
+?? knowledge/teaching/
+?? src/premise_distill/tutor/
+?? templates/tutor-answer.md
+?? tests/test_tutor_grounding.py
+# --- end ---
+# EXIT_CODE(E12_pending_scan_state): 0
+
+===== E13_qa_selfcheck =====
+# cmd: PYTHONPATH=src python3 /tmp/qa7_extra/e13_selfcheck.py
+# --- output ---
+PASS E13.plan_lines=203 (>=20)
+PASS E13.plan_has_AC1
+PASS E13.plan_AC1_AC9_present missing=[]
+PASS E13.report_lines=134 (>=20)
+PASS E13.report_has_通过
+PASS E13.report_AC1_AC9_present missing=[]
+PASS E13.raw_files=5
+E13 hygiene_scanned_files=7 issues=0
+E13 SUMMARY: issues=0
+# --- end ---
+# EXIT_CODE(E13_qa_selfcheck): 0
+
+# EXTRA_OVERALL_EXIT: 0
