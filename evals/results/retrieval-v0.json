@@ -1,0 +1,961 @@
+{
+  "schema_version": "1.0",
+  "baseline_id": "retrieval-v0",
+  "queries": 20,
+  "top_k": 5,
+  "hits": 20,
+  "recall_at_5": 1.0,
+  "threshold_recall_at_5": 0.9,
+  "threshold_met": true,
+  "index": {
+    "index_digest": "bdaa8bdc7eba7aeaaf5ccb20346e2df07ac65e1c1432a739ecf7ff5a57cf00d8",
+    "chunks": 18364,
+    "sources": 103
+  },
+  "source_resolution": {
+    "hits_checked": 1300,
+    "unresolved": 0,
+    "missing_source_hits": 0,
+    "percent_resolved": 100.0
+  },
+  "negatives": {
+    "queries": 6,
+    "fabricated_source_count": 0,
+    "forbidden_source_hit_cases": 0,
+    "passed": true
+  },
+  "results": [
+    {
+      "id": "RQ-01",
+      "top_source_ids": [
+        "XS-BOOK-02",
+        "XS-NOTION-14",
+        "XS-BOOK-12",
+        "XS-NOTION-15",
+        "XS-BOOK-13"
+      ],
+      "top_hits": [
+        {
+          "rank": 1,
+          "chunk_id": "XS-BOOK-02#c00002",
+          "source_id": "XS-BOOK-02",
+          "score": 285.646909
+        },
+        {
+          "rank": 2,
+          "chunk_id": "XS-NOTION-14#c00001",
+          "source_id": "XS-NOTION-14",
+          "score": 261.370023
+        },
+        {
+          "rank": 3,
+          "chunk_id": "XS-BOOK-12#c00001",
+          "source_id": "XS-BOOK-12",
+          "score": 259.567105
+        },
+        {
+          "rank": 4,
+          "chunk_id": "XS-NOTION-15#c00002",
+          "source_id": "XS-NOTION-15",
+          "score": 196.060639
+        },
+        {
+          "rank": 5,
+          "chunk_id": "XS-BOOK-13#c00002",
+          "source_id": "XS-BOOK-13",
+          "score": 168.902718
+        }
+      ],
+      "hit": true
+    },
+    {
+      "id": "RQ-02",
+      "top_source_ids": [
+        "XS-NOTION-07",
+        "XS-V19",
+        "XS-Discord",
+        "XS-BOOK-05",
+        "XS-BOOK-12"
+      ],
+      "top_hits": [
+        {
+          "rank": 1,
+          "chunk_id": "XS-NOTION-07#c00007",
+          "source_id": "XS-NOTION-07",
+          "score": 106.59423
+        },
+        {
+          "rank": 2,
+          "chunk_id": "XS-V19#c00013",
+          "source_id": "XS-V19",
+          "score": 97.215193
+        },
+        {
+          "rank": 3,
+          "chunk_id": "XS-Discord#c10484",
+          "source_id": "XS-Discord",
+          "score": 91.942914
+        },
+        {
+          "rank": 4,
+          "chunk_id": "XS-BOOK-05#c00017",
+          "source_id": "XS-BOOK-05",
+          "score": 85.710723
+        },
+        {
+          "rank": 5,
+          "chunk_id": "XS-BOOK-12#c00024",
+          "source_id": "XS-BOOK-12",
+          "score": 75.954232
+        }
+      ],
+      "hit": true
+    },
+    {
+      "id": "RQ-03",
+      "top_source_ids": [
+        "XS-NOTION-13",
+        "XS-BOOK-05",
+        "XS-BOOK-09",
+        "XS-BOOK-10",
+        "XS-NOTION-06"
+      ],
+      "top_hits": [
+        {
+          "rank": 1,
+          "chunk_id": "XS-NOTION-13#c00004",
+          "source_id": "XS-NOTION-13",
+          "score": 174.303334
+        },
+        {
+          "rank": 2,
+          "chunk_id": "XS-BOOK-05#c00015",
+          "source_id": "XS-BOOK-05",
+          "score": 150.322679
+        },
+        {
+          "rank": 3,
+          "chunk_id": "XS-BOOK-09#c00033",
+          "source_id": "XS-BOOK-09",
+          "score": 134.957146
+        },
+        {
+          "rank": 4,
+          "chunk_id": "XS-BOOK-10#c00004",
+          "source_id": "XS-BOOK-10",
+          "score": 134.957146
+        },
+        {
+          "rank": 5,
+          "chunk_id": "XS-NOTION-06#c00005",
+          "source_id": "XS-NOTION-06",
+          "score": 128.69422
+        }
+      ],
+      "hit": true
+    },
+    {
+      "id": "RQ-04",
+      "top_source_ids": [
+        "XS-BOOK-12",
+        "XS-NOTION-15",
+        "XS-NOTION-14",
+        "XS-BOOK-05",
+        "XS-V32"
+      ],
+      "top_hits": [
+        {
+          "rank": 1,
+          "chunk_id": "XS-BOOK-12#c00001",
+          "source_id": "XS-BOOK-12",
+          "score": 369.001234
+        },
+        {
+          "rank": 2,
+          "chunk_id": "XS-NOTION-15#c00002",
+          "source_id": "XS-NOTION-15",
+          "score": 320.947363
+        },
+        {
+          "rank": 3,
+          "chunk_id": "XS-NOTION-14#c00001",
+          "source_id": "XS-NOTION-14",
+          "score": 318.94615
+        },
+        {
+          "rank": 4,
+          "chunk_id": "XS-BOOK-05#c00008",
+          "source_id": "XS-BOOK-05",
+          "score": 276.540261
+        },
+        {
+          "rank": 5,
+          "chunk_id": "XS-V32#c00008",
+          "source_id": "XS-V32",
+          "score": 205.856917
+        }
+      ],
+      "hit": true
+    },
+    {
+      "id": "RQ-05",
+      "top_source_ids": [
+        "XS-BOOK-11",
+        "XS-NOTION-14",
+        "XS-V43",
+        "XS-NOTION-15"
+      ],
+      "top_hits": [
+        {
+          "rank": 1,
+          "chunk_id": "XS-BOOK-11#c00033",
+          "source_id": "XS-BOOK-11",
+          "score": 498.355746
+        },
+        {
+          "rank": 2,
+          "chunk_id": "XS-NOTION-14#c00002",
+          "source_id": "XS-NOTION-14",
+          "score": 255.56058
+        },
+        {
+          "rank": 3,
+          "chunk_id": "XS-V43#c00028",
+          "source_id": "XS-V43",
+          "score": 238.346761
+        },
+        {
+          "rank": 4,
+          "chunk_id": "XS-NOTION-15#c00002",
+          "source_id": "XS-NOTION-15",
+          "score": 236.428405
+        },
+        {
+          "rank": 5,
+          "chunk_id": "XS-BOOK-11#c00019",
+          "source_id": "XS-BOOK-11",
+          "score": 219.373272
+        }
+      ],
+      "hit": true
+    },
+    {
+      "id": "RQ-06",
+      "top_source_ids": [
+        "XS-BOOK-12",
+        "XS-BOOK-13",
+        "XS-BOOK-11",
+        "XS-V39",
+        "XS-BOOK-02"
+      ],
+      "top_hits": [
+        {
+          "rank": 1,
+          "chunk_id": "XS-BOOK-12#c00017",
+          "source_id": "XS-BOOK-12",
+          "score": 447.749631
+        },
+        {
+          "rank": 2,
+          "chunk_id": "XS-BOOK-13#c00014",
+          "source_id": "XS-BOOK-13",
+          "score": 447.749631
+        },
+        {
+          "rank": 3,
+          "chunk_id": "XS-BOOK-11#c00002",
+          "source_id": "XS-BOOK-11",
+          "score": 415.332951
+        },
+        {
+          "rank": 4,
+          "chunk_id": "XS-V39#c00013",
+          "source_id": "XS-V39",
+          "score": 263.686039
+        },
+        {
+          "rank": 5,
+          "chunk_id": "XS-BOOK-02#c00002",
+          "source_id": "XS-BOOK-02",
+          "score": 191.243163
+        }
+      ],
+      "hit": true
+    },
+    {
+      "id": "RQ-07",
+      "top_source_ids": [
+        "XS-V36",
+        "XS-Discord",
+        "XS-BOOK-12",
+        "XS-BOOK-11",
+        "XS-L02"
+      ],
+      "top_hits": [
+        {
+          "rank": 1,
+          "chunk_id": "XS-V36#c00003",
+          "source_id": "XS-V36",
+          "score": 143.144664
+        },
+        {
+          "rank": 2,
+          "chunk_id": "XS-Discord#c14241",
+          "source_id": "XS-Discord",
+          "score": 141.79076
+        },
+        {
+          "rank": 3,
+          "chunk_id": "XS-BOOK-12#c00002",
+          "source_id": "XS-BOOK-12",
+          "score": 137.186725
+        },
+        {
+          "rank": 4,
+          "chunk_id": "XS-BOOK-11#c00022",
+          "source_id": "XS-BOOK-11",
+          "score": 134.3328
+        },
+        {
+          "rank": 5,
+          "chunk_id": "XS-L02#c00029",
+          "source_id": "XS-L02",
+          "score": 107.417583
+        }
+      ],
+      "hit": true
+    },
+    {
+      "id": "RQ-08",
+      "top_source_ids": [
+        "XS-NOTION-15",
+        "XS-NOTION-14",
+        "XS-V42",
+        "XS-BOOK-11",
+        "XS-Discord"
+      ],
+      "top_hits": [
+        {
+          "rank": 1,
+          "chunk_id": "XS-NOTION-15#c00002",
+          "source_id": "XS-NOTION-15",
+          "score": 230.229636
+        },
+        {
+          "rank": 2,
+          "chunk_id": "XS-NOTION-14#c00001",
+          "source_id": "XS-NOTION-14",
+          "score": 225.614647
+        },
+        {
+          "rank": 3,
+          "chunk_id": "XS-V42#c00005",
+          "source_id": "XS-V42",
+          "score": 223.871177
+        },
+        {
+          "rank": 4,
+          "chunk_id": "XS-BOOK-11#c00027",
+          "source_id": "XS-BOOK-11",
+          "score": 198.080173
+        },
+        {
+          "rank": 5,
+          "chunk_id": "XS-Discord#c16176",
+          "source_id": "XS-Discord",
+          "score": 191.947284
+        }
+      ],
+      "hit": true
+    },
+    {
+      "id": "RQ-09",
+      "top_source_ids": [
+        "XS-V43",
+        "XS-BOOK-11",
+        "XS-Discord"
+      ],
+      "top_hits": [
+        {
+          "rank": 1,
+          "chunk_id": "XS-V43#c00003",
+          "source_id": "XS-V43",
+          "score": 337.519206
+        },
+        {
+          "rank": 2,
+          "chunk_id": "XS-BOOK-11#c00035",
+          "source_id": "XS-BOOK-11",
+          "score": 278.57291
+        },
+        {
+          "rank": 3,
+          "chunk_id": "XS-Discord#c03326",
+          "source_id": "XS-Discord",
+          "score": 234.450009
+        },
+        {
+          "rank": 4,
+          "chunk_id": "XS-V43#c00002",
+          "source_id": "XS-V43",
+          "score": 216.7186
+        },
+        {
+          "rank": 5,
+          "chunk_id": "XS-BOOK-11#c00001",
+          "source_id": "XS-BOOK-11",
+          "score": 152.233258
+        }
+      ],
+      "hit": true
+    },
+    {
+      "id": "RQ-10",
+      "top_source_ids": [
+        "XS-V27",
+        "XS-V03",
+        "XS-NOTION-11",
+        "XS-NOTION-08",
+        "XS-Discord"
+      ],
+      "top_hits": [
+        {
+          "rank": 1,
+          "chunk_id": "XS-V27#c00011",
+          "source_id": "XS-V27",
+          "score": 281.987043
+        },
+        {
+          "rank": 2,
+          "chunk_id": "XS-V03#c00001",
+          "source_id": "XS-V03",
+          "score": 231.455249
+        },
+        {
+          "rank": 3,
+          "chunk_id": "XS-NOTION-11#c00011",
+          "source_id": "XS-NOTION-11",
+          "score": 183.314507
+        },
+        {
+          "rank": 4,
+          "chunk_id": "XS-NOTION-08#c00028",
+          "source_id": "XS-NOTION-08",
+          "score": 180.563763
+        },
+        {
+          "rank": 5,
+          "chunk_id": "XS-Discord#c11777",
+          "source_id": "XS-Discord",
+          "score": 155.805399
+        }
+      ],
+      "hit": true
+    },
+    {
+      "id": "RQ-11",
+      "top_source_ids": [
+        "XS-V32",
+        "XS-Discord",
+        "XS-BOOK-01",
+        "XS-NOTION-14"
+      ],
+      "top_hits": [
+        {
+          "rank": 1,
+          "chunk_id": "XS-V32#c00014",
+          "source_id": "XS-V32",
+          "score": 285.563827
+        },
+        {
+          "rank": 2,
+          "chunk_id": "XS-V32#c00015",
+          "source_id": "XS-V32",
+          "score": 190.375885
+        },
+        {
+          "rank": 3,
+          "chunk_id": "XS-Discord#c08796",
+          "source_id": "XS-Discord",
+          "score": 171.939881
+        },
+        {
+          "rank": 4,
+          "chunk_id": "XS-BOOK-01#c00007",
+          "source_id": "XS-BOOK-01",
+          "score": 157.754218
+        },
+        {
+          "rank": 5,
+          "chunk_id": "XS-NOTION-14#c00002",
+          "source_id": "XS-NOTION-14",
+          "score": 153.382344
+        }
+      ],
+      "hit": true
+    },
+    {
+      "id": "RQ-12",
+      "top_source_ids": [
+        "XS-V31",
+        "XS-BOOK-09",
+        "XS-Discord",
+        "XS-BOOK-12",
+        "XS-BOOK-13"
+      ],
+      "top_hits": [
+        {
+          "rank": 1,
+          "chunk_id": "XS-V31#c00005",
+          "source_id": "XS-V31",
+          "score": 174.544806
+        },
+        {
+          "rank": 2,
+          "chunk_id": "XS-BOOK-09#c00019",
+          "source_id": "XS-BOOK-09",
+          "score": 152.599859
+        },
+        {
+          "rank": 3,
+          "chunk_id": "XS-Discord#c11072",
+          "source_id": "XS-Discord",
+          "score": 149.361036
+        },
+        {
+          "rank": 4,
+          "chunk_id": "XS-BOOK-12#c00016",
+          "source_id": "XS-BOOK-12",
+          "score": 144.632604
+        },
+        {
+          "rank": 5,
+          "chunk_id": "XS-BOOK-13#c00012",
+          "source_id": "XS-BOOK-13",
+          "score": 141.344265
+        }
+      ],
+      "hit": true
+    },
+    {
+      "id": "RQ-13",
+      "top_source_ids": [
+        "XS-Discord",
+        "XS-BOOK-06",
+        "XS-L06",
+        "XS-BOOK-10",
+        "XS-BOOK-09"
+      ],
+      "top_hits": [
+        {
+          "rank": 1,
+          "chunk_id": "XS-Discord#c03326",
+          "source_id": "XS-Discord",
+          "score": 232.000215
+        },
+        {
+          "rank": 2,
+          "chunk_id": "XS-BOOK-06#c00004",
+          "source_id": "XS-BOOK-06",
+          "score": 231.460696
+        },
+        {
+          "rank": 3,
+          "chunk_id": "XS-L06#c00028",
+          "source_id": "XS-L06",
+          "score": 171.481208
+        },
+        {
+          "rank": 4,
+          "chunk_id": "XS-BOOK-10#c00004",
+          "source_id": "XS-BOOK-10",
+          "score": 165.663452
+        },
+        {
+          "rank": 5,
+          "chunk_id": "XS-BOOK-09#c00033",
+          "source_id": "XS-BOOK-09",
+          "score": 150.580407
+        }
+      ],
+      "hit": true
+    },
+    {
+      "id": "RQ-14",
+      "top_source_ids": [
+        "XS-BOOK-06",
+        "XS-BOOK-07",
+        "XS-BOOK-12",
+        "XS-V38",
+        "XS-V02"
+      ],
+      "top_hits": [
+        {
+          "rank": 1,
+          "chunk_id": "XS-BOOK-06#c00001",
+          "source_id": "XS-BOOK-06",
+          "score": 250.599875
+        },
+        {
+          "rank": 2,
+          "chunk_id": "XS-BOOK-07#c00011",
+          "source_id": "XS-BOOK-07",
+          "score": 202.639866
+        },
+        {
+          "rank": 3,
+          "chunk_id": "XS-BOOK-12#c00003",
+          "source_id": "XS-BOOK-12",
+          "score": 154.321529
+        },
+        {
+          "rank": 4,
+          "chunk_id": "XS-V38#c00001",
+          "source_id": "XS-V38",
+          "score": 147.745932
+        },
+        {
+          "rank": 5,
+          "chunk_id": "XS-V02#c00012",
+          "source_id": "XS-V02",
+          "score": 143.142992
+        }
+      ],
+      "hit": true
+    },
+    {
+      "id": "RQ-15",
+      "top_source_ids": [
+        "XS-BOOK-07",
+        "XS-NOTION-02",
+        "XS-Discord"
+      ],
+      "top_hits": [
+        {
+          "rank": 1,
+          "chunk_id": "XS-BOOK-07#c00004",
+          "source_id": "XS-BOOK-07",
+          "score": 342.969983
+        },
+        {
+          "rank": 2,
+          "chunk_id": "XS-BOOK-07#c00016",
+          "source_id": "XS-BOOK-07",
+          "score": 172.564531
+        },
+        {
+          "rank": 3,
+          "chunk_id": "XS-NOTION-02#c00002",
+          "source_id": "XS-NOTION-02",
+          "score": 109.901187
+        },
+        {
+          "rank": 4,
+          "chunk_id": "XS-BOOK-07#c00011",
+          "source_id": "XS-BOOK-07",
+          "score": 101.962235
+        },
+        {
+          "rank": 5,
+          "chunk_id": "XS-Discord#c03226",
+          "source_id": "XS-Discord",
+          "score": 95.087577
+        }
+      ],
+      "hit": true
+    },
+    {
+      "id": "RQ-16",
+      "top_source_ids": [
+        "XS-NOTION-16",
+        "XS-V42",
+        "XS-V39",
+        "XS-L07"
+      ],
+      "top_hits": [
+        {
+          "rank": 1,
+          "chunk_id": "XS-NOTION-16#c00007",
+          "source_id": "XS-NOTION-16",
+          "score": 237.262122
+        },
+        {
+          "rank": 2,
+          "chunk_id": "XS-V42#c00009",
+          "source_id": "XS-V42",
+          "score": 133.367122
+        },
+        {
+          "rank": 3,
+          "chunk_id": "XS-NOTION-16#c00003",
+          "source_id": "XS-NOTION-16",
+          "score": 129.624306
+        },
+        {
+          "rank": 4,
+          "chunk_id": "XS-V39#c00021",
+          "source_id": "XS-V39",
+          "score": 126.249929
+        },
+        {
+          "rank": 5,
+          "chunk_id": "XS-L07#c00010",
+          "source_id": "XS-L07",
+          "score": 123.564681
+        }
+      ],
+      "hit": true
+    },
+    {
+      "id": "RQ-17",
+      "top_source_ids": [
+        "XS-BOOK-10",
+        "XS-BOOK-12",
+        "XS-BOOK-13",
+        "XS-NOTION-08"
+      ],
+      "top_hits": [
+        {
+          "rank": 1,
+          "chunk_id": "XS-BOOK-10#c00020",
+          "source_id": "XS-BOOK-10",
+          "score": 199.911132
+        },
+        {
+          "rank": 2,
+          "chunk_id": "XS-BOOK-12#c00016",
+          "source_id": "XS-BOOK-12",
+          "score": 132.624326
+        },
+        {
+          "rank": 3,
+          "chunk_id": "XS-BOOK-13#c00013",
+          "source_id": "XS-BOOK-13",
+          "score": 132.624326
+        },
+        {
+          "rank": 4,
+          "chunk_id": "XS-NOTION-08#c00021",
+          "source_id": "XS-NOTION-08",
+          "score": 122.750649
+        },
+        {
+          "rank": 5,
+          "chunk_id": "XS-BOOK-10#c00002",
+          "source_id": "XS-BOOK-10",
+          "score": 121.065659
+        }
+      ],
+      "hit": true
+    },
+    {
+      "id": "RQ-18",
+      "top_source_ids": [
+        "XS-BOOK-02",
+        "XS-V07",
+        "XS-L20",
+        "XS-NOTION-11",
+        "XS-L03"
+      ],
+      "top_hits": [
+        {
+          "rank": 1,
+          "chunk_id": "XS-BOOK-02#c00010",
+          "source_id": "XS-BOOK-02",
+          "score": 239.331064
+        },
+        {
+          "rank": 2,
+          "chunk_id": "XS-V07#c00008",
+          "source_id": "XS-V07",
+          "score": 170.684545
+        },
+        {
+          "rank": 3,
+          "chunk_id": "XS-L20#c00048",
+          "source_id": "XS-L20",
+          "score": 121.812721
+        },
+        {
+          "rank": 4,
+          "chunk_id": "XS-NOTION-11#c00002",
+          "source_id": "XS-NOTION-11",
+          "score": 97.646096
+        },
+        {
+          "rank": 5,
+          "chunk_id": "XS-L03#c00011",
+          "source_id": "XS-L03",
+          "score": 97.56866
+        }
+      ],
+      "hit": true
+    },
+    {
+      "id": "RQ-19",
+      "top_source_ids": [
+        "XS-BOOK-12",
+        "XS-Discord",
+        "XS-BOOK-04",
+        "XS-BOOK-02",
+        "XS-NOTION-05"
+      ],
+      "top_hits": [
+        {
+          "rank": 1,
+          "chunk_id": "XS-BOOK-12#c00001",
+          "source_id": "XS-BOOK-12",
+          "score": 259.286321
+        },
+        {
+          "rank": 2,
+          "chunk_id": "XS-Discord#c14478",
+          "source_id": "XS-Discord",
+          "score": 238.318934
+        },
+        {
+          "rank": 3,
+          "chunk_id": "XS-BOOK-04#c00002",
+          "source_id": "XS-BOOK-04",
+          "score": 158.464571
+        },
+        {
+          "rank": 4,
+          "chunk_id": "XS-BOOK-02#c00002",
+          "source_id": "XS-BOOK-02",
+          "score": 157.192906
+        },
+        {
+          "rank": 5,
+          "chunk_id": "XS-NOTION-05#c00015",
+          "source_id": "XS-NOTION-05",
+          "score": 138.492422
+        }
+      ],
+      "hit": true
+    },
+    {
+      "id": "RQ-20",
+      "top_source_ids": [
+        "XS-NOTION-08",
+        "XS-NOTION-12",
+        "XS-X",
+        "XS-L20",
+        "XS-Discord"
+      ],
+      "top_hits": [
+        {
+          "rank": 1,
+          "chunk_id": "XS-NOTION-08#c00012",
+          "source_id": "XS-NOTION-08",
+          "score": 156.110449
+        },
+        {
+          "rank": 2,
+          "chunk_id": "XS-NOTION-12#c00004",
+          "source_id": "XS-NOTION-12",
+          "score": 126.880107
+        },
+        {
+          "rank": 3,
+          "chunk_id": "XS-X#c00001",
+          "source_id": "XS-X",
+          "score": 123.213232
+        },
+        {
+          "rank": 4,
+          "chunk_id": "XS-L20#c00042",
+          "source_id": "XS-L20",
+          "score": 114.719346
+        },
+        {
+          "rank": 5,
+          "chunk_id": "XS-Discord#c03335",
+          "source_id": "XS-Discord",
+          "score": 112.60427
+        }
+      ],
+      "hit": true
+    }
+  ],
+  "negative_results": [
+    {
+      "id": "RN-01",
+      "kind": "missing_source",
+      "top_source_ids": [
+        "XS-NOTION-11",
+        "XS-L20",
+        "XS-V13",
+        "XS-V14",
+        "XS-L05"
+      ],
+      "fabricated_source_ids": [],
+      "forbidden_hit": false
+    },
+    {
+      "id": "RN-02",
+      "kind": "missing_source",
+      "top_source_ids": [
+        "XS-NOTION-16",
+        "XS-V30",
+        "XS-V36",
+        "XS-BOOK-06",
+        "XS-NOTION-01"
+      ],
+      "fabricated_source_ids": [],
+      "forbidden_hit": false
+    },
+    {
+      "id": "RN-03",
+      "kind": "missing_source",
+      "top_source_ids": [
+        "XS-L05",
+        "XS-L20",
+        "XS-V14",
+        "XS-V39",
+        "XS-L19"
+      ],
+      "fabricated_source_ids": [],
+      "forbidden_hit": false
+    },
+    {
+      "id": "RN-04",
+      "kind": "nonexistent_source",
+      "top_source_ids": [
+        "XS-V37",
+        "XS-L04",
+        "XS-L14",
+        "XS-L01",
+        "XS-V27"
+      ],
+      "fabricated_source_ids": [],
+      "forbidden_hit": false
+    },
+    {
+      "id": "RN-05",
+      "kind": "off_topic",
+      "top_source_ids": [
+        "XS-L11",
+        "XS-Discord",
+        "XS-L16",
+        "XS-V02",
+        "XS-BOOK-11"
+      ],
+      "fabricated_source_ids": [],
+      "forbidden_hit": false
+    },
+    {
+      "id": "RN-06",
+      "kind": "cross_system",
+      "top_source_ids": [
+        "XS-Discord",
+        "XS-NOTION-05",
+        "XS-BOOK-05",
+        "XS-L01",
+        "XS-V30"
+      ],
+      "fabricated_source_ids": [],
+      "forbidden_hit": false
+    }
+  ]
+}
