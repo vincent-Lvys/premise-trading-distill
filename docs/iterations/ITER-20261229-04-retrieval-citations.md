@@ -105,3 +105,11 @@
 - `docs/reviews/ITER-20261229-04-retrieval-citations-domain-review.md`、`docs/reviews/ITER-20261229-04-retrieval-citations-compliance-review.md`
 - `docs/requirements/REQ-20261229-04-retrieval-citations.md`、`docs/iterations/ITER-20261229-04-retrieval-citations.md`
 - 本地派生（gitignored，不提交）：`data/index.sqlite`、`data/cleaned/`
+
+## 交付后复核（2026-12-29，Leader 提交后）
+
+- 提交 `837a4af`（`feat(retrieval): add local retrieval, citation validator and case cards [ITER-20261229-04-retrieval-citations]`，25 文件 / +8,339 行）。
+- 提交后在已提交工作区复跑 REQ §5.1：`REQ_EXIT=0`，AC1–AC9 全 PASS（`AC1 PASS files=6 pending=148`；`AC2 PASS chunks=18364 sources=103 digest=bdaa8bdc7eba`；`AC3 PASS hits=20/20 recall=1.0 unresolved=0 checked=1300`；`AC4 PASS negatives=6 kinds=['cross_system', 'missing_source', 'nonexistent_source', 'off_topic'] missing_cov=4`；`AC5 PASS seed=10/10 rules=148/148 terms=37/37 probes=16 pbad=0`；`AC6 PASS cards=4 citations=72 quote_chars=1585 combined=6033`；`AC7 PASS lines=72`；`AC8 PASS total_passed=157 orig_passed=98`；`AC9 PASS scanned=72 violations=0`）。
+- 无环境变量 `env -u XINSHEN_CORPUS_DIR python3 -m pytest -q`：`157 passed`。
+- CI 同口径 `git ls-files` 卫生/隐私扫描：`TRACKED 148 SCANNED 148 PROBLEMS 0`，exit 0。
+- 结论：AC1–AC9 9/9 通过，可合并入 main。
