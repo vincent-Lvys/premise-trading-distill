@@ -110,4 +110,8 @@
 
 ## 交付后复核（2026-12-29，Leader 提交后）
 
-- 待提交后回填。
+- 提交 `de6ba77`（`feat(ledger): add ledger parser and entry review workflow [ITER-20261229-05-ledger-entry-review]`，33 文件 / +9,362 行）。
+- 提交后在已提交工作区复跑 REQ §5.1：`REQ_EXIT=0`，AC1–AC9 全 PASS（`AC1 PASS files=11 pending=180`；`AC2 PASS seed_trades=6 errs=0`；`AC3 PASS xlsx_csv_equal=yes errs=0`；`AC4 PASS errs=0`；`AC5 PASS errs=0`；`AC6 PASS citations=152 unique=70 corpus=on checked=70/70 rules=148/148`；`AC7 PASS md_lines=160 errs=0`；`AC8 PASS total_passed=282 orig_passed=157 ledger=80 review=45`；`AC9 PASS scanned=78 violations=0`）。
+- 无环境变量 `env -u XINSHEN_CORPUS_DIR python3 -m pytest -q`：`282 passed`（0 skipped）。
+- CI 同口径 `git ls-files` 卫生/隐私扫描：`TRACKED 180 SCANNED 179 PROBLEMS 0`，exit 0。
+- 结论：AC1–AC9 9/9 通过，可合并入 main。
