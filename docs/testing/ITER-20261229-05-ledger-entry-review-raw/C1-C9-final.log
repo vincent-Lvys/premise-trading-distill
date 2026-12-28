@@ -1,0 +1,64 @@
+== date: 2026-12-29T04:42:45+08:00
+== role: qa-iter5 (independent QA; not a builder)
+== scope: REQ-20261229-05-ledger-entry-review v1.0 §5.1 C1–C9 full block — FINAL RERUN (after domain/compliance reviews finalized 通过 / 驳回：0 and QA report on disk)
+== repo: premise-trading-distill  branch: iter/ITER-20261229-05-ledger-entry-review  head: 793fd7e4cfa312cd934cb59f942fea8896f2d9d3
+== python: Python 3.12.3  pytest: pytest 9.2.0
+== script: /tmp/iter5_req_qa.sh  lines=1172  sha256=cbe7ffbeaf247f3e0fc4ada9cb958f7a7499411ddfdd9c96fea3781d72b034dd  bash -n: OK
+== env: XINSHEN_CORPUS_DIR=<set; read-only corpus root; value omitted from log>
+== reviews at final rerun: domain-review sha256=e36acb0d6b9cad9b6241c631f0088d5608757dc07937d3542a995abba9111d19 lines=198; compliance-review sha256=a895c24ea59b1701bbe759f0c77dfd381103b5ca6a19e19da5aa5e5d1bcc8fde lines=153
+== command: XINSHEN_CORPUS_DIR=<corpus-root> bash /tmp/iter5_req_qa.sh
+== --- stdout/stderr begin ---
+AC1 PASS files=11 pending=179
+AC2 PASS seed_trades=6 errs=0
+AC3 PASS xlsx_csv_equal=yes errs=0
+AC4 PASS errs=0
+AC5 PASS errs=0
+AC6 PASS citations=152 unique=70 corpus=on checked=70/70 rules=148/148
+AC7 PASS md_lines=160 errs=0
+AC8 PASS total_passed=282 orig_passed=157 ledger=80 review=45
+AC9 PASS scanned=78 violations=0
+== --- stdout/stderr end ---
+exit_code=0
+
+== POSTWRITE-C9 sanity: 2026-12-29T04:44:55+08:00
+== scope: re-run of REQ §5.1 C9 segment (extracted verbatim: awk '/^# ---- C9 /{p=1} p', 118 lines, sha256=de325130ff3cbaa98c98ff8d52f4fce4a541d8126d0d56050e0b2293a45d2039) after QA test report final update
+== command: bash /tmp/iter5_c9_only.sh
+== --- stdout/stderr begin ---
+AC9 PASS scanned=78 violations=0
+== --- stdout/stderr end ---
+exit_code=0
+
+== POSTWRITE-C9-2 sanity (report final state, unchanged after this check): 2026-12-29T04:45:05+08:00
+== report sha256=fa5ea932bba1813a57f56e665fcfd4a36f9feacab0c2ffa18c6e6fca07fc1cd2 lines=274
+== command: bash /tmp/iter5_c9_only.sh
+== --- stdout/stderr begin ---
+AC9 PASS scanned=78 violations=0
+== --- stdout/stderr end ---
+exit_code=0
+
+== POSTWRITE-C9-3 sanity (report final edited state, unchanged after this check): 2026-12-29T04:45:19+08:00
+== report sha256=6307013e8f81e7cf8e8057614713f5714aeb0671c39ffdf58a2fcc05a2a246f6 lines=274 bytes=58031
+== command: bash /tmp/iter5_c9_only.sh
+== --- stdout/stderr begin ---
+AC9 PASS scanned=78 violations=0
+== --- stdout/stderr end ---
+exit_code=0
+
+== FINAL-RERUN-2 (current workspace state; after Leader updated tracked CHANGELOG.md at 04:45:37 with iteration-5 record): 2026-12-29T04:45:54+08:00
+== repo: premise-trading-distill  branch: iter/ITER-20261229-05-ledger-entry-review  head: 793fd7e4cfa312cd934cb59f942fea8896f2d9d3
+== script: /tmp/iter5_req_qa.sh  lines=1172  sha256=cbe7ffbeaf247f3e0fc4ada9cb958f7a7499411ddfdd9c96fea3781d72b034dd
+== reviews: domain sha256=e36acb0d6b9cad9b6241c631f0088d5608757dc07937d3542a995abba9111d19 lines=198; compliance sha256=a895c24ea59b1701bbe759f0c77dfd381103b5ca6a19e19da5aa5e5d1bcc8fde lines=153
+== env: XINSHEN_CORPUS_DIR=<set; read-only corpus root; value omitted from log>
+== command: XINSHEN_CORPUS_DIR=<corpus-root> bash /tmp/iter5_req_qa.sh
+== --- stdout/stderr begin ---
+AC1 PASS files=11 pending=180
+AC2 PASS seed_trades=6 errs=0
+AC3 PASS xlsx_csv_equal=yes errs=0
+AC4 PASS errs=0
+AC5 PASS errs=0
+AC6 PASS citations=152 unique=70 corpus=on checked=70/70 rules=148/148
+AC7 PASS md_lines=160 errs=0
+AC8 PASS total_passed=282 orig_passed=157 ledger=80 review=45
+AC9 PASS scanned=78 violations=0
+== --- stdout/stderr end ---
+exit_code=0
