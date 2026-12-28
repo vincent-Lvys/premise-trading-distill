@@ -1,0 +1,96 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-and-hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pytest
+
+      - name: Run pytest
+        run: python -m pytest -q
+
+      - name: Run schema evals
+        run: python evals/run_all.py --suite schema
+
+      - name: Repository hygiene and privacy scan (git ls-files)
+        run: |
+          python3 - <<'PY'
+          import re
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          files = subprocess.check_output(["git", "ls-files"], text=True, encoding="utf-8").splitlines()
+          if not files:
+              print("No tracked files found")
+              sys.exit(1)
+
+          bad_name = re.compile(
+              r"(^|/)data(/|$)"
+              r"|(^|/)(\.env[^/]*|.*\.key|.*\.pem|id_rsa.*|id_ed25519.*|cookies?.*|credentials?.*|secrets?\.(json|ya?ml)|.*token.*)(/|$)"
+              r"|\.(mp4|srt|wav|m4a|mp3)$"
+              r"|\.raw\.txt$"
+              r"|(^|/)(transcripts|transcripts_fixed|transcripts_zh|discord|notion|corpus|cleaned)/"
+              r"|XinShenTrades_课本"
+          )
+          email_re = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+          cred_re = re.compile(
+              r"ghp_[A-Za-z0-9]{20,}"
+              r"|github_pat_[A-Za-z0-9_]{20,}"
+              r"|-----BEGIN [A-Z ]+PRIVATE KEY-----"
+              r"|AKIA[0-9A-Z]{16}"
+              r"|sk-[A-Za-z0-9]{20,}"
+          )
+          allowed_email = {"git" + chr(64) + "github.com"}
+          problems = []
+
+          for f in files:
+              if bad_name.search(f):
+                  problems.append("tracked forbidden path: " + f)
+
+          scanned = 0
+          for f in files:
+              try:
+                  text = Path(f).read_text(encoding="utf-8")
+              except (UnicodeDecodeError, OSError):
+                  continue
+              scanned += 1
+              for lineno, line in enumerate(text.splitlines(), 1):
+                  for m in email_re.finditer(line):
+                      addr = m.group(0)
+                      if addr in allowed_email or addr.endswith("users.noreply.github.com"):
+                          continue
+                      problems.append("possible email: %s:%d" % (f, lineno))
+                  if cred_re.search(line):
+                      problems.append("possible credential: %s:%d" % (f, lineno))
+
+          print("SCANNED_FILES", scanned)
+          print("PROBLEMS", len(problems))
+          for p in problems[:50]:
+              print(p)
+          sys.exit(1 if problems else 0)
+          PY

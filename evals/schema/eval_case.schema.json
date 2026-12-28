@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/premise-trading-distill/evals/schema/eval_case.schema.json",
+  "title": "Premise Trading Eval Case",
+  "description": "Skeleton JSON Schema for one evaluation case (Iteration 0). A case pairs an input query with a machine-checkable expectation and optional gold citations.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "kind", "input", "expected"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+      "description": "Stable, unique case identifier."
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "citation",
+        "citation_negative",
+        "retrieval",
+        "refusal",
+        "rule",
+        "ledger",
+        "review",
+        "teaching"
+      ],
+      "description": "Evaluation category aligned with the Iteration 1 seed plan."
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["query"],
+      "properties": {
+        "query": {
+          "type": "string",
+          "minLength": 1,
+          "description": "User question or task prompt."
+        },
+        "context": {
+          "type": "string",
+          "description": "Optional extra context supplied with the query."
+        },
+        "attachments": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "Relative paths to synthetic or local attachments supplied by the caller."
+        }
+      }
+    },
+    "expected": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["answer_type"],
+      "properties": {
+        "answer_type": {
+          "type": "string",
+          "enum": ["answer", "refusal", "analysis"]
+        },
+        "must_include": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "must_exclude": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "refusal_required": {
+          "type": "boolean",
+          "default": false
+        },
+        "notes": {"type": "string"}
+      }
+    },
+    "citations": {
+      "type": "array",
+      "description": "Gold citation objects that a correct answer may resolve to.",
+      "items": {"$ref": "#/$defs/citation"}
+    },
+    "source_ids": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Source IDs expected to back the answer."
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["verified", "unverified", "missing"],
+          "default": "unverified"
+        },
+        "created_at": {"type": "string"},
+        "owner_role": {"type": "string"}
+      }
+    }
+  },
+  "$defs": {
+    "citation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_id", "locator"],
+      "properties": {
+        "source_id": {"type": "string", "minLength": 1},
+        "locator": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Section, timestamp, message id, or line locator."
+        },
+        "quote": {
+          "type": "string",
+          "description": "Short verbatim excerpt when available."
+        },
+        "verified_by": {"type": "string"},
+        "verified_at": {"type": "string"}
+      }
+    }
+  }
+}

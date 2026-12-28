@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/premise-trading-distill/evals/schema/eval_suite.schema.json",
+  "title": "Premise Trading Eval Suite",
+  "description": "Skeleton JSON Schema for a named, versioned evaluation suite (a collection of eval cases).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "version", "cases"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9._-]*$",
+      "description": "Suite name, e.g. schema or retrieval."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Semantic version of the suite contents."
+    },
+    "description": {"type": "string"},
+    "cases": {
+      "type": "array",
+      "items": {"$ref": "eval_case.schema.json"},
+      "description": "Ordered list of eval cases conforming to eval_case.schema.json."
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "created_at": {"type": "string"},
+        "case_count": {"type": "integer", "minimum": 0},
+        "notes": {"type": "string"}
+      }
+    }
+  }
+}

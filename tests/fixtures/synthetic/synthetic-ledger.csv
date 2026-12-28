@@ -1,0 +1,5 @@
+trade_id,account,symbol,side,open_time_utc,close_time_utc,entry_price,exit_price,quantity,fees_usd,currency,note
+SYN-0001,SYN-ACCT-ALPHA,NQZ30,LONG,2030-01-15T09:31:00Z,2030-01-15T09:48:00Z,21500.25,21512.50,1,2.10,USD,synthetic placeholder row
+SYN-0002,SYN-ACCT-ALPHA,NQZ30,SHORT,2030-01-15T10:05:00Z,2030-01-15T10:22:00Z,21540.00,21528.75,1,2.10,USD,synthetic placeholder row
+SYN-0003,SYN-ACCT-BETA,ESZ30,LONG,2030-02-03T14:30:00Z,2030-02-03T15:10:00Z,5420.50,5418.25,2,4.20,USD,synthetic placeholder row
+SYN-0004,SYN-ACCT-BETA,ESZ30,SHORT,2030-02-04T13:45:00Z,2030-02-04T14:05:00Z,5432.00,5441.00,1,2.10,USD,synthetic placeholder row

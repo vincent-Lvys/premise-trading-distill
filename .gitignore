@@ -1,0 +1,62 @@
+# ---- 本地数据与派生层（绝不入库）----
+/data/
+/private/
+
+# ---- 环境与凭据 ----
+.env
+.env.*
+*.key
+*.pem
+id_rsa*
+id_ed25519*
+cookies*.txt
+credentials*.json
+secrets*.json
+secrets*.yml
+secrets*.yaml
+
+# ---- 原始语料 / 转写 / 媒体（仅本地只读引用，不入库）----
+/corpus/
+/raw/
+/transcripts/
+/transcripts_fixed/
+/transcripts_zh/
+/discord/
+/notion/
+*.mp4
+*.srt
+*.wav
+*.m4a
+*.mp3
+*.raw.txt
+
+# ---- 检索索引与派生数据库 ----
+*.sqlite
+*.sqlite3
+*.db
+
+# ---- 个人交割单（仅仓库根忽略；tests/fixtures/ 下的合成样例不受影响）----
+/trades*
+/ledger*
+/交割单*
+
+# ---- Python 缓存 / 虚拟环境 ----
+__pycache__/
+*.py[cod]
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# ---- 临时文件与编辑器 ----
+*.tmp
+*.swp
+*.swo
+*~
+*.bak
+
+# ---- 系统文件 ----
+.DS_Store
+Thumbs.db
