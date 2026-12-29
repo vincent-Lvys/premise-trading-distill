@@ -1,0 +1,21 @@
+== QA terminal run (C1-C9-final; v1.5 block, HEAD ea1cb2e): 2026-12-29T02:30:39Z -> 2026-12-29T02:35:46Z ==
+REQ_SHA256=d1eb5a33e6f9a2dfc6cb7086d9ba10c29c5dd79959c9e4683a5ca8de3cc0f3fc REQ_LINES=2402 REQ_BYTES=262422 REQ_VERSION=v1.5
+SCRIPT_SHA256=a2ca7bfd84e0631d9018ead0bcf0645ddc73a60b71ff3c335f4115d13226a097 SCRIPT_LINES=1792 SCRIPT_BYTES=93515
+MAKE=absent GITLEAKS=absent XINSHEN_CORPUS_DIR=unset(invocation) HEAD=ea1cb2e WORKTREE=untracked(domain-review d6ed94c8,compliance-review d50af46b,qa-plan,qa-report-draft,qa-raw)
+== BEGIN CHECK OUTPUT ==
+== Iteration 9 全量评测 + CI 门禁 + 开源发布 v0.1（ITER-20261229-09-eval-release）检查 ==
+AC1 PASS deliverables=20 pending=279
+AC2 PASS suites=11 passed=429 retrieval_live=ran
+AC3 PASS report_lines=231 suites=11 passed_sum=429
+NOTE AC4: XINSHEN_CORPUS_DIR unset/invalid; skip build_leakage_fingerprints corpus-on --check
+AC4 PASS fingerprints=8494 bytes=229710 commits=33 corpus_off
+NOTE AC5: gitleaks not installed locally; fallback stdlib credential scan over pending files
+AC5 PASS ci_steps=11 gitleaks=fallback clean=make=no
+AC6 PASS docs=5 license_sha_ok changelog_tokens=10 pyproject=0.1.0
+AC7 PASS pytest_passed=719 collected=719 new=133 orig16=489 iter8=97 hostile=133
+AC8 PASS files_scanned=138 citations=318 chars=7373 max=68
+NOTE AC9: tag v0.1.0 not created yet (Leader post-delivery action per REQ 4.9)
+AC9 PASS plan=ok report=ok raw_files=6 domain=ok compliance=ok iter=ok
+ALL CHECKS PASS (AC1-AC9)
+== END CHECK OUTPUT ==
+EXIT_CODE=0

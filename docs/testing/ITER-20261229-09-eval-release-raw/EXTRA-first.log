@@ -1,0 +1,15 @@
+== QA EXTRA checks E1-E13: cwd=<REPO> make_available=False gitleaks_available=False XINSHEN_CORPUS_DIR=present(readonly) HEAD=ea1cb2e ==
+E1 PASS full pytest passed=719 skipped=0 failed=0 errors=0 rc=0 (expected 719)
+E2 PASS hostile new-4-tests passed=133 skipped=0 failed=0 errors=0 rc=0 (expected 133)
+E3 PASS collected new=46/26/19/42 total=133 (min 25/15/12/12 total>=64) orig16=489 (>=489) iter8=97 (>=97)
+E4 PASS json canonical/hash/keys OK; report lines=231 h2=9 kw=35 table=11 rows match; fingerprint_hits=0
+E5 FAIL fp 13 keys/8494/24hex/sha/bytes=229710/canonical; scan_history text+json deterministic 15 keys; HISTORY_SCAN commits=33 blobs=305 blobs_skipped=2 paths=269 current_files=277 fingerprints=8494 fingerprint_hits=0 path_violations=0 email_violations=0 credential_violations=0 commit_message_violations=0; errs=['scan_history counts']
+E6 PASS ci 11 steps/subs; gitleaks toml narrow allowlist; Makefile 7 recipes; clean copy (clone+pending, no data) demo 5 artifacts 3-way equal; demo-check/eval-check/scan-history/test PASS (test passed=719)
+E7 PASS run 52424354766@d67ba422 success 11/11 steps gitleaks_no_leaks=True commits=32 blobs=301; run 52429108781@ea1cb2e3 success 11/11 steps gitleaks_no_leaks=True commits=33 blobs=305
+E8 PASS pending=278 scanned=277 skipped_binary=1 path_violations=0 email_violations=0 credential_violations=0 data_pending=0 data_index_tracked=False
+E9 PASS citations=318 (rubric=148 term=37 case=72 teach=61) chars=7373 max=68; M/D changed=MOD6 (6); immutable_diff=0
+E10 PASS 5 docs lines/H2/kw OK (README.md:169L/12H2, CONTRIBUTING.md:74L/6H2, SECURITY.md:52L/5H2, THIRD_PARTY_NOTICES.md:42L/5H2, v0.1.0.md:83L/7H2); LICENSE sha+diff OK; CHANGELOG 10 tokens/13 kw/0 literals; pyproject diff 1 line; NEW_PLUS_MOD 0 literals/tokens, isolation 0; NEW14 clean
+E11 PASS suite all x2 + hostile byte-equal to committed; EVAL_CHECK PASS/tampered FAIL; citations_corpus=PASS328; retrieval_live=ran
+E12 FAIL repo_tree_unchanged=False data_unchanged=True diff_count=3
+E13 PASS QA evidence self-check scanned=6 violations(local_path=0 email=0 cred=0 promise=0 direction=0 reject/final=0) report_present=False excluded_current_log=True
+== EXTRA SUMMARY: total=13 passed=11 failed=2 ==

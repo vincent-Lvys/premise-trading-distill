@@ -6,6 +6,12 @@
 
 ### Added
 
+- （暂无）
+
+## [0.1.0] - 2026-12-29
+
+### Added
+
 - **ITER-20261228-00-iteration0**（Iteration 0 — 项目骨架 + 团队 + 评测骨架）：
   - Git 仓库初始化（默认分支 `main`，远程 `vincent-Lvys/premise-trading-distill`）。
   - 项目骨架文件：`.gitignore`、`LICENSE`（代码 MIT；文档/知识卡 CC BY 4.0 说明）、`README.md`、`CHANGELOG.md`、`pyproject.toml`、`.github/workflows/ci.yml`。
@@ -78,3 +84,21 @@
   - 需求与勘误：`REQ-20261229-08-skill-demo.md` v1.3（1,994 行，sha256 `f8449af2…`；v1.0→v1.1 `open_positions` 为 list `[]`→v1.2 仓库根两文件标记→v1.3 R1 触发词合规改写与 `素材未覆盖` 笔误；唯一 bash 检查块 1,522 行 sha256 `7b1019a5…`）。
   - 独立 QA 与审校：QA `qa-iter8` 首跑 AC1–AC8 PASS、AC9 预期失败 → 证据落盘后终态 `C1-C9-final-after-review.log` `ALL CHECKS PASS (AC1-AC9)`、EXIT 0；领域审校 `domain-review-iter8` 通过/驳回 0（103 行、sha256 `911445d1…`，阻塞 0，非阻塞 N-1..N-5）；合规审校 `compliance-review-iter8` 通过/驳回 0（100 行、sha256 `8b340cd6…`，阻塞 0，非阻塞 O-1..O-6，O-1 ITER 路径字面量由 Leader 改占位后闭环）；AC1–AC9 9/9 通过。
   - 迭代留痕：`docs/requirements/REQ-20261229-08-skill-demo.md`（v1.3）、`docs/iterations/ITER-20261229-08-skill-demo.md`（AC1–AC9 9/9 通过）、`docs/testing/`（计划 86 行 / 报告 103 行 / raw 5 日志：`C1-C9-first.log`/`EXTRA-first.log`/`C1-C9-final.log`/`EXTRA-final.log`/`C1-C9-final-after-review.log`）、`docs/reviews/ITER-20261229-08-skill-demo-domain-review.md`、`docs/reviews/ITER-20261229-08-skill-demo-compliance-review.md`。
+
+- **ITER-20261229-09-eval-release**（Iteration 9 — 全量评测 + CI 门禁 + 开源发布 v0.1）：
+  - 全量评测运行器 `evals/run_all.py`：11 个门禁套件（`schema`/`citations`/`retrieval`/`refusal`/`tristate`/`teaching`/`record_review`/`entry_review`/`demo`/`compliance`/`determinism`）合计 429 项检查 + 2 个可选套件（`citations_corpus`、`retrieval_live`）；`--suite`/`--out`/`--check`；纯标准库、无原始语料、无网络、确定性；`--check` 逐字节比对入库结果。
+  - 评测结果 `evals/results/v0.1.0.json`（确定性、无时间戳/本机路径/原文）与评测报告 `docs/evals/eval-report-v0.1.md`（9 个 H2、逐套件表与 JSON 逐行一致）：`recall@5` 1.00、引用结构可解析 100%（328 项）、拒答 15/15、规则三态 13/13、禁用词 0、引文预算 7,373/12,000 字符（单条 ≤120、实测最大 68）。
+  - 全历史 + n-gram 指纹：`scripts/scan_history.py`（只读扫描全部历史 blob、提交元数据与当前待提交文件）、`scripts/build_leakage_fingerprints.py` 与只存哈希的 `knowledge/corpus_fingerprints.json`（8,494 条 24-hex 指纹，shingle 120 / stride 96）。
+  - CI 门禁：`.github/workflows/ci.yml` 11 步完整门禁（pytest、schema、全量评测与 `cmp`、干净克隆 `make demo`/`make demo-check`/`make test`/全量 eval `cmp`、`git ls-files` 卫生隐私扫描、`scripts/scan_history.py`、固定版本 `gitleaks` v8.18.4 0 命中）；`.gitleaks.toml` 窄 allowlist；`Makefile` 新增 `eval`、`eval-check`、`scan-history`（`.PHONY` 7 目标）。
+  - 开源材料与版本：`README.md` 重写为 v0.1.0（三能力、快速开始、Skill 安装、评测与门禁、边界与隐私、许可、免责声明）；新增 `CONTRIBUTING.md`、`SECURITY.md`、`THIRD_PARTY_NOTICES.md`、`docs/releases/v0.1.0.md`（Release 正文，`--notes-file`）；`CHANGELOG.md` 整理 `[0.1.0] - 2026-12-29` 发布节；`pyproject.toml` 版本 `0.0.0` → `0.1.0`（`dependencies = []` 保持）。
+  - 测试：新增 `tests/test_eval_full.py`、`tests/test_history_scan.py`、`tests/test_ci_release.py`、`tests/test_release_docs.py` 共 4 个测试文件（≥64 tests，无 env 与 hostile env 均通过、0 skipped）；原有 586 tests 零回归，全量 pytest ≥650。
+  - 文档与合规：5 份开源文档（`README.md`、`CONTRIBUTING.md`、`SECURITY.md`、`THIRD_PARTY_NOTICES.md`、`docs/releases/v0.1.0.md`）满足行数、二级标题、关键词与免责声明契约；公开合规扫描 10 类零违规；引用预算 318 条 / 7,373 字符、单条最大 68 ≤120；体系隔离 0 违规。
+  - 版本与发布：`pyproject.toml` 版本 `0.1.0`；tag `v0.1.0` 与 GitHub Release 由 Leader 在合并入 `main` 且 CI 全绿后创建（Release 正文使用 `docs/releases/v0.1.0.md`，`--notes-file`），发布证据记入 `docs/iterations/ITER-20261229-09-eval-release.md`。
+  - 验证：AC1–AC9 检查块（C1–C9）与 QA/审校证据落盘；以 `git ls-remote --tags origin v0.1.0` 与 `gh release view v0.1.0` 核验 tag 与 Release。
+  - 可选套件：`citations_corpus`（`XINSHEN_CORPUS_DIR` 有效时 `CitationValidator` 逐条回源 328/328；未设置或无效时 `SKIP` 退出 0）与 `retrieval_live`（本地有 `data/index.sqlite` 与 `data/cleaned/` 时重跑检索评测，否则 `SKIP` 退出 0）。
+  - 指纹数据：`knowledge/corpus_fingerprints.json` 仅含 24-hex SHA-256 前缀哈希（8,494 条，18,960 单元 / 8,624 窗口），不含原文与 CJK；`scripts/build_leakage_fingerprints.py` 为纯标准库生成/校验器。
+  - 合规与卫生：14 个新文件 + 6 个修改文件满足路径卫生、UTF-8/LF、零本机路径/非白名单邮箱/凭据、9+8 禁用词零字面量、体系隔离与免责声明契约。
+
+### Security
+
+- **ITER-20261229-09-eval-release**：仓库卫生与隐私扫描（`git ls-files` 路径/邮箱/凭据）；全历史 + n-gram 指纹扫描 `scripts/scan_history.py`；CI 固定版本 `gitleaks` v8.18.4（校验和校验、`--exit-code 1`、0 命中）与 `.gitleaks.toml` 窄 allowlist；零第三方运行时依赖（`dependencies = []`）与凭据扫描兜底；原始语料/完整文字稿/个人数据/凭据不入库。

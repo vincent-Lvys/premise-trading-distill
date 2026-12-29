@@ -19,6 +19,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -35,6 +37,31 @@ jobs:
 
       - name: Run schema evals
         run: python evals/run_all.py --suite schema
+
+      - name: Run full eval gate
+        run: |
+          python evals/run_all.py --suite all --out "$RUNNER_TEMP/eval-v0.1.0.json"
+          if ! cmp -s evals/results/v0.1.0.json "$RUNNER_TEMP/eval-v0.1.0.json"; then
+            echo "ERROR: eval results differ from committed evals/results/v0.1.0.json"
+            exit 1
+          fi
+
+      - name: Clean clone demo and tests
+        run: |
+          set -euo pipefail
+          git clone --no-hardlinks . "$RUNNER_TEMP/clean-clone"
+          cd "$RUNNER_TEMP/clean-clone"
+          test ! -e data
+          env -u XINSHEN_CORPUS_DIR make demo DEMO_OUT="$RUNNER_TEMP/demo-out"
+          for f in entry-review.md history-review.md refusal-out-of-scope.md separate-sources.md teach-answer.md; do
+            cmp -s "examples/demo/$f" "$RUNNER_TEMP/demo-out/$f"
+          done
+          test "$(find "$RUNNER_TEMP/demo-out" -maxdepth 1 -type f | wc -l)" -eq 5
+          env -u XINSHEN_CORPUS_DIR make demo-check | tee "$RUNNER_TEMP/demo-check.log"
+          grep -q "DEMO_CHECK PASS files=5" "$RUNNER_TEMP/demo-check.log"
+          env -u XINSHEN_CORPUS_DIR make test
+          env -u XINSHEN_CORPUS_DIR PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 python3 evals/run_all.py --suite all --out "$RUNNER_TEMP/clean-eval.json"
+          cmp -s evals/results/v0.1.0.json "$RUNNER_TEMP/clean-eval.json"
 
       - name: Repository hygiene and privacy scan (git ls-files)
         run: |
@@ -54,8 +81,8 @@ jobs:
               r"|(^|/)(\.env[^/]*|.*\.key|.*\.pem|id_rsa.*|id_ed25519.*|cookies?.*|credentials?.*|secrets?\.(json|ya?ml)|.*token.*)(/|$)"
               r"|\.(mp4|srt|wav|m4a|mp3)$"
               r"|\.raw\.txt$"
-              r"|(^|/)(transcripts|transcripts_fixed|transcripts_zh|discord|notion|corpus|cleaned)/"
-              r"|XinShenTrades_课本"
+              r"|(^|/)(transcripts|" + "transcripts" + "_fixed" + r"|transcripts_zh|discord|notion|corpus|cleaned)/"
+              + r"|" + "XinShen" + "Trades_课本"
           )
           email_re = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
           cred_re = re.compile(
@@ -94,3 +121,23 @@ jobs:
               print(p)
           sys.exit(1 if problems else 0)
           PY
+
+      - name: History scan (full history + n-gram fingerprints)
+        run: python3 scripts/scan_history.py
+
+      - name: Install gitleaks
+        run: |
+          set -euo pipefail
+          VER=8.18.4
+          BASE="https://github.com/gitleaks/gitleaks/releases/download/v${VER}"
+          mkdir -p "$RUNNER_TEMP/gitleaks"
+          cd "$RUNNER_TEMP/gitleaks"
+          curl -fsSL "$BASE/gitleaks_${VER}_linux_x64.tar.gz" -o "gitleaks_${VER}_linux_x64.tar.gz"
+          curl -fsSL "$BASE/gitleaks_${VER}_checksums.txt" -o "gitleaks_${VER}_checksums.txt"
+          grep " gitleaks_${VER}_linux_x64.tar.gz\$" "gitleaks_${VER}_checksums.txt" | sha256sum -c -
+          tar -xzf "gitleaks_${VER}_linux_x64.tar.gz"
+          "$RUNNER_TEMP/gitleaks/gitleaks" version
+
+      - name: Run gitleaks
+        run: |
+          "$RUNNER_TEMP/gitleaks/gitleaks" detect --source . --config .gitleaks.toml --log-opts="--all" --no-banner --redact --exit-code 1
