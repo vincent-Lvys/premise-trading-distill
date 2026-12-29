@@ -1,17 +1,24 @@
-"""历史复盘（L0 记录层）报告引擎与 Markdown 渲染（Iteration 6 / REQ-20261229-06 §4 冻结契约）。
+"""历史复盘（L0 记录层 / L2 本地 OHLCV 行情）报告引擎与 Markdown 渲染。
 
-本模块只读本地规则库与交割单解析结果（``premise_distill.ledger.parse_ledger``），
-不联网、不调用 LLM、不写文件（CLI 的 ``--out-json`` / ``--out-md`` 除外）。
+L0（Iteration 6 / REQ-20261229-06 §4 冻结契约）：只读本地规则库与交割单解析结果
+（``premise_distill.ledger.parse_ledger``），``ohlcv=None`` 时输出与 v0.1.0 逐字节
+一致；L2（Iteration 10 / REQ-20261229-10 §4 冻结契约）：``ohlcv=<适配器>`` 时在 L0
+字段基础上追加 ``market_data``（工程实现行情特征，非规则判定）。
+
+本模块不联网、不调用 LLM、不写文件（CLI 的 ``--out-json`` / ``--out-md`` 除外）。
 仅使用 Python 标准库与 ``premise_distill`` 包内模块。
 
-L0 记录层边界：
-- 报告恒声明 ``info_level="L0"``、``market_data_read=false``、``未读取行情``；
-- ``review_history`` 不接受 L1 用户上下文（``context`` 非 None → ``bad_context``），
-  不接受 L2/OHLCV 行情输入（``ohlcv`` 非 None → ``l2_not_supported``）；
+边界：
+- L0 报告声明 ``info_level="L0"``、``market_data_read=false``、``未读取行情``；
+- L2 报告声明 ``info_level="L2"``、``market_data_read=true``，所有行情读取经
+  ``visible_bars(bars, as_of)`` 截断（仅保留 ``timestamp <= as_of`` 的 bars，防未来函数）；
+  行情特征标 ``engineering_implementation``，不是规则判定、不是小新神原文引用；
+- ``review_history`` 不接受 L1 用户上下文（``context`` 非 None → ``bad_context``）；
+  ``ohlcv`` 非 None 且不是可用适配器 → ``bad_ohlcv``（``l2_not_supported`` 为历史/保留码，
+  不再抛出）；
 - ``did_right`` / ``did_wrong`` 只依据记录层字段（``stop_price``、``r_multiple`` 是否为
-  null、``flags``），不读取盈亏数值或 R 倍数正负，禁止以盈亏倒推；
-- ``visible_bars`` 为防未来函数纯函数（只保留 ``timestamp <= as_of`` 的 bars）；
-  ``OHLCVAdapter`` 冻结 v0.2 适配接口。
+  null、``flags``），不读取盈亏数值或 R 倍数正负，也不因行情特征改变，禁止以盈亏倒推；
+- ``OHLCVAdapter`` 冻结 v0.2 适配接口。
 
 本报告仅供学习研究，不构成投资建议。
 """
@@ -20,6 +27,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import re
 import sys
@@ -29,6 +37,12 @@ from pathlib import Path
 from typing import Protocol, runtime_checkable
 
 from premise_distill.ledger import LedgerError, parse_ledger
+from premise_distill.review.ohlcv import (
+    DEFAULT_MULTIPLIERS,
+    ROOT_SYMBOLS,
+    CsvOHLCVAdapter,
+    symbol_root,
+)
 
 __all__ = [
     "review_history",
@@ -78,6 +92,16 @@ OHLCV_NOTICE = (
     "v0 记录层复盘未启用 OHLCV 行情层（L2）：传入 ohlcv 会以 l2_not_supported 确定性拒绝；"
     "v0.2 开放行情层后必须只使用 timestamp <= as_of 的 bars（防未来函数）。"
 )
+
+# REQ-20261229-10 §4.2 / §4.4 冻结文本常量
+INFO_LEVEL_NOTICE_L2 = "本报告信息级别为 L2：在 L0 记录层字段基础上，读取本地 OHLCV 行情并输出工程实现（engineering_implementation）行情特征；行情特征不代表规则判定，不改变 rule_comparison / did_right / did_wrong / to_confirm 状态，所有行情读取经 visible_bars(as_of) 截断（防未来函数），HTF/DOL/清扫/位移/IFVG/CISD 等仍需人工判断或素材未覆盖。"
+MARKET_DATA_NOTICE_L2 = "已读取本地 OHLCV 行情（L2）：行情来源与覆盖见 market_data；行情特征仅作事实证据（engineering_implementation），不判断入场质量或行情方向，不输出交易指令，HTF/DOL/清扫/位移/IFVG/CISD 等仍需人工判断或素材未覆盖。"
+OHLCV_NOTICE_L2 = "L2 已启用本地 OHLCV 行情读取（CsvOHLCVAdapter 或注入的 OHLCVAdapter 实现）：所有行情读取经 visible_bars(as_of=...) 截断（仅保留 timestamp <= as_of 的 bars，防未来函数）；行情特征标 engineering_implementation，不是规则引用。"
+NOT_RULE_CITATION_TEXT = "工程实现特征：不是规则判定，不是小新神原文引用，不改变 rule_comparison / did_right / did_wrong / to_confirm 状态。"
+LABEL_ENGINEERING = "engineering_implementation"
+AS_OF_RULE_TEXT = "每笔已平仓交易 as_of=exit_time，查询 start=floor_min(entry_time)、end=as_of；每个未平仓持仓先以 start=floor_min(entry_time)、end=as_of=9999-12-31T23:59:59Z 查询，取 [floor_min(entry_time), 数据末] 最后一根可见 bar 的 timestamp 作为该持仓 as_of（无 bar 则 as_of=null）；所有返回 bars 一律经 visible_bars(bars, as_of) 截断（仅保留 timestamp <= as_of 的 bars）；symbol 无法匹配 root 或 root 未配置时不调用适配器，记为 no_data。"
+NO_DATA_REASONS = ["root_unknown", "root_not_configured", "no_bars"]
+LIMITATIONS = ["行情特征为工程实现（engineering_implementation），不是小新神原文规则引用，也不是规则判定。", "HTF 方向与偏见、DOL、流动性清扫、位移、IFVG/CISD、SMT、HTF PDA、盘前情景等语料口径仍需人工判断或素材未覆盖，本报告不自动判定。", "MFE/MAE 的 inclusive 为近似上界（含入场 bar 与出场 bar 的整根高低），interior 为严格下界（不含入场 bar 与出场 bar）；两者都不是成交时点可实现的精确值。", "未复权连续合约：主力切换日可能产生价格跳空，MFE/MAE 与 bar 区间核对可能受换月影响。", "数据缺口不计入可核项：窗口内缺失的 1 分钟 bar 计入 missing_minutes，不插值、不补 bar；缺口分钟的成交 bar_found=false。", "本报告不按盈亏或行情特征倒推 did_right / did_wrong / to_confirm，不输出 A+/A-/B 档位或交易指令。", "成交量仅作展示，不做异常判定；不校验 tick 规则与撮合细节。", "真实成交滑点、盘前情景与计划执行仍需对账单与人工复盘，行情特征不替代对账单。", "行情来源为本地 CSV 或注入的适配器；本报告不联网、不调用 LLM，market_data 不含文件路径。", "不做跨品种（SMT）对比；每个 symbol 只按其 root 匹配行情数据。", "时间口径为 UTC；交易所时区、半日市与休市日历不做推断，仅以数据中的 bar 为准。", "行情特征只是历史事实的工程实现，不是对未来走势的判断，也不构成投资建议。"]
 
 RULE_NOTE_RECORD_FACT = "记录层事实（非规则判定）"
 RULE_NOTE_UNVERIFIABLE = "记录层无法验证（非规则判定）"
@@ -282,6 +306,46 @@ KNOWN_PLACEHOLDERS = (
     "ohlcv_section",
 )
 
+# REQ-20261229-10 §4.5 冻结的 8 个 L2 模板占位符（顺序冻结）
+L2_PLACEHOLDERS = (
+    "market_data_source_line",
+    "market_data_as_of_rule",
+    "market_data_coverage_table",
+    "market_data_features_table",
+    "market_data_inclusive_table",
+    "market_data_interior_table",
+    "market_data_fill_checks_table",
+    "market_data_limitations",
+)
+ALL_PLACEHOLDERS = KNOWN_PLACEHOLDERS + L2_PLACEHOLDERS
+
+# REQ-20261229-10 §4.4 冻结键集合与键序
+MARKET_DATA_KEYS = (
+    "enabled", "source", "label", "no_lookahead", "as_of_rule",
+    "summary", "coverage", "limitations", "features",
+)
+MARKET_SUMMARY_KEYS = (
+    "features_total", "computed", "no_data", "trades", "open_positions",
+    "fill_checks_total", "fill_checks_bar_found", "fill_checks_in_range",
+)
+MARKET_COVERAGE_KEYS = (
+    "root", "symbols", "data_start", "data_end", "bars_used",
+    "features", "computed", "no_data",
+)
+MARKET_FEATURE_KEYS = (
+    "feature_id", "kind", "trade_id", "position_id", "symbol", "root", "side",
+    "status", "no_data_reason", "as_of", "entry_time", "entry_price", "exit_time",
+    "multiplier", "label", "not_rule_citation", "window", "fill_bar_checks", "excursion",
+)
+MARKET_WINDOW_KEYS = ("first_bar", "last_bar", "bars", "minutes_span", "missing_minutes")
+FILL_CHECK_KEYS = (
+    "fill_id", "action", "time", "price", "bar_timestamp", "bar_found",
+    "bar_low", "bar_high", "in_range", "bar_range_position",
+)
+EXCURSION_KEYS = (
+    "bars", "min_low", "max_high", "mfe_points", "mae_points", "mfe_usd", "mae_usd",
+)
+
 # 行情方向词零容忍：本模块不出现任何无依据的方向性描述（词表不在此写死）。
 
 _UTC_RE = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$")
@@ -296,8 +360,9 @@ _PLACEHOLDER_RE = re.compile(r"\{\{([^{}]*)\}\}")
 class HistoryReviewError(ValueError):
     """历史复盘 / 渲染错误。
 
-    ``code`` 取值：``bad_context``、``l2_not_supported``、``bad_period``、
-    ``bad_ledger_data``、``bad_rubric``、``template_error``、``bad_ohlcv``。
+    ``code`` 取值：``bad_context``、``l2_not_supported``（历史/保留错误码，
+    ``review_history`` 不再抛出）、``bad_period``、``bad_ledger_data``、
+    ``bad_rubric``、``template_error``、``bad_ohlcv``。
     """
 
     def __init__(self, code: str, detail: str) -> None:
@@ -357,6 +422,10 @@ def _default_rubric_path() -> Path:
 
 def _default_template_path() -> Path:
     return _repo_root() / "templates" / "history-review.md"
+
+
+def _default_l2_template_path() -> Path:
+    return _repo_root() / "templates" / "history-review-l2.md"
 
 
 # ---------------------------------------------------------------------------
@@ -1011,6 +1080,21 @@ def _build_ohlcv_interface() -> dict:
     }
 
 
+def _build_ohlcv_interface_l2() -> dict:
+    return {
+        "supported": True,
+        "version": "v0.2",
+        "no_lookahead_required": True,
+        "adapter_protocol": "OHLCVAdapter.get_bars(symbol, start, end, *, as_of) -> list[dict]",
+        "visible_bars_function": "premise_distill.review.history_review.visible_bars",
+        "notice": OHLCV_NOTICE_L2,
+    }
+
+
+def _is_usable_adapter(ohlcv) -> bool:
+    return isinstance(ohlcv, OHLCVAdapter) and callable(getattr(ohlcv, "get_bars", None))
+
+
 def review_history(
     ledger_path_or_data,
     *,
@@ -1020,24 +1104,27 @@ def review_history(
     ohlcv=None,
     context=None,
 ) -> dict:
-    """生成 L0 记录层期间复盘报告 dict（REQ §4.1–§4.8 冻结契约）。
+    """生成期间复盘报告 dict（L0 记录层；``ohlcv=<适配器>`` 时为 L2 报告）。
 
     ``ledger_path_or_data`` 可为：文件路径（``str`` / ``os.PathLike``，经
     ``parse_ledger``）、``parse_ledger`` 结果 dict、或 trade dict 列表。
 
-    校验顺序（冻结）：① context → bad_context；② ohlcv → l2_not_supported；
-    ③ rubric → bad_rubric；④ start/end → bad_period；⑤ ledger → bad_ledger_data
-    或 LedgerError（原样传播）；⑥ 期间过滤与报告组装。
+    校验顺序（冻结）：① context → bad_context；② ohlcv 类型（非 None 且不是
+    可用适配器）→ bad_ohlcv（``l2_not_supported`` 不再抛出）；③ rubric →
+    bad_rubric；④ start/end → bad_period；⑤ ledger → bad_ledger_data 或
+    LedgerError（原样传播）；⑥ L2 适配器读取与特征组装（bad_ohlcv / L2 才检查的
+    fills 结构 → bad_ledger_data）。
     """
-    # ① v0 记录层不接受 L1 用户上下文
+    # ① 不接受 L1 用户上下文
     if context is not None:
         raise HistoryReviewError(
             "bad_context", "v0 记录层复盘不接受 L1 用户上下文（context 必须为 None）"
         )
-    # ② v0 不支持 L2/OHLCV 行情输入
-    if ohlcv is not None:
+    # ② ohlcv 入参：None → L0；可用适配器 → L2；其余非 None → bad_ohlcv
+    if ohlcv is not None and not _is_usable_adapter(ohlcv):
         raise HistoryReviewError(
-            "l2_not_supported", "v0 不支持 L2/OHLCV 行情输入（ohlcv 必须为 None）"
+            "bad_ohlcv",
+            "ohlcv 必须为 None 或满足 OHLCVAdapter 协议（get_bars 可调用）的适配器",
         )
     # ③ 规则库
     rules = _load_rubric(rubric_path)
@@ -1124,6 +1211,14 @@ def review_history(
         "trades": list(trades),
         "open_positions": list(open_positions),
     }
+    if ohlcv is not None:
+        market_data = _build_market_data(ohlcv, trades, open_positions)
+        report["info_level"] = "L2"
+        report["info_level_notice"] = INFO_LEVEL_NOTICE_L2
+        report["market_data_read"] = True
+        report["market_data_notice"] = MARKET_DATA_NOTICE_L2
+        report["ohlcv_interface"] = _build_ohlcv_interface_l2()
+        report["market_data"] = market_data
     return report
 
 
@@ -1174,6 +1269,463 @@ def visible_bars(bars, as_of) -> list:
         if timestamp <= as_of:
             visible.append(dict(bar))
     return visible
+
+
+# ---------------------------------------------------------------------------
+# L2 行情特征组装（REQ-20261229-10 §4.4，全部为 engineering_implementation）
+# ---------------------------------------------------------------------------
+
+_OPEN_POSITION_END = "9999-12-31T23:59:59Z"
+
+
+def _floor_min(timestamp: str) -> str:
+    """规范 UTC 串的秒置 00（同分钟起始时间串）。"""
+    return timestamp[:17] + "00Z"
+
+
+def _minutes_between(start_ts: str, end_ts: str) -> int:
+    start_dt = datetime.strptime(start_ts, "%Y-%m-%dT%H:%M:%SZ")
+    end_dt = datetime.strptime(end_ts, "%Y-%m-%dT%H:%M:%SZ")
+    return int((end_dt - start_dt).total_seconds()) // 60
+
+
+def _adapter_roots(adapter):
+    roots = getattr(adapter, "roots", None)
+    if isinstance(roots, (tuple, list, set, frozenset)) and all(
+        isinstance(item, str) for item in roots
+    ):
+        return roots
+    return None
+
+
+def _resolve_multiplier(adapter, root):
+    if root is None:
+        return None
+    adapter_multipliers = getattr(adapter, "multipliers", None)
+    if isinstance(adapter_multipliers, dict) and root in adapter_multipliers:
+        value = adapter_multipliers[root]
+    else:
+        value = DEFAULT_MULTIPLIERS.get(root)
+    if not _is_number(value) or not math.isfinite(value) or value <= 0:
+        raise HistoryReviewError(
+            "bad_ohlcv", f"root {root} 的合约乘数必须为有限正数"
+        )
+    return float(value)
+
+
+def _feature_fills(kind: str, item: dict, where: str) -> list:
+    if kind == "trade":
+        fills = item["fills"]
+    elif "fills" in item:
+        fills = item["fills"]
+        if not isinstance(fills, list):
+            raise HistoryReviewError("bad_ledger_data", f"{where} 的 fills 必须为数组")
+    else:
+        fills = []
+    for index, fill in enumerate(fills):
+        label = f"{where} fills[{index}]"
+        if not isinstance(fill, dict):
+            raise HistoryReviewError("bad_ledger_data", f"{label} 必须为对象")
+        for key in ("fill_id", "action", "time", "price"):
+            if key not in fill:
+                raise HistoryReviewError("bad_ledger_data", f"{label} 缺字段 {key}")
+        if fill["fill_id"] is not None and not isinstance(fill["fill_id"], str):
+            raise HistoryReviewError(
+                "bad_ledger_data", f"{label}.fill_id 必须为字符串或 null"
+            )
+        if not isinstance(fill["action"], str):
+            raise HistoryReviewError("bad_ledger_data", f"{label}.action 必须为字符串")
+        if not _is_canonical_utc(fill["time"]):
+            raise HistoryReviewError(
+                "bad_ledger_data", f"{label}.time 必须为规范 UTC 时间串"
+            )
+        if not _is_number(fill["price"]):
+            raise HistoryReviewError("bad_ledger_data", f"{label}.price 必须为数值")
+    return fills
+
+
+def _validate_adapter_bars(result, where: str) -> list:
+    """校验适配器 ``get_bars`` 返回值（含 as_of 之后的 bar：非法同样 bad_ohlcv）。"""
+    if not isinstance(result, list):
+        raise HistoryReviewError(
+            "bad_ohlcv",
+            f"{where} get_bars 必须返回 list，实得 {type(result).__name__}",
+        )
+    bars = []
+    prev_ts = None
+    for index, bar in enumerate(result):
+        label = f"{where} get_bars 返回 bars[{index}]"
+        if not isinstance(bar, dict):
+            raise HistoryReviewError("bad_ohlcv", f"{label} 必须为 dict")
+        for key in ("timestamp", "open", "high", "low", "close", "volume"):
+            if key not in bar:
+                raise HistoryReviewError("bad_ohlcv", f"{label} 缺键 {key}")
+        ts = bar["timestamp"]
+        if not _is_canonical_utc(ts) or ts[17:19] != "00":
+            raise HistoryReviewError(
+                "bad_ohlcv",
+                f"{label}.timestamp 必须为整分钟规范 UTC 串 YYYY-MM-DDTHH:MM:00Z",
+            )
+        o = bar["open"]
+        h = bar["high"]
+        l = bar["low"]
+        c = bar["close"]
+        v = bar["volume"]
+        for key, value in (
+            ("open", o), ("high", h), ("low", l), ("close", c), ("volume", v)
+        ):
+            if not _is_number(value) or not math.isfinite(value):
+                raise HistoryReviewError("bad_ohlcv", f"{label}.{key} 必须为有限数值")
+        if not (o > 0 and h > 0 and l > 0 and c > 0):
+            raise HistoryReviewError(
+                "bad_ohlcv", f"{label} open/high/low/close 必须 > 0"
+            )
+        if v < 0:
+            raise HistoryReviewError("bad_ohlcv", f"{label}.volume 必须 >= 0")
+        if h < max(o, c, l):
+            raise HistoryReviewError(
+                "bad_ohlcv", f"{label} high 小于 max(open, close, low)"
+            )
+        if l > min(o, c, h):
+            raise HistoryReviewError(
+                "bad_ohlcv", f"{label} low 大于 min(open, close, high)"
+            )
+        if prev_ts is not None and not (ts > prev_ts):
+            raise HistoryReviewError("bad_ohlcv", f"{label}.timestamp 必须严格递增")
+        prev_ts = ts
+        bars.append(
+            {
+                "timestamp": ts,
+                "open": float(o),
+                "high": float(h),
+                "low": float(l),
+                "close": float(c),
+                "volume": float(v),
+            }
+        )
+    return bars
+
+
+def _call_adapter(adapter, symbol: str, start: str, end: str, as_of: str, where: str) -> list:
+    try:
+        result = adapter.get_bars(symbol, start, end, as_of=as_of)
+    except HistoryReviewError:
+        raise
+    except Exception as exc:  # noqa: BLE001
+        raise HistoryReviewError(
+            "bad_ohlcv", f"{where} 适配器 get_bars 抛出异常 {type(exc).__name__}"
+        ) from None
+    return _validate_adapter_bars(result, where)
+
+
+def _bar_range_position(price: float, bar_low: float, bar_high: float):
+    if bar_high == bar_low:
+        return None
+    low_dec = Decimal(str(bar_low))
+    high_dec = Decimal(str(bar_high))
+    price_dec = Decimal(str(price))
+    position = (price_dec - low_dec) / (high_dec - low_dec)
+    return float(position.quantize(Decimal("0.0001"), rounding=ROUND_HALF_UP))
+
+
+def _excursion_stats(bars: list, side: str, entry_price: float, multiplier) -> dict:
+    if not bars:
+        return {
+            "bars": 0,
+            "min_low": None,
+            "max_high": None,
+            "mfe_points": None,
+            "mae_points": None,
+            "mfe_usd": None,
+            "mae_usd": None,
+        }
+    min_low = min(float(bar["low"]) for bar in bars)
+    max_high = max(float(bar["high"]) for bar in bars)
+    entry_dec = Decimal(str(entry_price))
+    max_high_dec = Decimal(str(max_high))
+    min_low_dec = Decimal(str(min_low))
+    if side == "SHORT":
+        mfe = entry_dec - min_low_dec
+        mae = max_high_dec - entry_dec
+    else:
+        mfe = max_high_dec - entry_dec
+        mae = entry_dec - min_low_dec
+    mfe_points = float(mfe.quantize(Decimal("0.0001"), rounding=ROUND_HALF_UP))
+    mae_points = float(mae.quantize(Decimal("0.0001"), rounding=ROUND_HALF_UP))
+    if multiplier is None:
+        mfe_usd = None
+        mae_usd = None
+    else:
+        multiplier_dec = Decimal(str(multiplier))
+        mfe_usd = float(
+            (mfe * multiplier_dec).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+        )
+        mae_usd = float(
+            (mae * multiplier_dec).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+        )
+    return {
+        "bars": len(bars),
+        "min_low": min_low,
+        "max_high": max_high,
+        "mfe_points": mfe_points,
+        "mae_points": mae_points,
+        "mfe_usd": mfe_usd,
+        "mae_usd": mae_usd,
+    }
+
+
+def _build_fill_bar_checks(fills: list, inclusive_bars: list) -> list:
+    bar_by_timestamp = {bar["timestamp"]: bar for bar in inclusive_bars}
+    checks = []
+    for fill in fills:
+        bar_timestamp = _floor_min(fill["time"])
+        price = float(fill["price"])
+        bar = bar_by_timestamp.get(bar_timestamp)
+        if bar is None:
+            bar_found = False
+            bar_low = None
+            bar_high = None
+            in_range = None
+            position = None
+        else:
+            bar_found = True
+            bar_low = float(bar["low"])
+            bar_high = float(bar["high"])
+            in_range = bool(bar_low <= price <= bar_high)
+            position = _bar_range_position(price, bar_low, bar_high)
+        checks.append(
+            {
+                "fill_id": fill["fill_id"],
+                "action": fill["action"],
+                "time": fill["time"],
+                "price": price,
+                "bar_timestamp": bar_timestamp,
+                "bar_found": bar_found,
+                "bar_low": bar_low,
+                "bar_high": bar_high,
+                "in_range": in_range,
+                "bar_range_position": position,
+            }
+        )
+    return checks
+
+
+def _build_market_feature(
+    adapter,
+    item: dict,
+    kind: str,
+    feature_id: str,
+    where: str,
+) -> tuple:
+    symbol = item["symbol"]
+    side = item["side"]
+    entry_time = item["entry_time"]
+    entry_price = float(item["entry_price"])
+    if kind == "trade":
+        trade_id = feature_id
+        position_id = None
+        exit_time = item["exit_time"]
+    else:
+        trade_id = None
+        position_id = feature_id
+        exit_time = None
+    root = symbol_root(symbol)
+    multiplier = _resolve_multiplier(adapter, root)
+    fills = _feature_fills(kind, item, where)
+    start = _floor_min(entry_time)
+
+    adapter_roots = _adapter_roots(adapter)
+    no_call_reason = None
+    if root is None:
+        no_call_reason = "root_unknown"
+    elif adapter_roots is not None and root not in adapter_roots:
+        no_call_reason = "root_not_configured"
+
+    inclusive_bars = []
+    as_of = None
+    status = "no_data"
+    no_data_reason = no_call_reason
+    if no_call_reason is None:
+        if kind == "trade":
+            as_of = exit_time
+            raw_bars = _call_adapter(
+                adapter, symbol, start, as_of, as_of=as_of, where=where
+            )
+            visible = visible_bars(raw_bars, as_of)
+            inclusive_bars = [bar for bar in visible if bar["timestamp"] >= start]
+        else:
+            raw_bars = _call_adapter(
+                adapter, symbol, start, _OPEN_POSITION_END,
+                as_of=_OPEN_POSITION_END, where=where,
+            )
+            candidates = [bar for bar in raw_bars if bar["timestamp"] >= start]
+            if candidates:
+                as_of = candidates[-1]["timestamp"]
+                visible = visible_bars(raw_bars, as_of)
+                inclusive_bars = [bar for bar in visible if bar["timestamp"] >= start]
+            else:
+                as_of = None
+                inclusive_bars = []
+        if inclusive_bars:
+            status = "computed"
+            no_data_reason = None
+        else:
+            status = "no_data"
+            no_data_reason = "no_bars"
+    elif kind == "trade":
+        as_of = exit_time
+
+    if kind == "trade":
+        exit_floor = _floor_min(exit_time)
+        interior_bars = [
+            bar for bar in inclusive_bars if start < bar["timestamp"] < exit_floor
+        ]
+    elif as_of is None:
+        interior_bars = []
+    else:
+        interior_bars = [
+            bar for bar in inclusive_bars if start < bar["timestamp"] <= as_of
+        ]
+
+    if status == "computed":
+        minutes_span = _minutes_between(start, _floor_min(as_of)) + 1
+        window = {
+            "first_bar": inclusive_bars[0]["timestamp"],
+            "last_bar": inclusive_bars[-1]["timestamp"],
+            "bars": len(inclusive_bars),
+            "minutes_span": minutes_span,
+            "missing_minutes": minutes_span - len(inclusive_bars),
+        }
+    else:
+        window = {
+            "first_bar": None,
+            "last_bar": None,
+            "bars": 0,
+            "minutes_span": None,
+            "missing_minutes": None,
+        }
+
+    feature = {
+        "feature_id": feature_id,
+        "kind": kind,
+        "trade_id": trade_id,
+        "position_id": position_id,
+        "symbol": symbol,
+        "root": root,
+        "side": side,
+        "status": status,
+        "no_data_reason": no_data_reason,
+        "as_of": as_of,
+        "entry_time": entry_time,
+        "entry_price": entry_price,
+        "exit_time": exit_time,
+        "multiplier": multiplier,
+        "label": LABEL_ENGINEERING,
+        "not_rule_citation": NOT_RULE_CITATION_TEXT,
+        "window": window,
+        "fill_bar_checks": _build_fill_bar_checks(fills, inclusive_bars),
+        "excursion": {
+            "inclusive": _excursion_stats(
+                inclusive_bars, side, entry_price, multiplier
+            ),
+            "interior": _excursion_stats(interior_bars, side, entry_price, multiplier),
+        },
+    }
+    return feature, inclusive_bars
+
+
+def _build_market_data(adapter, trades: list, open_positions: list) -> dict:
+    source = "csv" if getattr(adapter, "source", None) == "csv" else "adapter"
+    features = []
+    feature_bars = []
+    for trade in trades:
+        feature_id = trade["trade_id"]
+        feature, bars = _build_market_feature(
+            adapter, trade, "trade", feature_id, f"trade {feature_id}"
+        )
+        features.append(feature)
+        feature_bars.append(bars)
+    for index, position in enumerate(open_positions):
+        feature_id = f"OPEN-{index + 1:03d}"
+        feature, bars = _build_market_feature(
+            adapter, position, "open_position", feature_id,
+            f"open_position {feature_id}",
+        )
+        features.append(feature)
+        feature_bars.append(bars)
+
+    fill_checks_total = 0
+    fill_checks_bar_found = 0
+    fill_checks_in_range = 0
+    for feature in features:
+        for check in feature["fill_bar_checks"]:
+            fill_checks_total += 1
+            if check["bar_found"] is True:
+                fill_checks_bar_found += 1
+            if check["in_range"] is True:
+                fill_checks_in_range += 1
+
+    summary = {
+        "features_total": len(features),
+        "computed": sum(1 for f in features if f["status"] == "computed"),
+        "no_data": sum(1 for f in features if f["status"] == "no_data"),
+        "trades": sum(1 for f in features if f["kind"] == "trade"),
+        "open_positions": sum(1 for f in features if f["kind"] == "open_position"),
+        "fill_checks_total": fill_checks_total,
+        "fill_checks_bar_found": fill_checks_bar_found,
+        "fill_checks_in_range": fill_checks_in_range,
+    }
+
+    coverage = []
+    roots = sorted({f["root"] for f in features if f["root"] is not None})
+    for root in roots:
+        indexes = [i for i, f in enumerate(features) if f["root"] == root]
+        root_features = [features[i] for i in indexes]
+        computed_indexes = [
+            i for i in indexes if features[i]["status"] == "computed"
+        ]
+        if computed_indexes:
+            starts = []
+            ends = []
+            timestamps = set()
+            for index in computed_indexes:
+                starts.append(features[index]["window"]["first_bar"])
+                ends.append(features[index]["window"]["last_bar"])
+                for bar in feature_bars[index]:
+                    timestamps.add(bar["timestamp"])
+            data_start = min(starts)
+            data_end = max(ends)
+            bars_used = len(timestamps)
+        else:
+            data_start = None
+            data_end = None
+            bars_used = 0
+        coverage.append(
+            {
+                "root": root,
+                "symbols": sorted({f["symbol"] for f in root_features}),
+                "data_start": data_start,
+                "data_end": data_end,
+                "bars_used": bars_used,
+                "features": len(root_features),
+                "computed": sum(
+                    1 for f in root_features if f["status"] == "computed"
+                ),
+                "no_data": sum(1 for f in root_features if f["status"] == "no_data"),
+            }
+        )
+
+    return {
+        "enabled": True,
+        "source": source,
+        "label": LABEL_ENGINEERING,
+        "no_lookahead": True,
+        "as_of_rule": AS_OF_RULE_TEXT,
+        "summary": summary,
+        "coverage": coverage,
+        "limitations": list(LIMITATIONS),
+        "features": features,
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -1594,24 +2146,366 @@ def _render_ohlcv_section(report: dict) -> str:
     return "\n".join(lines)
 
 
-def render_history_markdown(report, template_path=None) -> str:
-    """用 ``templates/history-review.md`` 渲染报告 dict（纯函数，不写文件）。
+def _dict_at(obj: dict, key: str, where: str) -> dict:
+    value = _need(obj, key, where)
+    if not isinstance(value, dict):
+        raise HistoryReviewError("template_error", f"{where}.{key} 必须为对象")
+    return value
 
-    模板仅支持 ``{{name}}`` 整词替换，无逻辑/循环/条件；未知占位符、模板缺失、
-    报告缺键、字段类型不符 → ``HistoryReviewError(code="template_error")``。
+
+def _list_at(obj: dict, key: str, where: str) -> list:
+    value = _need(obj, key, where)
+    if not isinstance(value, list):
+        raise HistoryReviewError("template_error", f"{where}.{key} 必须为数组")
+    return value
+
+
+def _optional_str(value, where: str):
+    if value is None:
+        return None
+    return _str_field(value, where)
+
+
+def _optional_number(value, where: str):
+    if value is None:
+        return None
+    return _number_field(value, where)
+
+
+def _optional_int(value, where: str):
+    if value is None:
+        return None
+    return _int_field(value, where)
+
+
+def _optional_bool(value, where: str):
+    if value is None:
+        return None
+    if isinstance(value, bool):
+        return value
+    raise HistoryReviewError(
+        "template_error", f"{where} 必须为布尔值或 null，实得 {type(value).__name__}"
+    )
+
+
+def _dash_int(value, where: str) -> str:
+    if value is None:
+        return EM_DASH
+    return str(_int_field(value, where))
+
+
+def _require_all_keys(obj: dict, keys, where: str) -> None:
+    for key in keys:
+        _need(obj, key, where)
+
+
+def _validate_market_data(market_data) -> None:
+    """校验 L2 报告 ``market_data`` 的 9 键与全部子结构/类型；不符 → template_error。"""
+    if not isinstance(market_data, dict):
+        raise HistoryReviewError("template_error", "report.market_data 必须为对象")
+    _require_all_keys(market_data, MARKET_DATA_KEYS, "market_data")
+    if not isinstance(market_data["enabled"], bool):
+        raise HistoryReviewError("template_error", "market_data.enabled 必须为布尔值")
+    _str_field(market_data["source"], "market_data.source")
+    _str_field(market_data["label"], "market_data.label")
+    if not isinstance(market_data["no_lookahead"], bool):
+        raise HistoryReviewError(
+            "template_error", "market_data.no_lookahead 必须为布尔值"
+        )
+    _str_field(market_data["as_of_rule"], "market_data.as_of_rule")
+
+    summary = market_data["summary"]
+    if not isinstance(summary, dict):
+        raise HistoryReviewError("template_error", "market_data.summary 必须为对象")
+    _require_all_keys(summary, MARKET_SUMMARY_KEYS, "market_data.summary")
+    for key in MARKET_SUMMARY_KEYS:
+        _int_field(summary[key], f"market_data.summary.{key}")
+
+    coverage = market_data["coverage"]
+    if not isinstance(coverage, list):
+        raise HistoryReviewError("template_error", "market_data.coverage 必须为数组")
+    for index, item in enumerate(coverage):
+        where = f"market_data.coverage[{index}]"
+        if not isinstance(item, dict):
+            raise HistoryReviewError("template_error", f"{where} 必须为对象")
+        _require_all_keys(item, MARKET_COVERAGE_KEYS, where)
+        _str_field(item["root"], f"{where}.root")
+        if not isinstance(item["symbols"], list):
+            raise HistoryReviewError("template_error", f"{where}.symbols 必须为数组")
+        for symbol in item["symbols"]:
+            _str_field(symbol, f"{where}.symbols")
+        _optional_str(item["data_start"], f"{where}.data_start")
+        _optional_str(item["data_end"], f"{where}.data_end")
+        for key in ("bars_used", "features", "computed", "no_data"):
+            _int_field(item[key], f"{where}.{key}")
+
+    limitations = market_data["limitations"]
+    if not isinstance(limitations, list):
+        raise HistoryReviewError("template_error", "market_data.limitations 必须为数组")
+    for index, item in enumerate(limitations):
+        _str_field(item, f"market_data.limitations[{index}]")
+
+    features = market_data["features"]
+    if not isinstance(features, list):
+        raise HistoryReviewError("template_error", "market_data.features 必须为数组")
+    for index, feature in enumerate(features):
+        where = f"market_data.features[{index}]"
+        if not isinstance(feature, dict):
+            raise HistoryReviewError("template_error", f"{where} 必须为对象")
+        _require_all_keys(feature, MARKET_FEATURE_KEYS, where)
+        for key in (
+            "feature_id", "kind", "symbol", "side", "status",
+            "entry_time", "label", "not_rule_citation",
+        ):
+            _str_field(feature[key], f"{where}.{key}")
+        for key in (
+            "trade_id", "position_id", "root", "no_data_reason", "as_of", "exit_time"
+        ):
+            _optional_str(feature[key], f"{where}.{key}")
+        _number_field(feature["entry_price"], f"{where}.entry_price")
+        _optional_number(feature["multiplier"], f"{where}.multiplier")
+
+        window = feature["window"]
+        if not isinstance(window, dict):
+            raise HistoryReviewError("template_error", f"{where}.window 必须为对象")
+        _require_all_keys(window, MARKET_WINDOW_KEYS, f"{where}.window")
+        _optional_str(window["first_bar"], f"{where}.window.first_bar")
+        _optional_str(window["last_bar"], f"{where}.window.last_bar")
+        _int_field(window["bars"], f"{where}.window.bars")
+        _optional_int(window["minutes_span"], f"{where}.window.minutes_span")
+        _optional_int(window["missing_minutes"], f"{where}.window.missing_minutes")
+
+        checks = feature["fill_bar_checks"]
+        if not isinstance(checks, list):
+            raise HistoryReviewError(
+                "template_error", f"{where}.fill_bar_checks 必须为数组"
+            )
+        for cindex, check in enumerate(checks):
+            cwhere = f"{where}.fill_bar_checks[{cindex}]"
+            if not isinstance(check, dict):
+                raise HistoryReviewError("template_error", f"{cwhere} 必须为对象")
+            _require_all_keys(check, FILL_CHECK_KEYS, cwhere)
+            _optional_str(check["fill_id"], f"{cwhere}.fill_id")
+            _str_field(check["action"], f"{cwhere}.action")
+            _str_field(check["time"], f"{cwhere}.time")
+            _number_field(check["price"], f"{cwhere}.price")
+            _str_field(check["bar_timestamp"], f"{cwhere}.bar_timestamp")
+            if not isinstance(check["bar_found"], bool):
+                raise HistoryReviewError(
+                    "template_error", f"{cwhere}.bar_found 必须为布尔值"
+                )
+            _optional_number(check["bar_low"], f"{cwhere}.bar_low")
+            _optional_number(check["bar_high"], f"{cwhere}.bar_high")
+            _optional_bool(check["in_range"], f"{cwhere}.in_range")
+            _optional_number(
+                check["bar_range_position"], f"{cwhere}.bar_range_position"
+            )
+
+        excursion = feature["excursion"]
+        if not isinstance(excursion, dict):
+            raise HistoryReviewError("template_error", f"{where}.excursion 必须为对象")
+        for ekey in ("inclusive", "interior"):
+            if ekey not in excursion:
+                raise HistoryReviewError(
+                    "template_error", f"{where}.excursion 缺键 {ekey}"
+                )
+            block = excursion[ekey]
+            if not isinstance(block, dict):
+                raise HistoryReviewError(
+                    "template_error", f"{where}.excursion.{ekey} 必须为对象"
+                )
+            _require_all_keys(block, EXCURSION_KEYS, f"{where}.excursion.{ekey}")
+            _int_field(block["bars"], f"{where}.excursion.{ekey}.bars")
+            for key in (
+                "min_low", "max_high", "mfe_points", "mae_points", "mfe_usd", "mae_usd"
+            ):
+                _optional_number(block[key], f"{where}.excursion.{ekey}.{key}")
+
+
+def _render_market_data_source_line(market_data: dict) -> str:
+    source = _str_field(market_data["source"], "market_data.source")
+    label = _str_field(market_data["label"], "market_data.label")
+    no_lookahead = _bool_text(market_data["no_lookahead"], "market_data.no_lookahead")
+    summary = market_data["summary"]
+    return (
+        f"source={source}；label={label}；no_lookahead={no_lookahead}；"
+        f"features_total={_summary_int(summary, 'features_total')}；"
+        f"computed={_summary_int(summary, 'computed')}；"
+        f"no_data={_summary_int(summary, 'no_data')}"
+    )
+
+
+def _render_market_data_coverage_table(market_data: dict) -> str:
+    coverage = market_data["coverage"]
+    if not coverage:
+        return "（无覆盖项）"
+    lines = [
+        "| root | symbols | data_start | data_end | bars_used | features | computed | no_data |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
+    for index, item in enumerate(coverage):
+        where = f"market_data.coverage[{index}]"
+        root = _str_field(item["root"], f"{where}.root")
+        symbols = ", ".join(
+            _str_field(symbol, f"{where}.symbols") for symbol in item["symbols"]
+        )
+        data_start = _dash_text(item["data_start"], f"{where}.data_start")
+        data_end = _dash_text(item["data_end"], f"{where}.data_end")
+        bars_used = _int_field(item["bars_used"], f"{where}.bars_used")
+        features = _int_field(item["features"], f"{where}.features")
+        computed = _int_field(item["computed"], f"{where}.computed")
+        no_data = _int_field(item["no_data"], f"{where}.no_data")
+        lines.append(
+            f"| {root} | {symbols} | {data_start} | {data_end} | {bars_used} | "
+            f"{features} | {computed} | {no_data} |"
+        )
+    return "\n".join(lines)
+
+
+def _render_market_data_features_table(market_data: dict) -> str:
+    features = market_data["features"]
+    if not features:
+        return "（无行情特征）"
+    lines = [
+        "| feature_id | kind | symbol | side | status | no_data_reason | as_of | window_bars | minutes_span | missing_minutes | multiplier |",
+        "|---|---|---|---|---|---|---|---|---|---|---|",
+    ]
+    for index, feature in enumerate(features):
+        where = f"market_data.features[{index}]"
+        feature_id = _str_field(feature["feature_id"], f"{where}.feature_id")
+        kind = _str_field(feature["kind"], f"{where}.kind")
+        symbol = _str_field(feature["symbol"], f"{where}.symbol")
+        side = _str_field(feature["side"], f"{where}.side")
+        status = _str_field(feature["status"], f"{where}.status")
+        reason = _dash_text(feature["no_data_reason"], f"{where}.no_data_reason")
+        as_of = _dash_text(feature["as_of"], f"{where}.as_of")
+        window = feature["window"]
+        window_bars = _int_field(window["bars"], f"{where}.window.bars")
+        minutes_span = _dash_int(window["minutes_span"], f"{where}.window.minutes_span")
+        missing_minutes = _dash_int(
+            window["missing_minutes"], f"{where}.window.missing_minutes"
+        )
+        multiplier = _fmt_price(feature["multiplier"], f"{where}.multiplier")
+        lines.append(
+            f"| {feature_id} | {kind} | {symbol} | {side} | {status} | {reason} | "
+            f"{as_of} | {window_bars} | {minutes_span} | {missing_minutes} | {multiplier} |"
+        )
+    return "\n".join(lines)
+
+
+def _render_excursion_table(market_data: dict, key: str) -> str:
+    features = market_data["features"]
+    if not features:
+        return "（无行情特征）"
+    lines = [
+        "| feature_id | bars | min_low | max_high | mfe_points | mae_points | mfe_usd | mae_usd |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
+    for index, feature in enumerate(features):
+        where = f"market_data.features[{index}]"
+        feature_id = _str_field(feature["feature_id"], f"{where}.feature_id")
+        block = feature["excursion"][key]
+        w = f"{where}.excursion.{key}"
+        bars = _int_field(block["bars"], f"{w}.bars")
+        min_low = _fmt_price(block["min_low"], f"{w}.min_low")
+        max_high = _fmt_price(block["max_high"], f"{w}.max_high")
+        mfe_points = _fmt_r(block["mfe_points"], f"{w}.mfe_points")
+        mae_points = _fmt_r(block["mae_points"], f"{w}.mae_points")
+        mfe_usd = _fmt_money(block["mfe_usd"], f"{w}.mfe_usd")
+        mae_usd = _fmt_money(block["mae_usd"], f"{w}.mae_usd")
+        lines.append(
+            f"| {feature_id} | {bars} | {min_low} | {max_high} | {mfe_points} | "
+            f"{mae_points} | {mfe_usd} | {mae_usd} |"
+        )
+    return "\n".join(lines)
+
+
+def _render_market_data_fill_checks_table(market_data: dict) -> str:
+    features = market_data["features"]
+    rows = []
+    for f_index, feature in enumerate(features):
+        where = f"market_data.features[{f_index}]"
+        feature_id = _str_field(feature["feature_id"], f"{where}.feature_id")
+        for c_index, check in enumerate(feature["fill_bar_checks"]):
+            rows.append((feature_id, check, f"{where}.fill_bar_checks[{c_index}]"))
+    if not rows:
+        return "（无成交核对项）"
+    lines = [
+        "| feature_id | fill_id | action | time | price | bar_timestamp | bar_found | bar_low | bar_high | in_range | bar_range_position |",
+        "|---|---|---|---|---|---|---|---|---|---|---|",
+    ]
+    for feature_id, check, where in rows:
+        fill_id = _dash_text(check["fill_id"], f"{where}.fill_id")
+        action = _str_field(check["action"], f"{where}.action")
+        time_text = _str_field(check["time"], f"{where}.time")
+        price = _fmt_price(check["price"], f"{where}.price")
+        bar_timestamp = _str_field(
+            check["bar_timestamp"], f"{where}.bar_timestamp"
+        )
+        bar_found = _bool_text(check["bar_found"], f"{where}.bar_found")
+        bar_low = _fmt_price(check["bar_low"], f"{where}.bar_low")
+        bar_high = _fmt_price(check["bar_high"], f"{where}.bar_high")
+        in_range_value = check["in_range"]
+        if in_range_value is None:
+            in_range = EM_DASH
+        else:
+            in_range = _bool_text(in_range_value, f"{where}.in_range")
+        position = _fmt_price(
+            check["bar_range_position"], f"{where}.bar_range_position"
+        )
+        lines.append(
+            f"| {feature_id} | {fill_id} | {action} | {time_text} | {price} | "
+            f"{bar_timestamp} | {bar_found} | {bar_low} | {bar_high} | {in_range} | {position} |"
+        )
+    return "\n".join(lines)
+
+
+def _render_market_data_limitations(market_data: dict) -> str:
+    items = market_data["limitations"]
+    if not items:
+        return "（无）"
+    return "\n".join(
+        f"- {_str_field(item, 'market_data.limitations[]')}" for item in items
+    )
+
+
+def render_history_markdown(report, template_path=None) -> str:
+    """渲染报告 dict（纯函数，不写文件）。
+
+    ``template_path is None`` 时：L2 报告（``info_level=="L2"``）自动使用
+    ``templates/history-review-l2.md``，其余使用 ``templates/history-review.md``；
+    显式 ``template_path`` 始终优先。占位符白名单 25 个（17 个 L0 + 8 个 L2）；
+    未知占位符、模板缺失、报告缺键、L2 子结构缺键/类型不符 → ``template_error``。
     输出以 ``\\n`` 结尾。
     """
-    path = Path(template_path) if template_path is not None else _default_template_path()
+    if template_path is not None:
+        path = Path(template_path)
+    elif isinstance(report, dict) and report.get("info_level") == "L2":
+        path = _default_l2_template_path()
+    else:
+        path = _default_template_path()
     try:
         template = path.read_text(encoding="utf-8")
     except (OSError, UnicodeDecodeError) as exc:
         raise HistoryReviewError("template_error", f"无法读取模板文件: {exc}") from None
 
-    for name in _PLACEHOLDER_RE.findall(template):
-        if name not in KNOWN_PLACEHOLDERS:
+    placeholder_names = _PLACEHOLDER_RE.findall(template)
+    for name in placeholder_names:
+        if name not in ALL_PLACEHOLDERS:
             raise HistoryReviewError("template_error", f"未知占位符: {{{{{name}}}}}")
 
     _require_report_keys(report)
+
+    is_l2_report = report.get("info_level") == "L2"
+    uses_l2_placeholder = any(name in L2_PLACEHOLDERS for name in placeholder_names)
+    if is_l2_report:
+        if "market_data" not in report:
+            raise HistoryReviewError("template_error", "L2 报告缺 market_data")
+        _validate_market_data(report["market_data"])
+    elif uses_l2_placeholder:
+        raise HistoryReviewError(
+            "template_error", "非 L2 报告不能使用 L2 占位符模板"
+        )
 
     values = {
         "title": TITLE_TEXT,
@@ -1632,6 +2526,32 @@ def render_history_markdown(report, template_path=None) -> str:
         "next_checklist": _render_next_checklist(report),
         "ohlcv_section": _render_ohlcv_section(report),
     }
+    if is_l2_report and uses_l2_placeholder:
+        market_data = report["market_data"]
+        values.update(
+            {
+                "market_data_source_line": _render_market_data_source_line(market_data),
+                "market_data_as_of_rule": _str_field(
+                    market_data["as_of_rule"], "market_data.as_of_rule"
+                ),
+                "market_data_coverage_table": _render_market_data_coverage_table(
+                    market_data
+                ),
+                "market_data_features_table": _render_market_data_features_table(
+                    market_data
+                ),
+                "market_data_inclusive_table": _render_excursion_table(
+                    market_data, "inclusive"
+                ),
+                "market_data_interior_table": _render_excursion_table(
+                    market_data, "interior"
+                ),
+                "market_data_fill_checks_table": _render_market_data_fill_checks_table(
+                    market_data
+                ),
+                "market_data_limitations": _render_market_data_limitations(market_data),
+            }
+        )
 
     rendered = _PLACEHOLDER_RE.sub(lambda match: values[match.group(1)], template)
     if not rendered.endswith("\n"):
@@ -1647,7 +2567,10 @@ def render_history_markdown(report, template_path=None) -> str:
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="python3 -m premise_distill.review.history_review",
-        description="历史复盘（L0 记录层）报告引擎与 Markdown 渲染（仅供学习研究，不构成投资建议）。",
+        description=(
+            "历史复盘（L0 记录层 / L2 本地 OHLCV 行情）报告引擎与 Markdown 渲染"
+            "（仅供学习研究，不构成投资建议）。"
+        ),
     )
     parser.add_argument("--ledger", required=True, help="交割单文件路径（.csv 或 .xlsx）")
     parser.add_argument(
@@ -1672,18 +2595,63 @@ def _build_parser() -> argparse.ArgumentParser:
         "--rubric", default=None, help="规则库 JSON 路径（默认仓库内 a-plus-rubric.json）"
     )
     parser.add_argument(
-        "--template", default=None, help="Markdown 模板路径（默认 templates/history-review.md）"
+        "--template",
+        default=None,
+        help=(
+            "Markdown 模板路径（默认按信息级别自动选择：L0 用 templates/history-review.md，"
+            "L2 用 templates/history-review-l2.md）"
+        ),
+    )
+    parser.add_argument(
+        "--ohlcv",
+        action="append",
+        default=None,
+        metavar="ROOT=PATH",
+        help=(
+            "本地 OHLCV CSV 行情文件（可重复）：ROOT=PATH，ROOT ∈ {NQ, ES, MNQ, MES}"
+            "（大写精确），如 --ohlcv NQ=tests/fixtures/synthetic/ohlcv_nq_synthetic.csv；"
+            "PATH 相对当前工作目录解析；给出后启用 L2"
+        ),
     )
     return parser
+
+
+def _build_csv_adapter(ohlcv_args):
+    """解析可重复 ``--ohlcv ROOT=PATH``；格式错误 → HistoryReviewError(bad_ohlcv)。"""
+    if not ohlcv_args:
+        return None
+    mapping = {}
+    for spec in ohlcv_args:
+        if not isinstance(spec, str) or "=" not in spec:
+            raise HistoryReviewError(
+                "bad_ohlcv", f"--ohlcv 必须为 ROOT=PATH 形式，实得 {spec!r}"
+            )
+        root, path = spec.split("=", 1)
+        if root not in ROOT_SYMBOLS:
+            raise HistoryReviewError(
+                "bad_ohlcv",
+                f"--ohlcv ROOT 必须为 {list(ROOT_SYMBOLS)} 之一（大写精确），实得 {root!r}",
+            )
+        if path == "":
+            raise HistoryReviewError("bad_ohlcv", f"--ohlcv {root}= 的 PATH 不能为空")
+        if root in mapping:
+            raise HistoryReviewError("bad_ohlcv", f"--ohlcv ROOT 重复: {root}")
+        mapping[root] = path
+    return CsvOHLCVAdapter(mapping)
 
 
 def main(argv=None) -> int:
     parser = _build_parser()
     args = parser.parse_args(argv)
     try:
+        adapter = _build_csv_adapter(args.ohlcv)
         doc = parse_ledger(args.ledger, fmt=args.format)
         report = review_history(
-            doc, start=args.start, end=args.end, rubric_path=args.rubric
+            doc,
+            start=args.start,
+            end=args.end,
+            rubric_path=args.rubric,
+            ohlcv=adapter,
         )
         markdown = render_history_markdown(report, template_path=args.template)
 
@@ -1696,7 +2664,7 @@ def main(argv=None) -> int:
         if args.out_md:
             Path(args.out_md).write_text(markdown, encoding="utf-8", newline="\n")
             summary = report["summary"]
-            print(
+            line = (
                 f"info_level={report['info_level']} trades={summary['trades']} "
                 f"open_positions={summary['open_positions']} did_right={summary['did_right']} "
                 f"did_wrong={summary['did_wrong']} to_confirm={summary['to_confirm']} "
@@ -1704,6 +2672,14 @@ def main(argv=None) -> int:
                 f"review_questions={summary['review_questions']} "
                 f"unverifiable={summary['unverifiable']} next_checklist={summary['next_checklist']}"
             )
+            if report["info_level"] == "L2":
+                market_summary = report["market_data"]["summary"]
+                line += (
+                    f" market_features={market_summary['features_total']}"
+                    f" market_computed={market_summary['computed']}"
+                    f" market_no_data={market_summary['no_data']}"
+                )
+            print(line)
         else:
             sys.stdout.write(markdown)
         return 0
