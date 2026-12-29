@@ -132,4 +132,17 @@
 
 ## 交付后复核（2026-12-29，Leader 提交后）
 
-- 待提交后回填。
+- 证据提交 `cb3cf73`（`docs(iter): add QA, review evidence and iteration record [ITER-20261229-09-eval-release]`，14 文件 / +725 行 / −37 行：ITER 实填 + QA 计划/报告/raw 9 日志 + 两份审校报告；作者/提交者 `vincent-Lvys <42958499+vincent-Lvys@users.noreply.github.com>`）。
+- 提交后在已提交工作区复跑 REQ v1.5 §5.1 检查块（`env -u XINSHEN_CORPUS_DIR bash /tmp/iter9_req.sh`，脚本 sha256 `a2ca7bfd…`）：`EXIT=0`，`ALL CHECKS PASS (AC1-AC9)`，AC1–AC9 全 PASS：
+  - `AC1 PASS deliverables=20 pending=282`
+  - `AC2 PASS suites=11 passed=429 retrieval_live=ran`
+  - `AC3 PASS report_lines=231 suites=11 passed_sum=429`
+  - `AC4 PASS fingerprints=8494 bytes=229710 commits=34 corpus_off`（`NOTE AC4`：`XINSHEN_CORPUS_DIR` unset 跳过 corpus-on）
+  - `AC5 PASS ci_steps=11 gitleaks=fallback clean=make=no`（`NOTE AC5`：本机无 gitleaks 走 stdlib 兜底；真实 gitleaks 由 CI 覆盖）
+  - `AC6 PASS docs=5 license_sha_ok changelog_tokens=10 pyproject=0.1.0`
+  - `AC7 PASS pytest_passed=719 collected=719 new=133 orig16=489 iter8=97 hostile=133`
+  - `AC8 PASS files_scanned=138 citations=318 chars=7373 max=68`
+  - `AC9 PASS plan=ok report=ok raw_files=9 domain=ok compliance=ok iter=ok`（`NOTE AC9`：tag `v0.1.0` 未建，属交付后动作）
+- 无环境变量 `env -u XINSHEN_CORPUS_DIR PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python3 -m pytest -q -p no:cacheprovider`：`719 passed`（0 skipped；QA 终态、审校独立与 CI `Run pytest` 同口径一致）。
+- 结论：AC1–AC9 9/9 通过，可合并入 main。
+- 合并、main CI、tag `v0.1.0` 与 GitHub Release 证据待合并与发布后回填（下一节段）。
