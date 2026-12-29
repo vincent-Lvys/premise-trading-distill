@@ -1,0 +1,17 @@
+# Narrow gitleaks allowlist for the Iteration 9 CI gate.
+# Default gitleaks rules stay fully enabled; only the two existing Iter7 raw
+# QA log lines below and the single public artifact digest they contain are
+# exempted. The digest is the SHA-256 of examples/reports/teach-sample.md
+# (a public, non-secret artifact hash), not a credential.
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Narrow allowlist for the two existing Iter7 raw QA log lines that record the public examples/reports/teach-sample.md SHA-256 digest (not a credential)."
+paths = [
+  'docs/testing/ITER-20261229-07-tutor-v0-raw/EXTRA-(first|final)\.log$',
+]
+regexes = [
+  '^551bcd3b631806a90ac287aac689af3bc046a25c0271096c53f603b6d371bad4$',
+]

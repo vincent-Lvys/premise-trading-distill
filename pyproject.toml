@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "premise-trading-distill"
-version = "0.0.0"
+version = "0.1.0"
 description = "Premise Trading（小新神体系）知识蒸馏工具包：可开源、可溯源、可复核的进场分析 / 复盘 / ICT 教学骨架（v0 搭建中，不构成投资建议）。"
 readme = "README.md"
 requires-python = ">=3.10"
