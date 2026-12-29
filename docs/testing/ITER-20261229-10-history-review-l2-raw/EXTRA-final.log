@@ -1,0 +1,194 @@
+===== EXTRA (final) 2026-12-29 23:30:37 CST =====
+branch=iter/ITER-20261229-10-history-review-l2 HEAD=6ee2dcf375058f26e6f43a696503cf9f500f7987
+req_sha256=b39b4feb1725f96daeec63d58bd329a856442e9817c1caeaa23f41adf8c9a425
+check_script=/tmp/req10_check.sh lines=2661 sha256=2e120f0871a02641b7ab364775d9e85152e7d5ff4d708533a3bd2db5766d2795
+
+----- EXTRA-E1: env -u XINSHEN_CORPUS_DIR python3 -m pytest -q -p no:cacheprovider (full) -----
+........................................................................ [  9%]
+........................................................................ [ 19%]
+........................................................................ [ 28%]
+........................................................................ [ 38%]
+........................................................................ [ 48%]
+........................................................................ [ 57%]
+........................................................................ [ 67%]
+........................................................................ [ 76%]
+........................................................................ [ 86%]
+........................................................................ [ 96%]
+.............................                                            [100%]
+=============================== warnings summary ===============================
+../../../../home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+749 passed, 1 warning in 120.18s (0:02:00)
+E1_EXIT=0
+
+----- EXTRA-E2a: env -u XINSHEN_CORPUS_DIR pytest tests/test_history_review.py -----
+..................................................                       [100%]
+=============================== warnings summary ===============================
+../../../../home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+50 passed, 1 warning in 2.10s
+E2A_EXIT=0
+
+----- EXTRA-E2b: env -u XINSHEN_CORPUS_DIR pytest tests/test_history_review_l2.py -----
+..............................                                           [100%]
+=============================== warnings summary ===============================
+../../../../home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+30 passed, 1 warning in 3.40s
+E2B_EXIT=0
+
+----- EXTRA-E2c: env -u XINSHEN_CORPUS_DIR pytest tests/test_repo_hygiene.py tests/test_email_scan.py -----
+......                                                                   [100%]
+=============================== warnings summary ===============================
+../../../../home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+6 passed, 1 warning in 0.68s
+E2C_EXIT=0
+
+----- EXTRA-E2d: hostile env pytest tests/test_history_review.py tests/test_history_review_l2.py -----
+........................................................................ [ 90%]
+........                                                                 [100%]
+=============================== warnings summary ===============================
+../../../../home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /home/lvxus/.local/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+80 passed, 1 warning in 5.43s
+E2D_EXIT=0
+
+----- EXTRA-E3: independent probe (no-lookahead truncation, leaky adapter, hand-calc MFE/MAE, bad CSV, ohlcv=[], L0 sha256) -----
+PASS E3 truncation probe: window-only CSV vs window+pre/future CSV market_data identical: len=4299 sha_a=e1efd2fc7c3cc867 sha_b=e1efd2fc7c3cc867
+PASS E3 leaky adapter (ignores as_of, returns full) market_data identical to CSV adapter: len=4299 sha_leaky=e1efd2fc7c3cc867 sha_csv=e1efd2fc7c3cc867
+PASS E3 features count == 2 (trades order LONG then SHORT): ids=['QA-LONG-1', 'QA-SHORT-1']
+PASS E3 LONG multiplier == 20.0: 20.0
+PASS E3 SHORT multiplier == 50.0: 50.0
+PASS E3 LONG window: {'first_bar': '2030-03-01T14:30:00Z', 'last_bar': '2030-03-01T14:36:00Z', 'bars': 7, 'minutes_span': 7, 'missing_minutes': 0}
+PASS E3 SHORT window: {'first_bar': '2030-03-02T15:00:00Z', 'last_bar': '2030-03-02T15:04:00Z', 'bars': 5, 'minutes_span': 5, 'missing_minutes': 0}
+PASS E3 LONG inclusive hand-calc: actual={'bars': 7, 'min_low': 19985.0, 'max_high': 20030.0, 'mfe_points': 30.0, 'mae_points': 15.0, 'mfe_usd': 600.0, 'mae_usd': 300.0}
+PASS E3 LONG interior hand-calc: actual={'bars': 5, 'min_low': 19985.0, 'max_high': 20025.0, 'mfe_points': 25.0, 'mae_points': 15.0, 'mfe_usd': 500.0, 'mae_usd': 300.0}
+PASS E3 SHORT inclusive hand-calc: actual={'bars': 5, 'min_low': 4960.0, 'max_high': 5015.0, 'mfe_points': 40.0, 'mae_points': 15.0, 'mfe_usd': 2000.0, 'mae_usd': 750.0}
+PASS E3 SHORT interior hand-calc (negative MFE unclamped): actual={'bars': 3, 'min_low': 5004.0, 'max_high': 5012.0, 'mfe_points': -4.0, 'mae_points': 12.0, 'mfe_usd': -200.0, 'mae_usd': 600.0}
+PASS E3 LONG fill checks 2x bar_found/in_range true: [('2030-03-01T14:30:00Z', True, True), ('2030-03-01T14:36:00Z', True, True)]
+PASS E3 SHORT fill checks 2x bar_found/in_range true: [('2030-03-02T15:00:00Z', True, True), ('2030-03-02T15:04:00Z', True, True)]
+PASS E3 as_of == exit_time for both trades: '2030-03-01T14:36:00Z' '2030-03-02T15:04:00Z'
+PASS E3 future extreme bar (99999 / 0.001) not in LONG inclusive
+PASS E3 summary 2/2/0/2/0/4/4/4: {'features_total': 2, 'computed': 2, 'no_data': 0, 'trades': 2, 'open_positions': 0, 'fill_checks_total': 4, 'fill_checks_bar_found': 4, 'fill_checks_in_range': 4}
+PASS E3 bad CSV missing_column -> bad_ohlcv: code='bad_ohlcv' detail='CSV 表头缺少必需列 volume'
+PASS E3 bad CSV non_increasing -> bad_ohlcv: code='bad_ohlcv' detail='CSV 第 3 行时间戳未严格递增'
+PASS E3 bad CSV bad_offset -> bad_ohlcv: code='bad_ohlcv' detail='CSV 第 2 行时间戳格式非法（需三种 UTC 格式之一）'
+PASS E3 bad CSV non_zero_seconds -> bad_ohlcv: code='bad_ohlcv' detail='CSV 第 2 行时间戳秒必须为 00（1 分钟 bar 起始）'
+PASS E3 bad CSV negative_volume -> bad_ohlcv: code='bad_ohlcv' detail='CSV 第 2 行 volume 必须 >= 0'
+PASS E3 bad CSV high_lt_low -> bad_ohlcv: code='bad_ohlcv' detail='CSV 第 2 行 high 小于 max(open, close, low)'
+PASS E3 missing CSV file -> bad_ohlcv: code='bad_ohlcv' detail='无法读取 CSV 行情文件（不存在、不可读或不是普通文件）'
+PASS E3 bad CSV via review_history -> bad_ohlcv: code='bad_ohlcv' detail='CSV 第 2 行时间戳秒必须为 00（1 分钟 bar 起始）'
+PASS E3 ohlcv=list -> bad_ohlcv (not l2_not_supported): code='bad_ohlcv'
+PASS E3 ohlcv=dict -> bad_ohlcv (not l2_not_supported): code='bad_ohlcv'
+PASS E3 ohlcv=True -> bad_ohlcv (not l2_not_supported): code='bad_ohlcv'
+PASS E3 ohlcv=str -> bad_ohlcv (not l2_not_supported): code='bad_ohlcv'
+PASS E3 ohlcv=object -> bad_ohlcv (not l2_not_supported): code='bad_ohlcv'
+PASS E3 L0 canonical JSON sha256 == 1e4587b9...: 1e4587b9b56e5982d615fa7e1112ffd85c815d183f5ff99c919afce0b28f7e43
+PASS E3 L0 markdown sha256 == 8ed907f2...: 8ed907f208a2678e09463ff9bee71b786edb924b6d5535a5cd7e7e0c1d7f7605
+PASS E3 L0 sample sha256 == 8ed907f2... (158 lines): sha=8ed907f208a2678e09463ff9bee71b786edb924b6d5535a5cd7e7e0c1d7f7605 lines=158
+E3_PROBE ALL PASS
+E3_EXIT=0
+
+----- EXTRA-E4a: L2 sample CLI command (--out-md to temp) -----
+stdout: info_level=L2 trades=6 open_positions=0 did_right=5 did_wrong=1 to_confirm=18 rule_comparison=5 review_questions=8 unverifiable=9 next_checklist=17 market_features=6 market_computed=6 market_no_data=0
+E4A_EXIT=0
+E4A_STDOUT_MATCH=yes
+E4A_CMP_SAMPLE_EXIT=0
+ec3698f3c45e7df4b8b3e9076b675b5a5aa3e7a2cc36dcae610e07b7db4632ec  /tmp/qa10_extra_naZTeN/l2_sample_cmd.md
+ec3698f3c45e7df4b8b3e9076b675b5a5aa3e7a2cc36dcae610e07b7db4632ec  examples/reports/history-review-l2-sample.md
+
+----- EXTRA-E4b: two CLI runs (--out-json/--out-md) byte comparison -----
+E4B_RUN1_EXIT=0
+E4B_RUN2_EXIT=0
+run1_stdout: info_level=L2 trades=6 open_positions=0 did_right=5 did_wrong=1 to_confirm=18 rule_comparison=5 review_questions=8 unverifiable=9 next_checklist=17 market_features=6 market_computed=6 market_no_data=0
+run2_stdout: info_level=L2 trades=6 open_positions=0 did_right=5 did_wrong=1 to_confirm=18 rule_comparison=5 review_questions=8 unverifiable=9 next_checklist=17 market_features=6 market_computed=6 market_no_data=0
+E4B_CMP_JSON_EXIT=0
+E4B_CMP_MD_EXIT=0
+E4B_CMP_STDOUT_EXIT=0
+034d6729dfbf5260cdb57fc7677c8d7a8797965d678a2b425517710c3060824e  /tmp/qa10_extra_naZTeN/run1.json
+034d6729dfbf5260cdb57fc7677c8d7a8797965d678a2b425517710c3060824e  /tmp/qa10_extra_naZTeN/run2.json
+ec3698f3c45e7df4b8b3e9076b675b5a5aa3e7a2cc36dcae610e07b7db4632ec  /tmp/qa10_extra_naZTeN/run1.md
+ec3698f3c45e7df4b8b3e9076b675b5a5aa3e7a2cc36dcae610e07b7db4632ec  /tmp/qa10_extra_naZTeN/run2.md
+
+----- EXTRA-E4c: bad --ohlcv formats (expect exit 2 + stderr ERROR: bad_ohlcv:) -----
+case=missing_eq exit=2 stderr=ERROR: bad_ohlcv: --ohlcv 必须为 ROOT=PATH 形式，实得 'NQ'
+BAD_CASE_missing_eq_OK=yes
+case=empty_path exit=2 stderr=ERROR: bad_ohlcv: --ohlcv NQ= 的 PATH 不能为空
+BAD_CASE_empty_path_OK=yes
+case=empty_root exit=2 stderr=ERROR: bad_ohlcv: --ohlcv ROOT 必须为 ['NQ', 'ES', 'MNQ', 'MES'] 之一（大写精确），实得 ''
+BAD_CASE_empty_root_OK=yes
+case=unknown_root exit=2 stderr=ERROR: bad_ohlcv: --ohlcv ROOT 必须为 ['NQ', 'ES', 'MNQ', 'MES'] 之一（大写精确），实得 'XYZ'
+BAD_CASE_unknown_root_OK=yes
+case=duplicate exit=2 stderr=ERROR: bad_ohlcv: --ohlcv ROOT 重复: NQ
+BAD_CASE_duplicate_OK=yes
+case=nonexistent_file exit=2 stderr=ERROR: bad_ohlcv: trade SYN-0001 适配器 get_bars 抛出异常 HistoryReviewError
+BAD_CASE_nonexistent_file_OK=yes
+case=header_only_csv exit=2 stderr=ERROR: bad_ohlcv: trade SYN-0001 适配器 get_bars 抛出异常 HistoryReviewError
+BAD_CASE_header_only_csv_OK=yes
+
+----- EXTRA-E5a: artifact deep diff vs main (evals/results/v0.1.0.json) -----
+diff_count=1
+DIFF path=/suites/compliance/metrics/files_scanned old=138 new=145
+E5_DIFF_OK=True (expected exactly /suites/compliance/metrics/files_scanned 138->145)
+artifact summary: passed=429 failed=0 suites_failed=0 suites_total=11 ok=True
+artifact compliance files_scanned=145
+E5_DIFF_EXIT=0
+
+----- EXTRA-E5b: env -u XINSHEN_CORPUS_DIR python3 evals/run_all.py --suite all --check evals/results/v0.1.0.json -----
+EVAL_CHECK PASS suites=11 suite=all
+E5_CHECK_EXIT=0
+
+----- EXTRA-E6a: env -u XINSHEN_CORPUS_DIR python3 evals/run_all.py --suite compliance -----
+SUITE compliance ok=true passed=10 failed=0
+E6_SUITE_EXIT=0
+
+----- EXTRA-E6b: independent compliance scan (scan_compliance + deliverable scan) -----
+scan_compliance files_scanned=145
+  violation[promise]=0
+  violation[direction]=0
+  violation[local_path]=0
+  violation[email]=0
+  violation[credential]=0
+  violation[new_file_literal]=0
+  violation[isolation]=0
+  violation[corpus_token]=0
+  violation[hash_only]=0
+  violation[disclaimer]=0
+compliance_total_violations=0
+E6_COMPLIANCE_OK=True
+independent_scan deliverables=16 local_path_hits=0 email_hits=0 credential_hits=0 promise_hits=0 direction_hits=0 non_ascii_csv=[] files_with_2026=[]
+E6_SCAN ALL PASS
+E6_SCAN_EXIT=0
+
+===== EXTRA (final) END 2026-12-29 23:33:10 CST =====

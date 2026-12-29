@@ -858,7 +858,7 @@ def test_ohlcv_interface_and_l1_l2_rejections():
     for bad_ohlcv in ([], {"symbol": "NQZ30", "bars": []}, True):
         with pytest.raises(HistoryReviewError) as excinfo:
             review_history(SEED, ohlcv=bad_ohlcv)
-        assert excinfo.value.code == "l2_not_supported"
+        assert excinfo.value.code == "bad_ohlcv"
     # context 检查先于 ohlcv；context 非 None 且 ohlcv 非 None → bad_context
     with pytest.raises(HistoryReviewError) as excinfo:
         review_history(SEED, context={}, ohlcv=[])
@@ -866,7 +866,7 @@ def test_ohlcv_interface_and_l1_l2_rejections():
     # 显式拒绝行情输入（不静默忽略）
     with pytest.raises(HistoryReviewError) as excinfo:
         review_history(SEED, ohlcv=[])
-    assert excinfo.value.code == "l2_not_supported"
+    assert excinfo.value.code == "bad_ohlcv"
 
 
 def test_visible_bars_blocks_future_bars():
@@ -1249,7 +1249,7 @@ def test_cli_errors_and_help(tmp_path):
     ]:
         assert flag in help_result.stdout
     assert "--context" not in help_result.stdout
-    assert "--ohlcv" not in help_result.stdout
+    assert "--ohlcv" in help_result.stdout
 
     bad_csv = tmp_path / "bad.csv"
     bad_csv.write_text("foo,bar\n1,2\n", encoding="utf-8")

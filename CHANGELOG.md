@@ -6,6 +6,10 @@
 
 ### Added
 
+- 历史复盘（history-review）L2 增量（未发布）：本地 CSV OHLCV 适配器 `CsvOHLCVAdapter`（`src/premise_distill/review/ohlcv.py`）、`review_history(..., ohlcv=...)` L2 报告（`market_data`、防未来函数 `visible_bars(as_of)`、`engineering_implementation` 行情特征）、`templates/history-review-l2.md`、`examples/reports/history-review-l2-sample.md`、`tests/test_history_review_l2.py`、合成 OHLCV fixtures 与 CLI `--ohlcv ROOT=PATH`；L0 输出保持不变。
+
+### Changed
+
 - （暂无）
 
 ## [0.1.0] - 2026-12-29

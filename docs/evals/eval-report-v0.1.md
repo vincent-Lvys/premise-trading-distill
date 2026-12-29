@@ -130,7 +130,7 @@
 | record_review | true | 10 | 0 | unverifiable=9；rule_comparison 5/5 unknown；citations 47；markdown 158 行 |
 | entry_review | true | 10 | 0 | findings=38（unknown 32、na 6）；citations 76；markdown 160 行 |
 | demo | true | 7 | 0 | demo_check 2/2；5 artifacts sha256 一致 |
-| compliance | true | 10 | 0 | 10 类 0 违规；files_scanned=138（≥120） |
+| compliance | true | 10 | 0 | 10 类 0 违规；files_scanned=145（≥120） |
 | determinism | true | 5 | 0 | 5 pairs byte-identical；date/path/token hits 0 |
 
 逐套件要点：
@@ -146,7 +146,7 @@
 - `record_review`（10/10）：10 项检查全过，引文归属违规 0。
 - `entry_review`（10/10）：10 项检查全过，引文归属违规 0。
 - `demo`（7/7）：2 次 `--check` 通过 + 5 个产物 sha256/行数一致。
-- `compliance`（10/10）：10 类违规计数全为 0（`files_scanned` 138 ≥ 120）。
+- `compliance`（10/10）：10 类违规计数全为 0（`files_scanned` 145 ≥ 120）。
 - `determinism`（5/5）：5 对输出逐字节一致。
 
 ## 阈值对照
@@ -167,7 +167,7 @@
 | record_review | unverifiable=9，rule_comparison_total=5，rule_comparison_unknown=5，citations_membership_violations_max=0 | 9，5，5，0 | 通过（10/10） |
 | entry_review | findings=38，pass=0，fail=0，unknown=32，na=6，citations_membership_violations_max=0 | 38，0，0，32，6，0 | 通过（10/10） |
 | demo | demo_files=5，demo_check_runs=2，demo_check_passes=2，failed_max=0 | 5，2，2，failed=0 | 通过（7/7） |
-| compliance | files_scanned_min=120，10 类 violations_max=0 | files_scanned=138，10 类 0 违规 | 通过（10 类 0 违规） |
+| compliance | files_scanned_min=120，10 类 violations_max=0 | files_scanned=145，10 类 0 违规 | 通过（10 类 0 违规） |
 | determinism | pairs=5，byte_mismatches_max=0，runtime_date_hits_max=0，local_path_hits_max=0，corpus_token_hits_max=0 | 5，0，0，0，0 | 通过（5/5） |
 
 关键门禁值：引用可解析率 100%、0 编造来源；`recall@5` ≥ 0.90（实测 1.00）；

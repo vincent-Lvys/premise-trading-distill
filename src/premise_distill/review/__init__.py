@@ -21,8 +21,15 @@ __all__ = [
 
 _ENTRY_REVIEW_EXPORTS = frozenset({"review_entry", "render_markdown", "ReviewError"})
 _HISTORY_REVIEW_EXPORTS = frozenset(
-    {"review_history", "render_history_markdown", "HistoryReviewError"}
+    {
+        "review_history",
+        "render_history_markdown",
+        "HistoryReviewError",
+        "visible_bars",
+        "OHLCVAdapter",
+    }
 )
+_OHLCV_IMPORTS = frozenset({"CsvOHLCVAdapter"})
 
 
 def __getattr__(name):
@@ -34,6 +41,10 @@ def __getattr__(name):
         from premise_distill.review import history_review as _history_review
 
         return getattr(_history_review, name)
+    if name in _OHLCV_IMPORTS:
+        from premise_distill.review import ohlcv as _ohlcv
+
+        return getattr(_ohlcv, name)
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 

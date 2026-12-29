@@ -1,10 +1,13 @@
-# 开发计划 v0.4（已确认；补齐团队角色与 GitHub 账号确认，含语料清洗工序）
+# 开发计划 v0.5（已确认；v0.4 的 Iteration 0–9 已完成并发布 v0.1.0，本版增补 v0.2 迭代：历史复盘 L2）
 
 - 项目根目录：`/mnt/e/XinShenTrades/premise-trading-distill`
-- 更新日期：2026-12-28（v0.4 正文 2026-12-27 定稿；2026-12-28 用户确认，并按实际 GitHub 授权结果更正账号/仓库表述）
-- 状态：**已确认**（用户 2026-12-28 回复「开始吧」确认本计划 v0.4；Iteration 0 开始）
+- 更新日期：2026-12-29（v0.4 正文 2026-12-27 定稿、2026-12-28 用户确认；v0.5 于 2026-12-29 按用户指示增补 v0.2 历史复盘 L2 迭代）
+- 状态：**已确认**（v0.4 由用户 2026-12-28 回复「开始吧」确认，Iteration 0–9 已全部完成并发布 v0.1.0；v0.5 由用户 2026-12-29 回复「需要，我做新神的蒸馏也是为了帮我做历史复盘」确认，启动 Iteration 10 历史复盘 L2）
 - 最高规则：根目录 `CLAUDE.md`
-- 上一版：`docs/archive/development-plan-v0.3.md`（保留备查）
+- 上一版：`docs/archive/development-plan-v0.3.md`（保留备查）；v0.4 全文见 Git 历史（提交 `6ee2dcf` 及之前）
+- 确认与更正记录（2026-12-29）：
+  - 用户 2026-12-29 回复「需要，我做新神的蒸馏也是为了帮我做历史复盘」，确认启动 v0.2 首个迭代 **Iteration 10：历史复盘 L2（读取本地 OHLCV 行情）**；此前用户已提供本地 NQ/ES 1 分钟行情 CSV 样例（列 `ts_event,open,high,low,close,volume`，UTC，`ts_event` 为 1m bar 起始时间；未复权连续合约，含 CME 维护时段缺口），供本迭代冻结适配器格式与口径。行情原始文件不入库，仓库只用合成 fixtures。
+  - 本版只增补 Iteration 10 的范围、产物与验收口径，并同步 §5/§9/§10；产品定义、信息级别、A+ 口径、清洗工序与 Iteration 0–9 范围不变。需求细节与冻结 AC 由需求/产品角色在 `docs/requirements/REQ-20261229-10-history-review-l2.md` 撰写。
 - 确认与更正记录（2026-12-28）：
   - 用户 2026-12-28 回复「开始吧」，确认本计划 v0.4 并指示开始 Iteration 0。
   - **GitHub 账号更正**：原候选 `DucklingDev`（ID `20486596`）系前序会话按本机 `Chrome` 浏览记录推测，**作废**；2026-12-28 以 `gh auth status` 与用户确认为准，实际登录账号为 `vincent-Lvys`（ID `42958499`），远程仓库 `vincent-Lvys/premise-trading-distill`（`public`，默认分支 `main`）；旧候选 `DucklingDev` 非本项目账号。提交身份使用 GitHub noreply 地址。
@@ -49,7 +52,7 @@
 |---|---|---|---|
 | **L0 记录层** | 只有成交记录 | 时间、方向、手数、加减仓、反手、部分出场、费用、已实现盈亏；有止损时算 R；记录完整度 | HTF 前提、DOL、流动性清扫、位移、IFVG/CISD、SMT、PDA、盘前计划执行 —— 全部 `unverifiable` |
 | **L1 记录 + 用户上下文** | 记录 + 用户填写的计划/止损/HTF 前提/入场模型/文字或截图说明 | 是否按计划、止损是否预设、计划外交易；用户自述内容与规则逐条对照（标 `user_reported`，未验证） | 用户未提供的行情证据；截图无法自动核价的字段 |
-| **L2 记录 + OHLCV**（v0.2 开放） | 记录 + 行情 CSV/Parquet（时区、合约规格校验） | 可按语料定义计算部分行情特征（算法标 `engineering_implementation`）；仍须用 V35 等已知案例验证并防未来函数 | 语料未定义的指标/阈值；主观项（「位移强、快、连续」「流畅」）仍标 `needs_human_judgment` |
+| **L2 记录 + OHLCV**（v0.2 / Iteration 10 开放） | 记录 + 行情 CSV（时区、合约规格校验；Parquet 视依赖而定，用户已提供 NQ/ES 1m CSV 样例） | 可按语料定义计算部分行情特征（算法标 `engineering_implementation`）；仍须用 V35 等已知案例验证并防未来函数 | 语料未定义的指标/阈值；主观项（「位移强、快、连续」「流畅」）仍标 `needs_human_judgment` |
 
 **硬规则：**
 
@@ -200,6 +203,14 @@ L2 派生层 data/cleaned/（本地，.gitignore，不提交）：
 
 **v0.2 候选（本轮不做，防止范围回流）**：OHLCV 行情层复盘与特征计算（含防未来函数）、完整课程/概念图/题库、更多交割单格式适配、向量检索与重排、Web 报告界面、商业历史行情适配器、LLM judge 深化。
 
+### 阶段四：v0.2 迭代（2026-12-29 起，按用户指示逐项启动）
+
+| 步骤 | 主要活动 | 产物 | 可判定验收 | 需要你 |
+|---|---|---|---|---|
+| **Iteration 10：历史复盘 L2（读取本地 OHLCV 行情）** | 在 v0.1.0 的 `history_review` L0 记录层基础上开放 L2：实现本地 CSV `OHLCVAdapter`（列别名、UTC/时区校验、合约规格/乘数与 tick 校验、数据缺口与时段识别、坏数据确定性错误）；`review_history(..., ohlcv=...)` 经 `visible_bars(as_of=...)` 读取行情（防未来函数：每笔只可见 `as_of` 之前 bar，未平仓只可见数据末尾或报告截止时刻）；按语料定义/工程实现计算可核对的行情特征（如成交价是否落在 bar 区间、MFE/MAE（inclusive/interior 双口径）、成交后至出场/数据末的区间高低、已撤单是否触及、事件窗口内行情摘要），算法标 `engineering_implementation`，语料未定义阈值/主观项仍 `needs_human_judgment`；报告首屏声明信息级别 L2 与行情来源；CLI 增加 `--ohlcv` 等参数；L0 行为与输出保持不变（不传行情时仍是 v0.1.0 的 L0）；测试纯合成 fixtures；文档、样例与评测同步 | `src/premise_distill/review/history_review.py`（及/或 `ohlcv.py`）、`templates/history-review.md`（如新增 L2 区块）、`tests/test_history_review_l2.py`（+ 既有测试回归）、`docs/usage/history-review.md`、`examples/reports/` L2 合成样例、`docs/requirements/REQ-20261229-10-history-review-l2.md`、QA 与审校报告 | 冻结 AC 全过（由 REQ 定义）：L0 既有测试零回归；L2 报告读行情并标 `info_level="L2"`、`market_data_read=true`；防未来函数用截断行情探针验证（把 `as_of` 之后的 bar 篡改/追加不影响该笔结果）；成交价越界/时区错误/缺列/重复时间戳/非递增/非正价格等坏行情确定性报错；确定性两跑逐字节一致；不读行情时与 v0.1.0 L0 报告一致；禁用词 0、无本机路径/真实交易数据；公开合规扫描 0 违规 | **提供 NQ/ES 1 分钟 OHLCV 样例**（已提供，本地 CSV；格式与口径由 REQ 冻结；原始行情不入库） |
+
+**v0.2 其余候选（未启动，待逐项确认）**：完整课程/概念图/题库、更多交割单格式适配、向量检索与重排、Web 报告界面、商业历史行情适配器、LLM judge 深化；L1（用户上下文）如启动另行立项。
+
 ---
 
 ## 6. 最终产物清单（v0 发布物）
@@ -298,7 +309,7 @@ L2 派生层 data/cleaned/（本地，.gitignore，不提交）：
 5. **样例交割单**（真实脱敏格式优先；没有先按通用 CSV schema 开发）；
 6. **首批测试交易/区间**（1–3 笔，用于验收）；
 7. **A+ 检查表 v0**（Iteration 3 完成后请你确认；特别是主观项与工程假设）；
-8. 是否要求 v0.2 提前做行情层复盘：如果要，请提供 NQ/ES OHLCV 样例/数据源；否则按本计划 v0.2 再排。
+8. 是否要求 v0.2 提前做行情层复盘：**已确认（2026-12-29）**——用户回复「需要，我做新神的蒸馏也是为了帮我做历史复盘」，要求启动历史复盘 L2；用户已提供本地 NQ/ES 1 分钟行情样例（Databento 导出 CSV：`ts_event,open,high,low,close,volume`，UTC，`ts_event` 为 1m bar 起始；未复权连续合约 `NQ.c.0`/`ES.c.0`，含 CME 每日维护时段缺口与半日市/休市；乘数 MNQ $2/点、NQ $20/点、ES $50/点、MES $5/点）。原始行情文件只读、不入库；仓库只用合成 fixtures。
 
 ---
 
@@ -319,3 +330,4 @@ L2 派生层 data/cleaned/（本地，.gitignore，不提交）：
 | 评测太晚/验收模糊 | 评测种子集从 Iteration 0–1 开始；验收写成命令+阈值+证据路径+判定人 |
 | 迭代无记录/角色缺失 | `CLAUDE.md` 硬规则 + 迭代模板 + CHANGELOG/CI 检查 |
 | 自测冒充验收/自写 AC | AC 由需求/产品先写并冻结（无代码迭代也须由 Leader 之外的非实现者 agent 撰写）；QA 独立于构建角色、不改 `src/`；Leader 不写实现、不写 AC、按 AC + QA 报告 + 审校意见逐条签字；最小团队配置至少 5 个不同 agent（无代码迭代可裁 QA 须记理由，≥3 个） |
+| L2 行情层引入未来函数、口径错误或假精确 | `visible_bars(as_of=...)` 强制截断（每笔只可见 its as_of 之前 bar）；截断探针测试（篡改/追加未来 bar 不影响结果）；成交价越界、时区非 UTC、缺列、重复/乱序时间戳、非正价格、bar 时区错误全部确定性拒绝；合约乘数/tick 校验后在报告显式标注；MFE/MAE 双口径（inclusive 近似上界 / interior 严格下界）；行情特征标 `engineering_implementation`，语料未定义阈值与主观项仍 `needs_human_judgment`，不得把行情特征冒充小新神原文规则；行情原始数据不入库、只用合成 fixtures |
