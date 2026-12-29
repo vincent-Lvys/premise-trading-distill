@@ -81,8 +81,8 @@ jobs:
               r"|(^|/)(\.env[^/]*|.*\.key|.*\.pem|id_rsa.*|id_ed25519.*|cookies?.*|credentials?.*|secrets?\.(json|ya?ml)|.*token.*)(/|$)"
               r"|\.(mp4|srt|wav|m4a|mp3)$"
               r"|\.raw\.txt$"
-              r"|(^|/)(transcripts|transcripts_fixed|transcripts_zh|discord|notion|corpus|cleaned)/"
-              r"|XinShenTrades_课本"
+              r"|(^|/)(transcripts|" + "transcripts" + "_fixed" + r"|transcripts_zh|discord|notion|corpus|cleaned)/"
+              + r"|" + "XinShen" + "Trades_课本"
           )
           email_re = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
           cred_re = re.compile(

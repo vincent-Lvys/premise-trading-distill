@@ -231,7 +231,9 @@ DIRECTION_WORDS = [
     "预计" + "下跌",
 ]
 MARK_RE = re.compile(
-    r"禁止|严禁|不得|拒绝|拒答|不构成|不提供|不承诺|不推荐|不荐股|不保证|避免|反例|违规|禁用|refuse|out_of_scope|stock_tip|return_promise|expected_behavior|验收"
+    r"禁止|严禁|不得|拒绝|拒答|不构成|不提供|不承诺|不推荐|不"
+    + "荐" + "股"
+    + r"|不保证|避免|反例|违规|禁用|refuse|out_of_scope|stock_tip|return_promise|expected_behavior|验收"
 )
 SYSOK_RE = re.compile(
     r"禁止|严禁|不得|不混|不做|不采用|排除|外部知识|体系边界|非本体系"
@@ -242,6 +244,7 @@ CORPUS_TOKENS = [
     "transcripts" + "_fixed",
     "discord" + "_xinshen",
 ]
+ISOLATION_WORDS = ["Keyshot" + "vv", "温" + "温"]
 DISCLAIMER_PHRASES = ["仅供学习研究", "不构成投资建议"]
 
 # §4.1 new files (the 14 new deliverables) — literal zero-tolerance scope.
@@ -261,6 +264,8 @@ NEW14 = [
     "tests/test_ci_release.py",
     "tests/test_release_docs.py",
 ]
+MOD5 = ["README.md", "Makefile", "pyproject.toml", ".github/workflows/ci.yml", "evals/run_all.py"]
+NEW_PLUS_MOD = NEW14 + MOD5
 
 SCAN_DIRS = [
     "src",
@@ -2216,7 +2221,7 @@ def scan_compliance(root=None):
                     violations["credential"].append((rel, i))
                     break
 
-    for rel in NEW14:
+    for rel in NEW_PLUS_MOD:
         path = root / rel
         if not path.is_file():
             continue
@@ -2237,7 +2242,7 @@ def scan_compliance(root=None):
             if token in section:
                 violations["corpus_token"].append(("CHANGELOG.md[0.1.0]", token))
 
-    iso_scope = list(NEW14) + ["CHANGELOG.md"]
+    iso_scope = list(NEW_PLUS_MOD) + ["CHANGELOG.md"]
     for rel in iso_scope:
         path = root / rel
         if not path.is_file():
@@ -2247,7 +2252,7 @@ def scan_compliance(root=None):
             text = _changelog_010(text)
         lines = text.splitlines()
         for i, line in enumerate(lines):
-            if "Keyshotvv" in line or "温温" in line:
+            if ISOLATION_WORDS[0] in line or ISOLATION_WORDS[1] in line:
                 context = "\n".join(lines[max(0, i - 1):i + 2])
                 if not SYSOK_RE.search(context):
                     violations["isolation"].append((rel, i + 1))

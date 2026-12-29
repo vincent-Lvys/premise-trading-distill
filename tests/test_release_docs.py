@@ -82,6 +82,8 @@ NEW14 = [
     "tests/test_ci_release.py",
     "tests/test_release_docs.py",
 ]
+MOD5 = ["README.md", "Makefile", "pyproject.toml", ".github/workflows/ci.yml", "evals/run_all.py"]
+NEW_PLUS_MOD = NEW14 + MOD5
 
 SCAN_DIRS = [
     "src",
@@ -536,7 +538,7 @@ def scan_compliance() -> tuple[dict[str, list], int]:
                     violations["credential"].append((rel, idx))
                     break
 
-    for rel in NEW14:
+    for rel in NEW_PLUS_MOD:
         path = REPO_ROOT / rel
         if not path.is_file():
             continue
@@ -560,7 +562,7 @@ def scan_compliance() -> tuple[dict[str, list], int]:
             if tok in section:
                 violations["corpus_token"].append(("CHANGELOG.md[0.1.0]", tok))
 
-    for rel in NEW14 + ["CHANGELOG.md"]:
+    for rel in NEW_PLUS_MOD + ["CHANGELOG.md"]:
         path = REPO_ROOT / rel
         if not path.is_file():
             continue
@@ -786,7 +788,7 @@ def test_new_deliverables_have_no_privacy_leaks_or_corpus_tokens():
     assert not missing_owned, f"missing release-doc deliverables: {missing_owned!r}"
     scanned = 0
     problems: list[str] = []
-    for rel in NEW14 + ["README.md", "CHANGELOG.md", "pyproject.toml"]:
+    for rel in NEW_PLUS_MOD + ["CHANGELOG.md"]:
         path = REPO_ROOT / rel
         if not path.is_file():
             continue
@@ -802,7 +804,7 @@ def test_new_deliverables_have_no_privacy_leaks_or_corpus_tokens():
                 if rx.search(line):
                     problems.append(f"{rel}:{lineno}: credential-shaped text")
                     break
-        if rel in NEW14:
+        if rel in NEW_PLUS_MOD:
             for tok in CORPUS_TOKENS:
                 if tok in text:
                     problems.append(f"{rel}: corpus token")
@@ -860,7 +862,7 @@ def test_citation_pool_structure_matches_manifest():
 
 def test_external_system_mentions_require_marker():
     problems: list[str] = []
-    for rel in NEW14 + ["CHANGELOG.md"]:
+    for rel in NEW_PLUS_MOD + ["CHANGELOG.md"]:
         path = REPO_ROOT / rel
         if not path.is_file():
             continue
