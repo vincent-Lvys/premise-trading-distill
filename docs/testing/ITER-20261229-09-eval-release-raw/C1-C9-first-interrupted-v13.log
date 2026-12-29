@@ -1,0 +1,26 @@
+== QA first run: 2026-12-29T01:36:26Z ==
+REQ_SHA256=c814c04b9c6b63144f0cefd6a94db83ac3b0087925243ca9625b2b679db6cc2b REQ_LINES=2401 REQ_BYTES=260456
+SCRIPT_SHA256=f1e0f14c530c456083b7c593627c0de4bce3f25f3d1ec69abb694822ffcabdb3 SCRIPT_LINES=1792 SCRIPT_BYTES=93475
+MAKE=absent GITLEAKS=absent XINSHEN_CORPUS_DIR=unset(invocation) HEAD=d67ba42
+== BEGIN CHECK OUTPUT ==
+== Iteration 9 全量评测 + CI 门禁 + 开源发布 v0.1（ITER-20261229-09-eval-release）检查 ==
+AC1 PASS deliverables=20 pending=271
+ERR AC2: repo changed during eval runs: ['docs/requirements/REQ-20261229-09-eval-release.md']
+AC2 FAIL errors=1
+AC3 PASS report_lines=231 suites=11 passed_sum=429
+NOTE AC4: XINSHEN_CORPUS_DIR unset/invalid; skip build_leakage_fingerprints corpus-on --check
+AC4 PASS fingerprints=8494 bytes=229710 commits=32 corpus_off
+NOTE AC5: gitleaks not installed locally; fallback stdlib credential scan over pending files
+AC5 PASS ci_steps=11 gitleaks=fallback clean=make=no
+AC6 PASS docs=5 license_sha_ok changelog_tokens=10 pyproject=0.1.0
+AC7 PASS pytest_passed=719 collected=719 new=133 orig16=489 iter8=97 hostile=133
+ERR AC8: tracked files changed outside allowed MOD6: ['.gitleaks.toml', 'CONTRIBUTING.md', 'SECURITY.md', 'THIRD_PARTY_NOTICES.md', 'docs/evals/eval-report-v0.1.md', 'docs/iterations/ITER-20261229-09-eval-release.md', 'docs/releases/v0.1.0.md', 'docs/requirements/REQ-20261229-09-eval-release.md', 'evals/results/v0.1.0.json', 'knowledge/corpus_fingerprints.json']
+AC8 FAIL errors=1
+NOTE AC9: tag v0.1.0 not created yet (Leader post-delivery action per REQ 4.9)
+ERR AC9: missing docs/testing/ITER-20261229-09-eval-release-test-report.md
+ERR AC9: missing docs/reviews/ITER-20261229-09-eval-release-domain-review.md
+ERR AC9: missing docs/reviews/ITER-20261229-09-eval-release-compliance-review.md
+AC9 FAIL errors=3
+SOME CHECKS FAILED (RC=1)
+== END CHECK OUTPUT ==
+EXIT_CODE=1

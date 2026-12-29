@@ -1,0 +1,8 @@
+== QA first run (REQ v1.5, HEAD ea1cb2e): 2026-12-29T02:07:57Z ==
+REQ_SHA256=d1eb5a33e6f9a2dfc6cb7086d9ba10c29c5dd79959c9e4683a5ca8de3cc0f3fc REQ_LINES=2402 REQ_BYTES=262422 REQ_VERSION=v1.5
+SCRIPT_SHA256=a2ca7bfd84e0631d9018ead0bcf0645ddc73a60b71ff3c335f4115d13226a097 SCRIPT_LINES=1792 SCRIPT_BYTES=93515
+MAKE=absent GITLEAKS=absent XINSHEN_CORPUS_DIR=unset(invocation) HEAD=ea1cb2e
+== BEGIN CHECK OUTPUT ==
+== Iteration 9 全量评测 + CI 门禁 + 开源发布 v0.1（ITER-20261229-09-eval-release）检查 ==
+AC1 PASS deliverables=20 pending=275
+Terminated
