@@ -165,6 +165,27 @@ def _parse_makefile(text):
     return recipes
 
 
+MAKE_DIRECTORY_NOISE_RE = re.compile(
+    r"^make(?:\[\d+\])?: (?:Entering|Leaving) directory "
+)
+
+
+def _strip_make_directory_lines(stdout):
+    """Drop GNU make ``-C`` directory banner lines from captured stdout.
+
+    GNU make prints ``make: Entering directory '...'`` and
+    ``make: Leaving directory '...'`` on stdout when invoked with ``-C``.
+    Those two banner lines are make noise rather than script output, so they
+    are removed before the exact last-line assertions; all other lines are
+    preserved unchanged.
+    """
+    return "\n".join(
+        line
+        for line in stdout.splitlines()
+        if not MAKE_DIRECTORY_NOISE_RE.match(line)
+    )
+
+
 def _gitleaks_doc():
     return tomllib.loads(GITLEAKS_PATH.read_text(encoding="utf-8"))
 
@@ -544,7 +565,8 @@ def test_clean_copy_smoke_demo_eval_check_and_history_scan(tmp_path):
     demo_out = tmp_path / "demo-out"
     result = run_target("demo", demo_out=demo_out)
     assert result.returncode == 0, result.stdout[-400:] + result.stderr[-400:]
-    assert "DEMO_OK" in result.stdout
+    demo_stdout = _strip_make_directory_lines(result.stdout)
+    assert "DEMO_OK" in demo_stdout
     produced = sorted(p.name for p in demo_out.iterdir() if p.is_file())
     assert produced == sorted(DEMO_FILES)
     for name in DEMO_FILES:
@@ -553,17 +575,18 @@ def test_clean_copy_smoke_demo_eval_check_and_history_scan(tmp_path):
 
     result = run_target("demo-check")
     assert result.returncode == 0, result.stderr[-400:]
-    assert "DEMO_CHECK PASS files=5" in result.stdout
+    assert "DEMO_CHECK PASS files=5" in _strip_make_directory_lines(result.stdout)
 
     result = run_target("eval-check")
     assert result.returncode == 0, result.stdout[-600:] + result.stderr[-600:]
-    eval_lines = result.stdout.splitlines()
+    eval_lines = _strip_make_directory_lines(result.stdout).splitlines()
     assert eval_lines
     assert eval_lines[-1].strip() == "EVAL_CHECK PASS suites=11 suite=all"
 
     result = run_target("scan-history")
     assert result.returncode == 0, result.stdout[-600:] + result.stderr[-600:]
-    scan_lines = result.stdout.splitlines()
+    scan_stdout = _strip_make_directory_lines(result.stdout)
+    scan_lines = scan_stdout.splitlines()
     assert scan_lines
     assert scan_lines[-1].strip() == "HISTORY_SCAN PASS"
-    assert "fingerprint_hits=0" in result.stdout
+    assert "fingerprint_hits=0" in scan_stdout
