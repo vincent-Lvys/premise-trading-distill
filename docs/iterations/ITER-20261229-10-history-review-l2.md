@@ -177,3 +177,12 @@ Leader 在提交前于工作区（分支 `iter/ITER-20261229-10-history-review-l
   - QA 证据：`docs/testing/ITER-20261229-10-history-review-l2-test-plan.md`（187 行 / 32,780 字节，sha256 `25c23f611c8f3980…`）、`docs/testing/ITER-20261229-10-history-review-l2-test-report.md`（258 行 / 43,545 字节，sha256 `9b70de4f2e4c6ad7…`）、`docs/testing/ITER-20261229-10-history-review-l2-raw/` 6 日志——`C1-C9-first.log`（27 行 / 1,356 字节，sha256 `4bfa2a9e39550864…`，exit 1）、`EXTRA-first.log`（194 行 / 13,251 字节，sha256 `31e148d41be48c35…`）、`C1-C9-final.log`（22 行 / 1,159 字节，sha256 `d7b074b87e72c20d…`，exit 0）、`EXTRA-final.log`（194 行 / 13,251 字节，sha256 `e379e80e2d13befb…`）、`C1-C9-final-postwrite.log`（21 行 / 1,049 字节，sha256 `ee3284514a78ef36…`，exit 0）、`C1-C9-final-postwrite-2.log`（21 行 / 1,055 字节，sha256 `ec345e77a985b1f1…`，exit 0）
   - 审校证据：`docs/reviews/ITER-20261229-10-history-review-l2-domain-review.md`（87 行 / 17,550 字节，sha256 `0ee2a964377da001…`）、`docs/reviews/ITER-20261229-10-history-review-l2-compliance-review.md`（96 行 / 24,701 字节，sha256 `b559f167a10301fa…`）
 - 不可变校验：`templates/history-review.md`（58 行，sha256 `a32476c8c9198ea0…`，无 diff）、`examples/reports/history-review-sample.md`（158 行，sha256 `8ed907f208a2678e…`，无 diff）、`knowledge/rules/a-plus-rubric.json` 无 diff。
+
+## 交付后复核（2026-12-29，Leader 提交后）
+
+- 分支提交（分支 `iter/ITER-20261229-10-history-review-l2`，基线 main `6ee2dcf`）：
+  - `5fc96655e36037f5051308372fcff4f0e638ce30` — `feat(review): add history review L2 local OHLCV market analysis [ITER-20261229-10-history-review-l2]`（17 文件 / +7,664 行 / −109 行：引擎 2 文件 + `ohlcv.py`、L2 模板、L2 测试、3 fixtures、L2 样例、usage、CHANGELOG、eval artifact、eval 报告、development-plan v0.5、REQ v1.2、本迭代记录）。
+  - `b846c866cee4d55122077b6e94779205fbf08aea` — `docs(iter): add QA and review evidence [ITER-20261229-10-history-review-l2]`（10 文件 / +1,107 行：QA 计划/报告、raw 6 日志、领域审校、合规审校）。
+  - 作者/提交者均为 `vincent-Lvys <42958499+vincent-Lvys@users.noreply.github.com>`。
+- 提交后在已提交工作区（`git status --short` 为空）复跑 REQ v1.2 §5.1 检查块（`/tmp/req10_check_leader.sh`，sha256 `2e120f08…`）：`EXIT=0`、AC1–AC9 全 PASS、末行 `ALL CHECKS PASS (AC1-AC9)`（输出 11 行 / 120 字节，sha256 `23d6acb293277aa7…`，与提交前 Leader 复跑输出哈希一致）。
+- 结论：AC1–AC9 9/9 通过，可合并入 main。
