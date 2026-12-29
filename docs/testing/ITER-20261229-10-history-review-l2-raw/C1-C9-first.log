@@ -1,0 +1,27 @@
+# ITER-20261229-10-history-review-l2 QA first run (C1-C9 full block)
+# date: 2026-12-29 23:11:30 CST
+# branch: iter/ITER-20261229-10-history-review-l2  HEAD: 6ee2dcf375058f26e6f43a696503cf9f500f7987
+# script: /tmp/req10_check.sh lines=2661 bytes=138730 sha256=2e120f0871a02641b7ab364775d9e85152e7d5ff4d708533a3bd2db5766d2795
+# req: docs/requirements/REQ-20261229-10-history-review-l2.md sha256=b39b4feb1725f96daeec63d58bd329a856442e9817c1caeaa23f41adf8c9a425
+# env: XINSHEN_CORPUS_DIR unset for pytest children; PYTHONPATH=src set by script; cwd=repo root
+# command: bash /tmp/req10_check.sh </dev/null
+----- BEGIN OUTPUT -----
+AC1 PASS
+AC2 PASS
+AC3 PASS
+AC4 PASS
+AC5 PASS
+AC6 PASS
+AC7 PASS
+AC8 PASS
+ERR missing QA report: docs/testing/ITER-20261229-10-history-review-l2-test-report.md
+ERR missing review evidence: docs/reviews/ITER-20261229-10-history-review-l2-domain-review.md
+ERR missing review evidence: docs/reviews/ITER-20261229-10-history-review-l2-compliance-review.md
+ERR not in pending file set: docs/testing/ITER-20261229-10-history-review-l2-test-report.md
+ERR not in pending file set: docs/reviews/ITER-20261229-10-history-review-l2-domain-review.md
+ERR not in pending file set: docs/reviews/ITER-20261229-10-history-review-l2-compliance-review.md
+AC9 FAIL errors=6
+== 汇总 ==
+SOME CHECKS FAILED (RC=1)
+----- END OUTPUT -----
+# exit_code=1

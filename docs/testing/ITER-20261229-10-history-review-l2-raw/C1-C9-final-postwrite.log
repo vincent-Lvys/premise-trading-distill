@@ -1,0 +1,21 @@
+# ITER-20261229-10-history-review-l2 QA POSTWRITE-C9 run (C1-C9 full block, after final test report write)
+# date: 2026-12-29 23:34:28 CST
+# branch: iter/ITER-20261229-10-history-review-l2  HEAD: 6ee2dcf375058f26e6f43a696503cf9f500f7987
+# script: /tmp/req10_check.sh lines=2661 bytes=138730 sha256=2e120f0871a02641b7ab364775d9e85152e7d5ff4d708533a3bd2db5766d2795
+# report: docs/testing/ITER-20261229-10-history-review-l2-test-report.md lines=258 bytes=42870 sha256=20a6e39fed77c548317ac069df04dced2131c043f828bf11c3b4489befaa1751
+# review_fingerprints: 0ee2a964377da00132001ba6e2e986a8d62f75d7fc86ec1a0e47da66767c8caf  docs/reviews/ITER-20261229-10-history-review-l2-domain-review.md; b559f167a10301faaaeb3e00708bd5e7f6fa3a6ae5406d5e46ec5422fec97a50  docs/reviews/ITER-20261229-10-history-review-l2-compliance-review.md
+# command: bash /tmp/req10_check.sh </dev/null
+----- BEGIN OUTPUT -----
+AC1 PASS
+AC2 PASS
+AC3 PASS
+AC4 PASS
+AC5 PASS
+AC6 PASS
+AC7 PASS
+AC8 PASS
+AC9 PASS
+== 汇总 ==
+ALL CHECKS PASS (AC1-AC9)
+----- END OUTPUT -----
+# exit_code=0
